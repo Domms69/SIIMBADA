@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>LAPORAN SIMBADA PANGAN — Sistem Informasi Manajemen Basis Data Pangan</title>
+<style>
+  @page { size: A4; margin: 1.5cm 1.5cm 1.5cm 1.5cm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #111;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    counter-reset: bab counter-page;
+  }
+  .page {
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5cm 1.8cm 1.5cm 1.8cm;
+    background: white;
+    page-break-after: always;
+  }
+  /* COVER */
+  #cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 24cm;
+    padding: 2cm 1.8cm;
+  }
+  #cover h1 {
+    font-size: 18pt;
+    font-weight: bold;
+    margin-bottom: 0.1cm;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  #cover h2 {
+    font-size: 26pt;
+    font-weight: bold;
+    color: #064e27;
+    margin: 0.3cm 0;
+    letter-spacing: 4px;
+  }
+  #cover h3 {
+    font-size: 15pt;
+    font-weight: bold;
+    margin-top: 0.6cm;
+  }
+  #cover .subtitle {
+    font-size: 13pt;
+    margin: 0.2cm 0 0.8cm 0;
+    font-style: italic;
+  }
+  #cover .info {
+    margin-top: 1cm;
+    font-size: 12pt;
+  }
+  #cover .info p { margin: 0.1cm 0; }
+  #cover .logo {
+    width: 70px; height: 70px;
+    background: #064e27;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24pt;
+    font-weight: bold;
+    margin-bottom: 0.6cm;
+  }
+  .hr-cover { width: 50%; border: 1px solid #064e27; margin: 0.3cm auto; }
+
+  /* HEADINGS */
+  h1.bab {
+    font-size: 15pt;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 0.6cm;
+    margin-bottom: 0.5cm;
+    text-transform: uppercase;
+  }
+  h2.sub-bab {
+    font-size: 12.5pt;
+    font-weight: bold;
+    margin-top: 0.5cm;
+    margin-bottom: 0.25cm;
+  }
+  h3.sub-sub {
+    font-size: 12pt;
+    font-weight: bold;
+    font-style: italic;
+    margin-top: 0.35cm;
+    margin-bottom: 0.2cm;
+  }
+  p { text-align: justify; margin: 0.2cm 0; text-indent: 1.2cm; }
+  p.no-indent { text-indent: 0; }
+  ul, ol { margin: 0.2cm 0 0.2cm 1.2cm; }
+  li { margin: 0.1cm 0; text-align: justify; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.3cm 0;
+    font-size: 9pt;
+  }
+  table, th, td { border: 1px solid #333; }
+  th, td { padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8f5e9; font-weight: bold; text-align: center; }
+
+  /* CODE */
+  .code-block {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    border-left: 4px solid #064e27;
+    padding: 6px 10px;
+    margin: 0.25cm 0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.25;
+    white-space: pre-wrap;
+    overflow-x: auto;
+  }
+  code { font-family: 'Consolas', 'Courier New', monospace; font-size: 9pt; background: #f0f0f0; padding: 1px 3px; border-radius: 2px; }
+
+  /* TOC */
+  #toc { margin: 0.5cm 0; }
+  #toc h2 { text-align: center; font-size: 14pt; margin-bottom: 0.3cm; }
+  #toc ul { list-style: none; padding: 0; }
+  #toc li { margin: 0.1cm 0; padding-left: 0; font-size: 11pt; }
+  #toc li a { text-decoration: none; color: #111; }
+  #toc .toc-l1 { font-weight: bold; font-size: 11.5pt; }
+  #toc .toc-l2 { padding-left: 1.2cm; font-size: 11pt; }
+
+  .figure-caption { text-align: center; font-style: italic; font-size: 9pt; margin: 0.1cm 0 0.25cm 0; }
+
+  /* DAFTAR ISI page break */
+  .page-break { page-break-before: always; }
+
+  /* KATA PENGANTAR */
+  .signature { margin-top: 1cm; text-align: right; }
+  .signature p { text-indent: 0; }
+
+  .page-number { text-align: center; font-size: 10pt; margin-top: 0.5cm; color: #666; }
+
+  .table-title { font-size: 9pt; font-weight: bold; text-align: center; margin-top: 0.15cm; margin-bottom: 0.15cm; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER -->
+<!-- ============================================================ -->
+<div id="cover">
+  <div class="logo">SP</div>
+  <h1>LAPORAN PROYEK</h1>
+  <h2>SIMBADA PANGAN</h2>
+  <div class="subtitle">Sistem Informasi Manajemen Basis Data Pangan</div>
+  <div class="hr-cover"></div>
+  <h3>Smart Food Security System</h3>
+  <div style="margin-top:0.5cm; font-size:11pt;">
+    <p>Diajukan sebagai bagian dari tugas mata kuliah</p>
+    <p>Proyek Informatika</p>
+  </div>
+  <div class="hr-cover"></div>
+  <div class="info">
+    <p><strong>Disusun oleh:</strong></p>
+    <p>Sindi Salwa Fauziah &mdash; 15-2024-153</p>
+    <p>Faza Nailah &mdash; 15-2024-163</p>
+    <p>Zalfa Ardellro &mdash; 15-2024-118</p>
+    <p>Sajid Ahmad Mubarak &mdash; 15-2024-104</p>
+  </div>
+  <div style="margin-top:0.8cm;">
+    <p><strong>INSTITUT TEKNOLOGI NASIONAL &mdash; BANDUNG</strong></p>
+    <p>Fakultas Teknologi Industri</p>
+    <p>Prodi Informatika</p>
+    <p>2026</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- KATA PENGANTAR -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">KATA PENGANTAR</h1>
+  <p class="no-indent">Puji syukur ke hadirat Tuhan Yang Maha Esa atas limpahan rahmat dan karunia-Nya sehingga laporan proyek Sistem Informasi Manajemen Basis Data Pangan (SIMBADA PANGAN) ini dapat terselesaikan dengan baik. Laporan ini disusun sebagai bagian dari tugas mata kuliah Proyek Informatika yang menjadi salah satu syarat kurikulum Program Studi Informatika, Fakultas Teknologi Industri, Institut Teknologi Nasional Bandung.</p>
+  <p>SIMBADA PANGAN hadir sebagai solusi digital untuk menjawab tantangan pengelolaan data ketahanan pangan di tingkat desa dan kecamatan. Sistem ini dibangun dengan pendekatan arsitektur monolitik berlapis (layered architecture) menggunakan framework Java Spring Boot pada sisi backend, dengan basis data relasional MySQL, serta dilengkapi dengan kecerdasan buatan berupa chatbot bernama "Siska" yang terintegrasi dengan Google Gemini API sebagai fitur unggulannya.</p>
+  <p>Penyusunan laporan ini tidak terlepas dari bantuan berbagai pihak. Oleh karena itu, penulis menyampaikan terima kasih yang sebesar-besarnya kepada:</p>
+  <ol>
+    <li>Dosen pengampu mata kuliah Proyek Informatika yang telah memberikan arahan dan bimbingan selama proses pengembangan.</li>
+    <li>Seluruh anggota tim pengembang yang telah bekerja sama dengan penuh dedikasi dalam merancang, mengimplementasikan, dan menguji sistem ini.</li>
+    <li>Instansi terkait dan narasumber di bidang ketahanan pangan yang telah memberikan masukan berharga mengenai kebutuhan dan alur bisnis pengelolaan data pangan.</li>
+    <li>Pihak-pihak lain yang tidak dapat disebutkan satu per satu atas kontribusi dan dukungannya.</li>
+  </ol>
+  <p>Penulis menyadari bahwa laporan ini masih jauh dari sempurna. Kritik dan saran yang membangun sangat diharapkan untuk perbaikan di masa mendatang. Semoga laporan ini dapat memberikan manfaat bagi pengembangan ilmu pengetahuan dan teknologi, khususnya di bidang sistem informasi ketahanan pangan.</p>
+  <div class="signature">
+    <p>Bandung, 2026</p>
+    <br><br>
+    <p><strong>Tim Pengembang</strong></p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DAFTAR ISI -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">DAFTAR ISI</h1>
+  <div id="toc">
+    <ul>
+      <li class="toc-l1">KATA PENGANTAR .......................................................... ii</li>
+      <li class="toc-l1">DAFTAR ISI ................................................................... iii</li>
+      <li class="toc-l1">DAFTAR TABEL ............................................................... iv</li>
+      <li class="toc-l1">DAFTAR GAMBAR .............................................................. v</li>
+      <li class="toc-l1">BAB I &mdash; PENDAHULUAN .................................................. 1</li>
+      <li class="toc-l2">1.1 Latar Belakang .......................................................... 1</li>
+      <li class="toc-l2">1.2 Rumusan Masalah ........................................................ 3</li>
+      <li class="toc-l2">1.3 Tujuan dan Manfaat ...................................................... 4</li>
+      <li class="toc-l2">1.4 Batasan Masalah ......................................................... 5</li>
+      <li class="toc-l2">1.5 Metodologi Pengembangan ................................................ 6</li>
+      <li class="toc-l2">1.6 Sistematika Penulisan ................................................... 7</li>
+      <li class="toc-l1">BAB II &mdash; STUDI KASUS .................................................... 8</li>
+      <li class="toc-l2">2.1 Deskripsi Kasus ......................................................... 8</li>
+      <li class="toc-l2">2.2 Skenario Penggunaan Aplikasi ........................................... 9</li>
+      <li class="toc-l2">2.3 Analisis Kebutuhan ...................................................... 10</li>
+      <li class="toc-l1">BAB III &mdash; ARSITEKTUR SISTEM ............................................. 12</li>
+      <li class="toc-l2">3.1 Arsitektur Umum Sistem .................................................. 12</li>
+      <li class="toc-l2">3.2 Alur Request Data ........................................................ 15</li>
+      <li class="toc-l2">3.3 Integrasi Google Gemini API ............................................ 17</li>
+      <li class="toc-l1">BAB IV &mdash; DESAIN OOP (CLASS DIAGRAM) .................................... 19</li>
+      <li class="toc-l2">4.1 Prinsip OOP yang Diterapkan ............................................ 19</li>
+      <li class="toc-l2">4.2 Struktur Kelas Entity ................................................... 21</li>
+      <li class="toc-l2">4.3 Struktur Kelas DTO ...................................................... 25</li>
+      <li class="toc-l2">4.4 Struktur Kelas Controller ............................................... 27</li>
+      <li class="toc-l2">4.5 Struktur Kelas Service dan Repository .................................. 28</li>
+      <li class="toc-l1">BAB V &mdash; IMPLEMENTASI ..................................................... 29</li>
+      <li class="toc-l2">5.1 Konfigurasi API Key dan Environment .................................... 29</li>
+      <li class="toc-l2">5.2 Implementasi Chatbot Siska ............................................. 31</li>
+      <li class="toc-l2">5.3 Penanganan Error (Exception Handling) ................................. 35</li>
+      <li class="toc-l2">5.4 Keamanan Sistem (Spring Security &amp; JWT) ................................ 37</li>
+      <li class="toc-l1">BAB VI &mdash; DEPLOYMENT DAN CLOUDFLARE ..................................... 39</li>
+      <li class="toc-l2">6.1 Konfigurasi Server dan Port ............................................ 39</li>
+      <li class="toc-l2">6.2 Deploy Aplikasi .......................................................... 40</li>
+      <li class="toc-l2">6.3 Cloudflare sebagai Reverse Proxy ....................................... 41</li>
+      <li class="toc-l1">BAB VII &mdash; PENGUJIAN ...................................................... 43</li>
+      <li class="toc-l2">7.1 Skenario Pengujian Black Box ........................................... 43</li>
+      <li class="toc-l2">7.2 Hasil Pengujian .......................................................... 46</li>
+      <li class="toc-l1">BAB VIII &mdash; KESIMPULAN .................................................... 48</li>
+      <li class="toc-l2">8.1 Kesimpulan .............................................................. 48</li>
+      <li class="toc-l2">8.2 Saran .................................................................... 49</li>
+      <li class="toc-l1">DAFTAR PUSTAKA ............................................................. 50</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB I — PENDAHULUAN -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB I &mdash; PENDAHULUAN</h1>
+
+  <h2 class="sub-bab">1.1 Latar Belakang</h2>
+  <p class="no-indent">Ketahanan pangan merupakan salah satu pilar utama pembangunan nasional yang strategis dan multidimensional. Undang-Undang Nomor 18 Tahun 2012 tentang Pangan mendefinisikan ketahanan pangan sebagai kondisi terpenuhinya pangan bagi negara sampai dengan perseorangan, yang tercermin dari tersedianya pangan yang cukup, baik jumlah maupun mutunya, aman, beragam, bergizi, merata, dan terjangkau serta tidak bertentangan dengan agama, keyakinan, dan budaya masyarakat. Untuk mewujudkan ketahanan pangan yang tangguh, diperlukan sistem informasi yang mampu mengelola data secara komprehensif, akurat, dan real-time. Sayangnya, banyak instansi pengelola ketahanan pangan di tingkat desa dan kecamatan masih mengandalkan pencatatan manual menggunakan dokumen kertas atau spreadsheet sederhana yang rentan terhadap kesalahan, redundansi data, serta sulit untuk diakses dan dianalisis secara cepat.</p>
+  <p>Permasalahan tersebut menjadi dasar pengembangan SIMBADA PANGAN (Sistem Informasi Manajemen Basis Data Pangan), yaitu sebuah aplikasi berbasis web yang dirancang untuk mengelola data ketahanan pangan secara digital dan terstruktur. Sistem ini mencakup enam domain data utama, yaitu: (1) data pengguna sistem (<em>users</em>), (2) data kelompok tani (<em>kelompok_tani</em>), (3) data petani (<em>petani</em>), (4) data komoditas pangan (<em>komoditas</em>), (5) data stok pangan (<em>stok_pangan</em>), dan (6) data distribusi pangan (<em>distribusi</em>). Seluruh data tersebut saling terintegrasi melalui relasi basis data relasional dan dapat diakses melalui antarmuka dashboard yang informatif dengan dukungan grafik visual dan tabel interaktif.</p>
+  <p>Lebih jauh lagi, dalam era transformasi digital yang semakin pesat, pemanfaatan kecerdasan buatan (artificial intelligence) dalam sistem informasi menjadi sebuah kebutuhan yang mendesak. Teknologi AI dapat membantu pengguna untuk berinteraksi dengan sistem secara lebih alami melalui komunikasi bahasa manusia. Dalam konteks SIMBADA PANGAN, kebutuhan akan asisten virtual yang cerdas muncul dari kenyataan bahwa admin dan petugas di lapangan sering kali membutuhkan informasi secara cepat tanpa harus menavigasi menu-menu aplikasi secara manual. Oleh karena itu, SIMBADA PANGAN dilengkapi dengan chatbot bernama "Siska" — Asisten Pintar SIMBADA PANGAN — yang terintegrasi dengan Google Gemini API (model <code>gemini-2.5-flash</code>) untuk memberikan respons yang kontekstual, relevan, dan ramah terhadap pertanyaan pengguna seputar data ketahanan pangan dan penggunaan aplikasi.</p>
+  <p>Kombinasi antara sistem pengelolaan data yang terstruktur dan asisten AI yang responsif ini diharapkan mampu menjadi solusi yang efektif bagi dinas pangan, pengelola sektor pertanian, dan pihak terkait dalam memantau dan mengelola ketahanan pangan secara real-time dan berbasis data yang akurat.</p>
+
+  <h2 class="sub-bab">1.2 Rumusan Masalah</h2>
+  <p class="no-indent">Berdasarkan latar belakang yang telah diuraikan, dapat dirumuskan beberapa permasalahan yang menjadi fokus utama dalam proyek SIMBADA PANGAN, yaitu:</p>
+  <ol>
+    <li><strong>Bagaimana merancang dan membangun sistem informasi manajemen basis data pangan yang terintegrasi</strong> untuk mengelola data petani, kelompok tani, komoditas, stok pangan, dan distribusi pangan secara digital dan terstruktur menggunakan arsitektur monolitik berlapis (layered architecture) dengan framework Java Spring Boot?</li>
+    <li><strong>Mengapa asisten AI (chatbot) dibutuhkan dan bagaimana cara mengintegrasikannya</strong> ke dalam sistem informasi ketahanan pangan? Chatbot "Siska" dirancang untuk membantu admin dan petugas dalam memantau data secara real-time, menjawab pertanyaan seputar struktur data, alur bisnis, dan penggunaan aplikasi tanpa harus meninggalkan halaman dashboard yang sedang diakses.</li>
+    <li><strong>Bagaimana mengimplementasikan keamanan akses pada sistem</strong> dengan menerapkan JWT (JSON Web Token) authentication dan role-based access control (RBAC) yang membedakan hak akses antara Administrator (ADMIN) dan Petugas (PETUGAS)?</li>
+    <li><strong>Bagaimana menangani error dan exception</strong> pada komunikasi HTTP antara aplikasi dengan layanan eksternal (Google Gemini API) serta antara aplikasi dengan frontend secara konsisten menggunakan <em>Global Exception Handler</em>?</li>
+    <li><strong>Bagaimana mendeply aplikasi</strong> dan mengamankannya dengan Cloudflare sebagai reverse proxy yang menyediakan SSL, proteksi DDoS, dan optimalisasi routing jaringan?</li>
+  </ol>
+
+  <h2 class="sub-bab">1.3 Tujuan dan Manfaat</h2>
+  <p class="no-indent"><strong>Tujuan</strong> dari proyek SIMBADA PANGAN adalah sebagai berikut:</p>
+  <ol>
+    <li>Merancang dan mengimplementasikan sistem informasi manajemen basis data pangan yang mampu mengelola data petani, kelompok tani, komoditas, stok pangan, dan distribusi pangan secara digital, terstruktur, dan real-time menggunakan framework Java Spring Boot.</li>
+    <li>Mengintegrasikan layanan kecerdasan buatan Google Gemini API ke dalam sistem dalam bentuk chatbot bernama "Siska" yang dapat memberikan informasi dan asistensi kepada pengguna secara kontekstual dan interaktif.</li>
+    <li>Menerapkan sistem keamanan berbasis token JWT dengan kontrol akses berbasis peran (role-based access control) untuk melindungi data dan membedakan fungsionalitas berdasarkan level pengguna.</li>
+    <li>Mendeply aplikasi pada server production dengan Cloudflare sebagai lapisan keamanan dan optimasi jaringan.</li>
+  </ol>
+  <p class="no-indent"><strong>Manfaat</strong> yang diharapkan dari pengembangan sistem ini meliputi:</p>
+  <ol>
+    <li>Memudahkan dinas pangan, pengelola sektor pertanian, dan pihak terkait dalam mencatat, memantau, dan menganalisis data petani, kelompok tani, komoditas, stok, dan distribusi pangan secara digital.</li>
+    <li>Meningkatkan efisiensi kerja petugas dengan adanya asisten virtual Siska yang dapat menjawab pertanyaan seputar aplikasi dan data secara instan.</li>
+    <li>Menyediakan data yang akurat dan real-time untuk mendukung pengambilan keputusan di bidang ketahanan pangan.</li>
+    <li>Menjadi referensi dan model bagi pengembangan sistem informasi serupa di instansi pemerintahan lainnya.</li>
+  </ol>
+
+  <h2 class="sub-bab">1.4 Batasan Masalah</h2>
+  <p class="no-indent">Agar pembahasan lebih terfokus dan mendalam, ruang lingkup proyek ini dibatasi pada hal-hal berikut:</p>
+  <ol>
+    <li><strong>Arsitektur sistem</strong> menggunakan model monolitik layered (berlapis) yang terdiri dari Controller, Service, Repository, Entity, dan DTO, belum menggunakan arsitektur microservices.</li>
+    <li><strong>Database</strong> yang digunakan adalah MySQL untuk lingkungan production dan H2 (in-memory) untuk lingkungan development. Belum menggunakan database non-relasional (NoSQL).</li>
+    <li><strong>Chatbot Siska</strong> hanya dapat memberikan informasi seputar struktur data, alur bisnis, panduan penggunaan aplikasi, dan pengetahuan umum ketahanan pangan/pertanian Indonesia. Siska tidak memiliki akses langsung ke database sehingga tidak dapat memberikan data real-time seperti jumlah petani terkini atau stok hari ini.</li>
+    <li><strong>API Gemini</strong> yang digunakan adalah model <code>gemini-2.5-flash</code> (atau alternatif <code>gemini-3.5-flash</code>) dengan parameter <code>temperature: 0.7</code> dan <code>maxOutputTokens: 1024</code>.</li>
+    <li><strong>Frontend</strong> menggunakan HTML, CSS, dan JavaScript murni (vanilla JS) tanpa framework frontend seperti React, Vue, atau Angular.</li>
+    <li><strong>Keamanan</strong> menggunakan autentikasi JWT sederhana dengan secret key yang dikonfigurasi di <code>application.properties</code>. Belum menggunakan OAuth2 atau SSO (Single Sign-On).</li>
+  </ol>
+
+  <h2 class="sub-bab">1.5 Metodologi Pengembangan</h2>
+  <p class="no-indent">Pengembangan sistem SIMBADA PANGAN mengikuti metodologi <em>Waterfall</em> yang dimodifikasi dengan tahapan sebagai berikut:</p>
+  <ol>
+    <li><strong>Analisis Kebutuhan:</strong> Mengidentifikasi kebutuhan sistem melalui studi literatur dan wawancara dengan calon pengguna. Tahap ini menghasilkan dokumen kebutuhan fungsional dan non-fungsional.</li>
+    <li><strong>Perancangan:</strong> Merancang arsitektur sistem, desain basis data (ERD), class diagram OOP, dan desain antarmuka pengguna.</li>
+    <li><strong>Implementasi:</strong> Menulis kode program menggunakan Java 21, Spring Boot 3.3.0, dan teknologi pendukung lainnya sesuai dengan desain yang telah dibuat.</li>
+    <li><strong>Pengujian:</strong> Melakukan pengujian fungsional menggunakan metode Black Box Testing untuk setiap endpoint API dan fitur frontend.</li>
+    <li><strong>Deployment:</strong> Mendeply aplikasi ke server production dan mengonfigurasi Cloudflare Tunnel untuk akses publik yang aman.</li>
+  </ol>
+
+  <h2 class="sub-bab">1.6 Sistematika Penulisan</h2>
+  <p class="no-indent">Laporan ini disusun dalam delapan bab yang sistematis. Bab I menguraikan latar belakang, rumusan masalah, tujuan, manfaat, batasan masalah, serta metodologi pengembangan. Bab II menyajikan studi kasus yang mencakup deskripsi kasus, skenario penggunaan, dan analisis kebutuhan. Bab III membahas arsitektur sistem secara menyeluruh termasuk alur request data dan integrasi Gemini API. Bab IV mendeskripsikan desain berorientasi objek (OOP) dalam bentuk class diagram dan penjelasan masing-masing kelas. Bab V menguraikan implementasi teknis, termasuk konfigurasi API key, logika chatbot, penanganan error, dan keamanan. Bab VI membahas deployment dan peran Cloudflare. Bab VII menyajikan pengujian sistem. Bab VIII menutup laporan dengan kesimpulan dan saran.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB II — STUDI KASUS -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB II &mdash; STUDI KASUS</h1>
+
+  <h2 class="sub-bab">2.1 Deskripsi Kasus</h2>
+  <p class="no-indent">SIMBADA PANGAN dirancang untuk menyelesaikan permasalahan manajemen data ketahanan pangan di tingkat desa dan kecamatan. Studi kasus yang menjadi acuan pengembangan sistem ini adalah pengelolaan data pangan oleh Dinas Ketahanan Pangan dan sektor pertanian di wilayah Kabupaten Bandung, Jawa Barat. Dalam praktiknya, dinas tersebut bertanggung jawab untuk mencatat dan memantau:</p>
+  <ol>
+    <li><strong>Petani:</strong> Data individu petani yang meliputi NIK (16 digit), nama, alamat, nomor telepon, luas lahan (dalam hektar), dan afiliasi kelompok tani. Setiap petani dapat tergabung dalam satu kelompok tani (relasi Many-to-One).</li>
+    <li><strong>Kelompok Tani:</strong> Unit organisasi petani di tingkat desa yang terdiri dari 10&ndash;25 anggota. Data meliputi nama kelompok, nama ketua, alamat, desa, kecamatan, dan jumlah anggota.</li>
+    <li><strong>Komoditas Pangan:</strong> Jenis-jenis pangan yang dikelola, seperti beras premium, jagung pipil, cabai merah, gula pasir, minyak goreng, bawang merah, telur ayam, dan daging sapi. Setiap komoditas memiliki kategori (kategori pangan), satuan, dan harga referensi.</li>
+    <li><strong>Stok Pangan:</strong> Catatan jumlah stok per komoditas di setiap gudang penyimpanan. Lokasi gudang meliputi Gudang Utama (Gedebage), Gudang A (Cibiru), Gudang B (Ujungberung), dan Gudang C (Arcamanik).</li>
+    <li><strong>Distribusi Pangan:</strong> Transaksi pendistribusian pangan dari gudang ke berbagai tujuan (desa, kecamatan, atau instansi) dengan status PROSES, SELESAI, atau BATAL serta jenis distribusi: BANTUAN, JUAL, atau HIBAH.</li>
+  </ol>
+  <p>Sebelum adanya SIMBADA PANGAN, pencatatan data-data tersebut dilakukan secara manual menggunakan buku register dan spreadsheet Microsoft Excel. Proses ini memiliki beberapa kelemahan signifikan: (a) rentan terhadap kehilangan data, (b) tidak ada mekanisme backup yang terstruktur, (c) sulit melakukan pencarian dan pemfilteran data, (d) tidak ada kontrol akses berbasis peran, dan (e) tidak ada sistem yang dapat memberikan asistensi cerdas kepada pengguna. Oleh karena itu, SIMBADA PANGAN hadir untuk menjawab semua kelemahan tersebut melalui digitalisasi dan otomatisasi proses pengelolaan data.</p>
+
+  <h2 class="sub-bab">2.2 Skenario Penggunaan Aplikasi</h2>
+  <p class="no-indent">Berikut adalah skenario penggunaan aplikasi SIMBADA PANGAN berdasarkan peran pengguna:</p>
+
+  <h3 class="sub-sub">2.2.1 Skenario Administrator (ADMIN)</h3>
+  <p>Seorang administrator (kepala dinas atau pengelola sistem) login ke aplikasi melalui halaman <code>/login.html</code> dengan memasukkan username dan password yang telah terdaftar. Sistem melakukan autentikasi dengan memverifikasi kredensial melalui endpoint <code>POST /api/v1/auth/login</code> dan mengembalikan token JWT yang berlaku selama 24 jam. Setelah login, administrator diarahkan ke halaman dashboard (<code>/dashboard.html</code>) yang menampilkan ringkasan data dalam bentuk kartu statistik (total petani, total kelompok tani, total stok, distribusi aktif), grafik batang stok per komoditas, grafik donat distribusi berdasarkan jenis, serta tabel distribusi terbaru.</p>
+  <p>Dari sidebar navigasi, administrator dapat mengakses modul-modul berikut dengan hak akses penuh (CRUD &mdash; Create, Read, Update, Delete):</p>
+  <ul>
+    <li><strong>Petani:</strong> Menambah, mengedit, melihat, dan menghapus data petani. Pencarian berdasarkan NIK, nama, atau kelompok tani. Filter berdasarkan kelompok tani.</li>
+    <li><strong>Kelompok Tani:</strong> Mengelola data kelompok tani. Menambah anggota, melihat detail, mengedit, dan menghapus.</li>
+    <li><strong>Komoditas:</strong> Mengelola daftar komoditas pangan beserta kategori dan harga referensi.</li>
+    <li><strong>Stok Pangan:</strong> Mencatat stok masuk, melihat stok berdasarkan gudang atau komoditas, dan mengedit data stok.</li>
+    <li><strong>Distribusi:</strong> Mengelola transaksi distribusi, mengkonfirmasi pengiriman (dari PROSES ke SELESAI), membatalkan distribusi, dan menghapus data distribusi yang sudah batal.</li>
+    <li><strong>Pengguna:</strong> Mengelola akun pengguna sistem (khusus ADMIN).</li>
+  </ul>
+  <p>Administrator juga dapat menggunakan chatbot Siska yang muncul sebagai floating button di pojok kanan bawah halaman. Siska siap menjawab pertanyaan seputar tata cara pengisian data, arti field, relasi antar entitas, dan panduan umum penggunaan aplikasi.</p>
+
+  <h3 class="sub-sub">2.2.2 Skenario Petugas (PETUGAS)</h3>
+  <p>Seorang petugas lapangan login ke sistem melalui halaman yang sama. Setelah autentikasi, petugas diarahkan ke <code>/petugas-dashboard.html</code> dengan tampilan yang disesuaikan. Hak akses petugas terbatas: dapat melihat data dan menambah/mengedit data, tetapi tidak dapat menghapus data. Menu navigasi yang tersedia juga lebih terbatas dibandingkan administrator. Petugas banyak berinteraksi dengan modul Petani, Kelompok Tani, dan Stok Pangan untuk mencatat hasil pendataan lapangan.</p>
+
+  <h3 class="sub-sub">2.2.3 Skenario Chatbot Siska</h3>
+  <p>Ketika seorang pengguna (admin atau petugas) mengklik tombol floating chatbot, panel chat akan terbuka dengan animasi slide-up. Siska menyapa pengguna dengan hangat dan menawarkan bantuan. Pengguna dapat mengetik pertanyaan seperti "Bagaimana cara menambah data petani?", "Apa saja kategori komoditas?", atau "Apa itu status PROSES pada distribusi?". Pertanyaan dikirim ke backend melalui <code>POST /api/v1/chat</code>, diteruskan ke Google Gemini API, dan jawaban ditampilkan di panel chat dalam format teks dengan dukungan Markdown minimal (bold).</p>
+
+  <h2 class="sub-bab">2.3 Analisis Kebutuhan</h2>
+  <p class="no-indent">Berdasarkan studi kasus yang telah diuraikan, kebutuhan sistem SIMBADA PANGAN dapat dikategorikan sebagai berikut:</p>
+
+  <h3 class="sub-sub">2.3.1 Kebutuhan Fungsional</h3>
+  <ol>
+    <li>Sistem mampu melakukan autentikasi pengguna menggunakan JWT dengan dua role: ADMIN dan PETUGAS.</li>
+    <li>Sistem mampu mengelola (CRUD) data petani, kelompok tani, komoditas, stok pangan, dan distribusi.</li>
+    <li>Sistem mampu menampilkan dashboard dengan statistik ringkasan, grafik, dan tabel distribusi terbaru.</li>
+    <li>Sistem mampu memproses perubahan status distribusi (konfirmasi dan batal).</li>
+    <li>Sistem mampu menerima pesan dari pengguna, mengirimkannya ke Google Gemini API, dan menampilkan respons chatbot.</li>
+    <li>Sistem mampu membedakan tampilan dan fungsionalitas berdasarkan role pengguna.</li>
+    <li>Sistem mampu memberikan respons error yang konsisten melalui Global Exception Handler.</li>
+  </ol>
+
+  <h3 class="sub-sub">2.3.2 Kebutuhan Non-Fungsional</h3>
+  <ol>
+    <li><strong>Keamanan:</strong> Semua endpoint API (kecuali login, register, chat, dan aset statis) dilindungi dengan JWT authentication.</li>
+    <li><strong>Kinerja:</strong> Respons API untuk operasi CRUD standar tidak boleh melebihi 2 detik. Chatbot response tidak boleh melebihi 10 detik (tergantung koneksi ke Gemini API).</li>
+    <li><strong>Portabilitas:</strong> Aplikasi dapat dijalankan di lingkungan development (H2 in-memory) dan production (MySQL).</li>
+    <li><strong>Skalabilitas:</strong> Arsitektur layered memungkinkan penggantian atau penambahan komponen tanpa mengubah seluruh sistem.</li>
+    <li><strong>Availability:</strong> Aplikasi diakses melalui Cloudflare Tunnel yang menyediakan SSL, DDoS protection, dan routing optimal.</li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB III — ARSITEKTUR SISTEM -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB III &mdash; ARSITEKTUR SISTEM</h1>
+
+  <h2 class="sub-bab">3.1 Arsitektur Umum Sistem</h2>
+  <p class="no-indent">SIMBADA PANGAN mengadopsi arsitektur monolitik berlapis (layered architecture) yang terdiri dari lima lapisan utama: Presentation Layer (Frontend), Controller Layer, Service Layer, Repository Layer, dan Database Layer. Setiap lapisan memiliki tanggung jawab yang terpisah dan jelas sesuai dengan prinsip <em>Separation of Concerns</em>. Arsitektur ini dipilih karena kesederhanaannya, kemudahan dalam pengembangan dan debugging, serta kesesuaian dengan kompleksitas proyek yang masih dalam skala menengah. Berikut adalah penjelasan masing-masing lapisan:</p>
+
+  <ol>
+    <li><strong>Presentation Layer (Frontend):</strong> Merupakan antarmuka pengguna berbasis web yang dibangun menggunakan HTML5, CSS3, dan JavaScript murni (vanilla JS). Halaman-halaman statis ditempatkan di direktori <code>src/main/resources/static/</code> dan disajikan langsung oleh server Spring Boot. Pengguna berinteraksi dengan sistem melalui halaman login (<code>login.html</code>), dashboard (<code>dashboard.html</code>), halaman petugas (<code>petugas-dashboard.html</code>), dan halaman manajemen data (<code>pages/petani.html</code>, <code>pages/stok.html</code>, dll.). Komunikasi antara frontend dan backend dilakukan melalui REST API menggunakan fetch API JavaScript dengan format JSON.</li>
+    <li><strong>Controller Layer:</strong> Lapisan ini bertanggung jawab menangani HTTP request dari client dan mengembalikan HTTP response. Controller dianotasi dengan <code>@RestController</code> dan memetakan URL endpoint melalui <code>@RequestMapping</code>. Controller hanya bertugas sebagai penerima request dan pengembali response, tidak mengandung logika bisnis. Logika bisnis didelegasikan ke Service Layer.</li>
+    <li><strong>Service Layer:</strong> Lapisan ini mengandung seluruh logika bisnis aplikasi. Service berbentuk interface (kontrak) dan implementation class (impl). Penggunaan interface memungkinkan penerapan prinsip <em>Dependency Inversion</em> dari SOLID dan memudahkan pengujian unit dengan mock object.</li>
+    <li><strong>Repository Layer:</strong> Lapisan akses data yang menggunakan Spring Data JPA. Repository berbentuk interface yang memperluas <code>JpaRepository&lt;T, ID&gt;</code>, sehingga method CRUD standar (save, findById, findAll, deleteById) tersedia secara otomatis tanpa perlu implementasi manual.</li>
+    <li><strong>Database Layer:</strong> Basis data relasional MySQL yang menyimpan seluruh data aplikasi. Untuk keperluan development, digunakan H2 in-memory database dengan mode kompatibilitas MySQL.</li>
+  </ol>
+
+  <p>Selain kelima lapisan utama tersebut, terdapat lapisan pendukung yaitu:</p>
+  <ul>
+    <li><strong>DTO Layer (Data Transfer Object):</strong> Objek yang digunakan untuk mentransfer data antar lapisan, khususnya antara Controller dan Service, serta antara Controller dan Client. DTO mencegah eksposur langsung entity ke client (prinsip encapsulation).</li>
+    <li><strong>Config Layer:</strong> Berisi kelas konfigurasi seperti <code>SecurityConfig</code> (konfigurasi Spring Security), <code>CorsConfig</code> (Cross-Origin Resource Sharing), <code>JwtAuthenticationFilter</code> (filter autentikasi JWT), dan <code>GlobalExceptionHandler</code> (penanganan error global).</li>
+  </ul>
+
+  <p>Diagram arsitektur sistem dapat digambarkan sebagai berikut:</p>
+  <div class="code-block" style="font-size:10pt; text-align:center; white-space:normal;">
+    ┌─────────────────────────────────────────────────────────────┐<br>
+    │                       CLIENT (Browser)                      │<br>
+    │          HTML/CSS/JS &mdash; Dashboard &amp; Chat Widget         │<br>
+    └──────────┬──────────────────────────────────────┬──────────┘<br>
+               │  HTTPS (via Cloudflare)              │<br>
+               ▼                                      │<br>
+    ┌──────────────────────────────┐                   │<br>
+    │        CLOUDFLARE            │                   │<br>
+    │  Reverse Proxy · SSL · CDN   │                   │<br>
+    └──────────┬───────────────────┘                   │<br>
+               │  HTTP (internal)                      │<br>
+               ▼                                       ▼<br>
+    ┌─────────────────────────────────────────────────────────────┐<br>
+    │                    SPRING BOOT APPLICATION                   │<br>
+    │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────┐  │<br>
+    │  │Controller│→ │ Service  │→ │Repository│→ │  Database   │<br>
+    │  │  Layer   │  │  Layer   │  │  Layer   │  │  (MySQL)    │<br>
+    │  └──────────┘  └──────────┘  └──────────┘  └────────────┘  │<br>
+    │        │                                                   │<br>
+    │        ▼                                                   │<br>
+    │  ┌─────────────────────────────────────────────────┐       │<br>
+    │  │         ChatbotService → Gemini API (Google)      │       │<br>
+    │  └─────────────────────────────────────────────────┘       │<br>
+    └─────────────────────────────────────────────────────────────┘<br>
+  </div>
+  <p class="figure-caption">Gambar 3.1 &mdash; Arsitektur Umum Sistem SIMBADA PANGAN</p>
+
+  <h2 class="sub-bab">3.2 Alur Request Data</h2>
+  <p class="no-indent">Untuk memberikan gambaran yang lebih konkret, berikut adalah alur request data ketika seorang administrator membuka halaman dashboard:</p>
+  <ol>
+    <li><strong>Inisiasi:</strong> Pengguna membuka <code>https://api.simbadapangan.com/dashboard.html</code> (atau <code>http://localhost:8081/dashboard.html</code> di lingkungan lokal). Browser memuat file HTML, CSS, dan JavaScript dari server Spring Boot.</li>
+    <li><strong>Autentikasi:</strong> Skrip JavaScript di <code>dashboard.html</code> memeriksa token JWT yang tersimpan di <code>sessionStorage</code> atau <code>localStorage</code>. Jika token tidak ditemukan, pengguna diarahkan ke <code>/login.html</code>.</li>
+    <li><strong>Request Dashboard Data:</strong> Setelah halaman dashboard dimuat, JavaScript memanggil fungsi async untuk mengambil data dari endpoint <code>GET /api/v1/dashboard</code> dengan menyertakan header <code>Authorization: Bearer &lt;token&gt;</code>.</li>
+    <li><strong>Cloudflare (jika production):</strong> Request HTTP dari browser melewati Cloudflare terlebih dahulu. Cloudflare bertindak sebagai reverse proxy — memvalidasi SSL, mengoptimalkan routing melalui CDN, dan meneruskan request ke server origin (aplikasi Spring Boot) melalui Cloudflare Tunnel.</li>
+    <li><strong>Spring Security Filter:</strong> Request masuk ke Spring Boot dan melewati filter keamanan. <code>JwtAuthenticationFilter</code> mengekstrak token JWT dari header Authorization, memvalidasi signature dan expiry, lalu mengisi konteks keamanan Spring (SecurityContextHolder) dengan detail pengguna.</li>
+    <li><strong>Controller:</strong> Setelah autentikasi berhasil, request diteruskan ke <code>DashboardController.getDashboard()</code>. Controller tidak melakukan logika bisnis apapun, melainkan memanggil service-service terkait untuk mengumpulkan data.</li>
+    <li><strong>Service:</strong> <code>PetaniService.findAll()</code>, <code>KelompokTaniService.findAll()</code>, <code>KomoditasService.findAll()</code>, <code>StokPanganService.findAll()</code>, dan <code>DistribusiService.findAll()</code> dipanggil. Service memproses logika bisnis seperti menghitung total stok, mengelompokkan data per komoditas, mengurutkan distribusi terbaru, dan mengubah entity menjadi DTO.</li>
+    <li><strong>Repository:</strong> Service memanggil method Repository (misalnya <code>PetaniRepository.findAll()</code>) yang merupakan turunan <code>JpaRepository</code>. Spring Data JPA mengenerate query SQL yang sesuai dan mengeksekusinya ke database MySQL.</li>
+    <li><strong>Database:</strong> Database MySQL mengembalikan hasil query dalam bentuk ResultSet, yang di-mapping oleh Hibernate (JPA provider) menjadi entity Java.</li>
+    <li><strong>Response:</strong> Data dari service dikembalikan ke Controller, dibungkus dalam <code>ApiResponse</code> dengan format JSON yang konsisten, lalu dikirimkan sebagai HTTP response ke client (browser).</li>
+    <li><strong>Rendering:</strong> JavaScript menerima response JSON, memperbarui elemen DOM: mengisi nilai statistik <code>(#statPetani)</code>, merender grafik Chart.js (bar chart dan donut chart), serta mengisi tabel distribusi terbaru.</li>
+  </ol>
+
+  <h2 class="sub-bab">3.3 Integrasi Google Gemini API</h2>
+  <p class="no-indent">Salah satu fitur unggulan SIMBADA PANGAN adalah integrasi dengan Google Gemini API yang memungkinkan chatbot Siska memberikan respons yang cerdas dan kontekstual. Alur integrasi ini dirancang dengan mempertimbangkan aspek keamanan, fault tolerance, dan pengalaman pengguna.</p>
+
+  <h3 class="sub-sub">3.3.1 Alur Request Chatbot</h3>
+  <p>Ketika pengguna mengirimkan pesan melalui widget chatbot di frontend, alur berikut terjadi:</p>
+  <ol>
+    <li>JavaScript di <code>chatbot.js</code> menangkap event submit (Enter atau klik tombol kirim). Pesan user ditampilkan sebagai bubble chat (sebelah kanan, warna hijau) dan dikirim ke backend melalui <code>POST /api/v1/chat</code> dengan body JSON <code>{"message": "teks pesan"}</code>.</li>
+    <li>Request masuk ke <code>ChatController.sendMessage()</code> yang dianotasi dengan <code>@PostMapping("/chat")</code>. Validasi menggunakan <code>@Valid</code> memastikan bahwa field <code>message</code> tidak kosong dan tidak melebihi 1000 karakter (sesuai validasi di <code>ChatRequest</code>).</li>
+    <li>Controller memanggil <code>ChatbotService.processMessage(message)</code>.</li>
+    <li>Di dalam <code>ChatbotService</code>, method <code>callGeminiApi(userMessage)</code> menyusun HTTP request ke Gemini API dengan langkah-langkah berikut:
+      <ul>
+        <li>Membaca API key dari <code>@Value("${gemini.api.key}")</code> (diambil dari application.properties).</li>
+        <li>Menyusun request body JSON yang terdiri dari <code>system_instruction</code> (berisi SYSTEM_PROMPT untuk membentuk kepribadian Siska), <code>contents</code> (berisi pesan user dengan role "user"), <code>generationConfig</code> (temperature 0.7, maxOutputTokens 1024, topP 0.95), dan <code>safetySettings</code> (BLOCK_ONLY_HIGH untuk semua kategori).</li>
+        <li>Mengirim POST request ke URL <code>https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={API_KEY}</code>.</li>
+      </ul>
+    </li>
+    <li>Gemini API memproses prompt dan mengembalikan response JSON yang berisi teks jawaban.</li>
+    <li>ChatbotService mengekstrak teks dari <code>response.candidates[0].content.parts[0].text</code> dan mengembalikannya sebagai <code>ChatResponse</code>.</li>
+    <li>ChatController membungkus respons dalam <code>ApiResponse.success()</code> dan mengirimkannya ke frontend.</li>
+    <li>Frontend menampilkan teks jawaban sebagai bubble chat (sebelah kiri, warna putih) dengan format Markdown minimal (bold).</li>
+  </ol>
+
+  <h3 class="sub-sub">3.3.2 System Prompt dan Kepribadian Siska</h3>
+  <p>System prompt merupakan elemen krusial dalam membentuk perilaku chatbot Siska. Prompt ini ditulis dalam Bahasa Indonesia dan terdiri dari beberapa bagian utama:</p>
+  <ol>
+    <li><strong>Identitas:</strong> Menyatakan bahwa Siska adalah asisten pintar SIMBADA PANGAN yang dikembangkan oleh tim mahasiswa ITENAS Bandung. Siska tidak boleh menyebut dirinya sebagai AI atau model bahasa.</li>
+    <li><strong>Kepribadian:</strong> Ceria, ramah, energik seperti penyuluh pertanian. Menggunakan sapaan hangat dan bahasa yang mudah dipahami.</li>
+    <li><strong>Fitur Aplikasi (7 modul):</strong> Penjelasan lengkap mengenai Modul Auth &amp; Pengguna, Petani, Kelompok Tani, Komoditas, Stok Pangan, Distribusi, dan Dashboard &amp; Navigasi. Termasuk deskripsi endpoint, field, relasi, aturan bisnis, dan tampilan frontend.</li>
+    <li><strong>Pengetahuan Umum:</strong> Teknik bertani, jenis pupuk, musim tanam, hama dan penyakit tanaman, kebijakan ketahanan pangan nasional (Pompanisasi, IP400, food estate, CBP, Raskin), gizi pangan (4 sehat 5 sempurna, B2SA), dan komoditas strategis.</li>
+    <li><strong>Keterbatasan:</strong> Siska tidak bisa mengakses database langsung. Pertanyaan tentang data real-time harus diarahkan ke dashboard.</li>
+    <li><strong>Aturan Percakapan:</strong> Tidak menyebut prompt, tidak menulis kode pemrograman kecuali diminta, mengarahkan pertanyaan di luar topik secara sopan.</li>
+  </ol>
+  <p>System prompt ini dikirim ke Gemini API melalui parameter <code>system_instruction</code> yang merupakan fitur resmi dari Gemini API untuk memberikan instruksi sistem pada model.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB IV — DESAIN OOP -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB IV &mdash; DESAIN OOP (CLASS DIAGRAM)</h1>
+
+  <h2 class="sub-bab">4.1 Prinsip OOP yang Diterapkan</h2>
+  <p class="no-indent">SIMBADA PANGAN dibangun dengan menerapkan prinsip-prinsip Pemrograman Berorientasi Objek (OOP) secara konsisten. Berikut adalah penerapan masing-masing prinsip:</p>
+
+  <table>
+    <tr><th style="width:25%;">Prinsip OOP</th><th>Implementasi dalam SIMBADA PANGAN</th></tr>
+    <tr>
+      <td><strong>Encapsulation</strong></td>
+      <td>Semua entity (Petani, KelompokTani, Komoditas, StokPangan, Distribusi, User) menggunakan <em>private fields</em> dengan getter dan setter yang dihasilkan oleh Lombok (<code>@Getter @Setter</code>). Entity hanya mengekspos field melalui method getter, bukan secara langsung.</td>
+    </tr>
+    <tr>
+      <td><strong>Inheritance</strong></td>
+      <td><code>BaseEntity</code> adalah superclass (abstract class) yang mewariskan atribut <code>id</code>, <code>createdAt</code>, dan <code>updatedAt</code> ke semua entity. Entity lain (Petani, KelompokTani, dll.) memperluas <code>BaseEntity</code> dengan kata kunci <code>extends</code>.</td>
+    </tr>
+    <tr>
+      <td><strong>Polymorphism</strong></td>
+      <td>Entity <code>Distribusi</code> memiliki method <code>konfirmasi()</code> dan <code>batalkan(String alasan)</code> yang dipanggil secara polymorphic di <code>DistribusiServiceImpl</code>. Method <code>@Override</code> pada setiap ServiceImpl juga merupakan bentuk polymorphism (method overriding).</td>
+    </tr>
+    <tr>
+      <td><strong>Abstraction</strong></td>
+      <td>Service layer dipisahkan menjadi interface (kontrak) dan implementation class. Interface seperti <code>PetaniService</code>, <code>DistribusiService</code>, dll. mendefinisikan method signature tanpa detail implementasi. Implementasi disediakan oleh kelas <code>PetaniServiceImpl</code>, <code>DistribusiServiceImpl</code>, dll.</td>
+    </tr>
+    <tr>
+      <td><strong>Abstract Class</strong></td>
+      <td><code>BaseEntity</code> dideklarasikan sebagai <em>abstract class</em> dengan <code>@MappedSuperclass</code>, yang berarti tidak dapat diinstansiasi langsung dan menjadi cetak biru untuk entity turunan.</td>
+    </tr>
+  </table>
+  <p class="table-title">Tabel 4.1 &mdash; Penerapan Prinsip OOP</p>
+
+  <h2 class="sub-bab">4.2 Struktur Kelas Entity</h2>
+  <p class="no-indent">Berikut adalah deskripsi terperinci dari setiap kelas entity yang digunakan dalam sistem:</p>
+
+  <h3 class="sub-sub">4.2.1 BaseEntity (Abstract Superclass)</h3>
+  <table>
+    <tr><th>Atribut</th><th>Tipe Data</th><th>Deskripsi</th></tr>
+    <tr><td>id</td><td>Long</td><td>Primary key, auto-increment (GenerationType.IDENTITY)</td></tr>
+    <tr><td>createdAt</td><td>LocalDateTime</td><td>Timestamp pembuatan record, diisi otomatis via @CreationTimestamp</td></tr>
+    <tr><td>updatedAt</td><td>LocalDateTime</td><td>Timestamp terakhir update, diisi otomatis via @UpdateTimestamp</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.2 &mdash; Atribut BaseEntity</p>
+  <p>BaseEntity juga memiliki method <code>@PrePersist</code> (onCreate) dan <code>@PreUpdate</code> (onUpdate) untuk memastikan timestamp terisi dengan benar. Entity ini merupakan abstract class dengan <code>@MappedSuperclass</code>, artinya struktur tabelnya tidak berdiri sendiri melainkan diwariskan ke entity turunan.</p>
+
+  <h3 class="sub-sub">4.2.2 Petani</h3>
+  <table>
+    <tr><th>Atribut</th><th>Tipe Data</th><th>Deskripsi</th></tr>
+    <tr><td>nik</td><td>String</td><td>Nomor Induk Kependudukan (16 digit), unique, not null</td></tr>
+    <tr><td>nama</td><td>String</td><td>Nama lengkap petani</td></tr>
+    <tr><td>alamat</td><td>String (TEXT)</td><td>Alamat tempat tinggal petani</td></tr>
+    <tr><td>noHp</td><td>String</td><td>Nomor telepon (opsional)</td></tr>
+    <tr><td>luasLahan</td><td>BigDecimal</td><td>Luas lahan dalam hektar (presisi 10, skala 2)</td></tr>
+    <tr><td>kelompokTani</td><td>KelompokTani (ManyToOne)</td><td>Relasi ke kelompok tani, fetch type LAZY</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.3 &mdash; Atribut Entity Petani</p>
+
+  <h3 class="sub-sub">4.2.3 KelompokTani</h3>
+  <table>
+    <tr><th>Atribut</th><th>Tipe Data</th><th>Deskripsi</th></tr>
+    <tr><td>namaKelompok</td><td>String</td><td>Nama kelompok tani</td></tr>
+    <tr><td>namaKetua</td><td>String</td><td>Nama ketua kelompok</td></tr>
+    <tr><td>alamat</td><td>String (TEXT)</td><td>Alamat sekretariat kelompok</td></tr>
+    <tr><td>desa</td><td>String</td><td>Desa lokasi kelompok</td></tr>
+    <tr><td>kecamatan</td><td>String</td><td>Kecamatan lokasi kelompok</td></tr>
+    <tr><td>jumlahAnggota</td><td>Integer</td><td>Jumlah anggota (terkini, default 0)</td></tr>
+    <tr><td>petaniList</td><td>List&lt;Petani&gt; (OneToMany)</td><td>Daftar petani anggota kelompok</td></tr>
+    <tr><td>komoditasKelompokTaniList</td><td>List&lt;KomoditasKelompokTani&gt; (OneToMany)</td><td>Daftar relasi komoditas yang dibudidayakan</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.4 &mdash; Atribut Entity KelompokTani</p>
+  <p>KelompokTani juga memiliki method helper <code>addPetani()</code> dan <code>removePetani()</code> yang mengelola relasi bidirectional dengan entity Petani, sekaligus memperbarui field <code>jumlahAnggota</code> secara otomatis.</p>
+
+  <h3 class="sub-sub">4.2.4 Komoditas</h3>
+  <table>
+    <tr><th>Atribut</th><th>Tipe Data</th><th>Deskripsi</th></tr>
+    <tr><td>namaKomoditas</td><td>String</td><td>Nama komoditas pangan</td></tr>
+    <tr><td>kodeKomoditas</td><td>String</td><td>Kode unik komoditas</td></tr>
+    <tr><td>satuan</td><td>String</td><td>Satuan (kg, ton, kwintal)</td></tr>
+    <tr><td>kategori</td><td>KategoriEnum</td><td>Enum kategori pangan</td></tr>
+    <tr><td>hargaReferensi</td><td>BigDecimal</td><td>Harga referensi per satuan (Rp)</td></tr>
+    <tr><td>deskripsi</td><td>String (TEXT)</td><td>Deskripsi komoditas</td></tr>
+    <tr><td>stokList</td><td>List&lt;StokPangan&gt; (OneToMany)</td><td>Daftar stok terkait</td></tr>
+    <tr><td>distribusiList</td><td>List&lt;Distribusi&gt; (OneToMany)</td><td>Daftar distribusi terkait</td></tr>
+    <tr><td>komoditasKelompokTaniList</td><td>List&lt;KomoditasKelompokTani&gt; (OneToMany)</td><td>Relasi dengan kelompok tani (via junction)</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.5 &mdash; Atribut Entity Komoditas</p>
+
+  <h3 class="sub-sub">4.2.5 StokPangan</h3>
+  <table>
+    <tr><th>Atribut</th><th>Tipe Data</th><th>Deskripsi</th></tr>
+    <tr><td>komoditas</td><td>Komoditas (ManyToOne)</td><td>Relasi ke komoditas</td></tr>
+    <tr><td>jumlahStok</td><td>BigDecimal</td><td>Jumlah stok (presisi 15, skala 2)</td></tr>
+    <tr><td>lokasiGudang</td><td>String</td><td>Lokasi/nama gudang penyimpanan</td></tr>
+    <tr><td>tanggalUpdate</td><td>LocalDate</td><td>Tanggal update stok</td></tr>
+    <tr><td>keterangan</td><td>String (TEXT)</td><td>Keterangan tambahan (opsional)</td></tr>
+    <tr><td>updatedBy</td><td>User (ManyToOne)</td><td>Petugas yang mencatat stok</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.6 &mdash; Atribut Entity StokPangan</p>
+
+  <h3 class="sub-sub">4.2.6 Distribusi</h3>
+  <table>
+    <tr><th>Atribut</th><th>Tipe Data</th><th>Deskripsi</th></tr>
+    <tr><td>komoditas</td><td>Komoditas (ManyToOne)</td><td>Relasi ke komoditas yang didistribusikan</td></tr>
+    <tr><td>jumlah</td><td>BigDecimal</td><td>Jumlah barang (presisi 15, skala 2)</td></tr>
+    <tr><td>tanggalDistribusi</td><td>LocalDate</td><td>Tanggal distribusi</td></tr>
+    <tr><td>tujuan</td><td>String</td><td>Tujuan (desa/kecamatan/instansi)</td></tr>
+    <tr><td>jenisDistribusi</td><td>JenisDistribusi (enum)</td><td>BANTUAN, JUAL, atau HIBAH</td></tr>
+    <tr><td>petugas</td><td>User (ManyToOne)</td><td>Petugas yang memproses</td></tr>
+    <tr><td>status</td><td>StatusDistribusi (enum)</td><td>PROSES, SELESAI, atau BATAL</td></tr>
+    <tr><td>catatan</td><td>String (TEXT)</td><td>Catatan distribusi (opsional)</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.7 &mdash; Atribut Entity Distribusi</p>
+  <p>Entity Distribusi memiliki method <code>konfirmasi()</code> yang mengubah status menjadi SELESAI, dan <code>batalkan(String alasan)</code> yang mengubah status menjadi BATAL dan mencatat alasan pembatalan. Kedua method ini merupakan implementasi konsep <strong>Polymorphism</strong> dalam OOP — perilaku yang sama (mengubah status) dengan implementasi yang berbeda.</p>
+
+  <h3 class="sub-sub">4.2.7 Enum Classes</h3>
+  <table>
+    <tr><th>Enum</th><th>Nilai</th><th>Digunakan di Entity</th></tr>
+    <tr><td>Role</td><td>ADMIN, PETUGAS</td><td>User</td></tr>
+    <tr><td>KategoriEnum</td><td>PANGAN_POKOK, SAYURAN, LAUK_PAUK, BAHAN_OLAHAN, dll.</td><td>Komoditas</td></tr>
+    <tr><td>StatusDistribusi</td><td>PROSES, SELESAI, BATAL</td><td>Distribusi</td></tr>
+    <tr><td>JenisDistribusi</td><td>BANTUAN, JUAL, HIBAH</td><td>Distribusi</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.8 &mdash; Enum Classes</p>
+
+  <h2 class="sub-bab">4.3 Struktur Kelas DTO (Data Transfer Object)</h2>
+  <p class="no-indent">DTO berfungsi sebagai objek pembawa data antara client dan server, serta antar lapisan dalam aplikasi. DTO mencegah eksposur langsung entity ke client dan memungkinkan kontrol yang lebih baik terhadap format data yang dikirimkan. Berikut adalah DTO utama dalam sistem:</p>
+
+  <h3 class="sub-sub">4.3.1 ApiResponse (Generic Wrapper)</h3>
+  <p><code>ApiResponse&lt;T&gt;</code> adalah kelas generic yang membungkus semua response API dalam format yang konsisten. Memiliki atribut <code>status</code> (success/error), <code>code</code> (HTTP status code), <code>message</code> (pesan), dan <code>data</code> (payload bertipe T). Kelas ini menyediakan factory method statis: <code>success()</code>, <code>created()</code>, <code>error()</code>, <code>notFound()</code>, dan <code>badRequest()</code>.</p>
+
+  <h3 class="sub-sub">4.3.2 ChatRequest &amp; ChatResponse</h3>
+  <p><strong>ChatRequest</strong> memiliki satu field <code>message</code> dengan validasi <code>@NotBlank</code> dan <code>@Size(max = 1000)</code> — memastikan bahwa pesan tidak kosong dan tidak melebihi 1000 karakter. <strong>ChatResponse</strong> memiliki field <code>reply</code> (teks jawaban dari Siska) dan <code>type</code> (indikator tipe respons, misal "text" atau "error"). Kedua kelas menggunakan Lombok <code>@Data</code>, <code>@Builder</code>, dan konstruktor default.</p>
+
+  <h3 class="sub-sub">4.3.3 DTO Khusus untuk Request/Response CRUD</h3>
+  <p>Setiap modul memiliki DTO request dan response khusus, seperti <code>PetaniRequest</code>/<code>PetaniResponse</code>, <code>KomoditasRequest</code>/<code>KomoditasResponse</code>, <code>StokPanganRequest</code>/<code>StokPanganResponse</code>, dan <code>DistribusiRequest</code>/<code>DistribusiResponse</code>. DTO response biasanya memiliki informasi yang lebih lengkap (menggabungkan data dari entity terkait), misalnya <code>DistribusiResponse</code> menyertakan <code>namaKomoditas</code> dan <code>namaPetugas</code> selain ID. <code>DashboardResponse</code> berisi inner class <code>Stats</code>, <code>ChartDataset</code>, dan <code>DistribusiItem</code> untuk menyusun data dashboard yang kompleks.</p>
+
+  <h2 class="sub-bab">4.4 Struktur Kelas Controller</h2>
+  <p class="no-indent">Berikut adalah daftar controller beserta endpoint yang disediakan:</p>
+  <table>
+    <tr><th>Controller</th><th>Base Path</th><th>Endpoint</th><th>Method</th></tr>
+    <tr><td>AuthController</td><td>/api/v1/auth</td><td>/login, /register, /me</td><td>POST, POST, GET</td></tr>
+    <tr><td>PetaniController</td><td>/api/v1/petani</td><td>/, /{id}</td><td>GET, POST, PUT, DELETE</td></tr>
+    <tr><td>KelompokTaniController</td><td>/api/v1/kelompok-tani</td><td>/, /{id}</td><td>GET, POST, DELETE</td></tr>
+    <tr><td>KomoditasController</td><td>/api/v1/komoditas</td><td>/, /{id}</td><td>GET, POST, DELETE</td></tr>
+    <tr><td>StokPanganController</td><td>/api/v1/stok</td><td>/, /{id}</td><td>GET, POST, DELETE</td></tr>
+    <tr><td>DistribusiController</td><td>/api/v1/distribusi</td><td>/, /{id}, /{id}/konfirmasi, /{id}/batalkan</td><td>GET, POST, PATCH, PATCH, DELETE</td></tr>
+    <tr><td>DashboardController</td><td>/api/v1/dashboard</td><td>/</td><td>GET</td></tr>
+    <tr><td>ChatController</td><td>/api/v1</td><td>/chat, /chat/ping</td><td>POST, GET</td></tr>
+    <tr><td>HomeController</td><td>/</td><td>/index.html</td><td>GET</td></tr>
+    <tr><td>SearchController</td><td>/api/v1/search</td><td>/</td><td>GET</td></tr>
+    <tr><td>NotificationController</td><td>/api/v1/notifications</td><td>/</td><td>GET</td></tr>
+    <tr><td>UserController</td><td>/api/v1/users</td><td>/, /{id}</td><td>GET, POST, PUT, DELETE</td></tr>
+  </table>
+  <p class="table-title">Tabel 4.9 &mdash; Daftar Controller dan Endpoint</p>
+
+  <h2 class="sub-bab">4.5 Struktur Kelas Service dan Repository</h2>
+  <p class="no-indent">Setiap modul memiliki satu interface Service (misal <code>PetaniService</code>) dan satu implementation class (misal <code>PetaniServiceImpl</code>). Repository adalah interface yang memperluas <code>JpaRepository</code> dan dianotasi dengan <code>@Repository</code>. Contoh method kustom pada Repository antara lain:</p>
+  <ul>
+    <li><code>KomoditasRepository.findByKategori(KategoriEnum)</code> — mencari komoditas berdasarkan kategori.</li>
+    <li><code>KomoditasRepository.findByKodeKomoditas(String)</code> — mencari komoditas berdasarkan kode unik.</li>
+    <li><code>KomoditasRepository.existsByKodeKomoditas(String)</code> — mengecek keberadaan kode komoditas.</li>
+    <li><code>DistribusiRepository.findByStatus(StatusDistribusi)</code> — mencari distribusi berdasarkan status (method query kustom).</li>
+  </ul>
+  <p>Diagram kelas secara keseluruhan mengikuti pola arsitektur Spring Boot standar: Controller → Service (Interface + Impl) → Repository → Entity. ChatbotService tidak mengikuti pola interface/impl karena merupakan service spesifik yang tidak memiliki variasi implementasi.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB V — IMPLEMENTASI -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB V &mdash; IMPLEMENTASI</h1>
+
+  <h2 class="sub-bab">5.1 Konfigurasi API Key dan Environment</h2>
+  <p class="no-indent">Salah satu aspek krusial dalam implementasi chatbot Siska adalah pengelolaan API Key Google Gemini secara aman. Spring Boot menyediakan mekanisme externalized configuration melalui file <code>application.properties</code> yang memungkinkan pemisahan konfigurasi dari kode program. Berikut adalah potongan konfigurasi yang relevan:</p>
+
+  <div class="code-block"># application.properties — Konfigurasi Gemini API
+# ── WAJIB: API Key asli dari https://aistudio.google.com/apikey
+gemini.api.key=AIzaSyBayUBrmqmMGel3TfcdhYV9RJ9gYjoBhng
+
+# ── URL API Gemini — gunakan model yang MASIH AKTIF
+gemini.api.url=https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent</div>
+  <p class="figure-caption">Kode 5.1 &mdash; Konfigurasi Gemini API di application.properties</p>
+
+  <p>API key dibaca menggunakan anotasi <code>@Value("${gemini.api.key}")</code> pada field di kelas <code>ChatbotService</code>:</p>
+
+  <div class="code-block">@Service
+public class ChatbotService {
+
+    private final RestTemplate restTemplate = new RestTemplate();
+    private final ObjectMapper objectMapper = new ObjectMapper();
+
+    @Value("${gemini.api.key}")
+    private String apiKey;
+
+    @Value("${gemini.api.url}")
+    private String apiUrl;
+    // ...
+}</div>
+  <p class="figure-caption">Kode 5.2 &mdash; Pembacaan API Key menggunakan @Value</p>
+
+  <p>Penggunaan <code>@Value</code> memungkinkan API key dikonfigurasi secara eksternal tanpa hard-code di dalam kelas Java. Jika aplikasi dijalankan di lingkungan production, nilai ini bisa diganti melalui environment variable atau file konfigurasi eksternal. Sebelum mengirim request ke Gemini API, ChatbotService melakukan dua validasi: (1) mengecek apakah apiKey null atau kosong, dan (2) mengecek apakah apiKey masih menggunakan placeholder default <code>"YOUR_GEMINI_API_KEY"</code>. Kedua validasi ini mengembalikan pesan error yang informatif kepada pengguna.</p>
+
+  <p>Untuk kompatibilitas maksimal, API key dikirim melalui dua metode sekaligus: (a) query parameter <code>?key=</code> pada URL (metode utama yang paling universal), dan (b) HTTP header <code>X-Goog-Api-Key</code> sebagai fallback. Pendekatan ganda ini memastikan bahwa perubahan API Google di masa depan tidak serta-merta memutus integrasi:</p>
+
+  <div class="code-block">String fullUrl = apiUrl + "?key=" + apiKey;
+
+HttpHeaders headers = new HttpHeaders();
+headers.setContentType(MediaType.APPLICATION_JSON);
+headers.set("X-Goog-Api-Key", apiKey);  // fallback
+
+HttpEntity&lt;String&gt; entity = new HttpEntity&lt;&gt;(requestJson, headers);
+ResponseEntity&lt;String&gt; response = restTemplate.exchange(
+    fullUrl, HttpMethod.POST, entity, String.class
+);</div>
+  <p class="figure-caption">Kode 5.3 &mdash; Pengiriman API Key melalui query parameter dan header</p>
+
+  <h2 class="sub-bab">5.2 Implementasi Chatbot Siska</h2>
+
+  <h3 class="sub-sub">5.2.1 System Prompt — Membentuk Kepribadian Siska</h3>
+  <p>System prompt adalah elemen paling penting dalam membentuk kepribadian, pengetahuan, dan batasan Siska. Prompt ini ditulis dalam Bahasa Indonesia dan disimpan sebagai konstanta <code>SYSTEM_PROMPT</code> di kelas <code>ChatbotService</code>. Berikut adalah struktur utama dari system prompt yang terdiri dari lebih dari 200 baris teks:</p>
+
+  <div class="code-block">private static final String SYSTEM_PROMPT = """
+    Kamu adalah **"Siska — Asisten Pintar SIMBADA PANGAN"**,
+    yaitu kecerdasan buatan milik sistem SIMBADA PANGAN...
+    
+    ## IDENTITAS & KEPRIBADIAN
+    - Namamu adalah **Siska**...
+    - Kamu adalah asisten yang ceria, ramah, dan energik...
+    
+    ## FITUR APLIKASI — EKSPERTISE LENGKAP
+    ### A. MODUL AUTH & PENGGUNA
+    ### B. MODUL PETANI
+    ### C. MODUL KELOMPOK TANI
+    ### D. MODUL KOMODITAS
+    ### E. MODUL STOK PANGAN
+    ### F. MODUL DISTRIBUSI
+    ### G. DASHBOARD & NAVIGASI
+    
+    ## PENGETAHUAN UMUM KETAHANAN PANGAN...
+    ## REAL-TIME DATA & KETERBATASAN...
+    ## ATURAN PERCAKAPAN...
+    """;</div>
+  <p class="figure-caption">Kode 5.4 &mdash; Struktur System Prompt Siska (dipersingkat)</p>
+
+  <h3 class="sub-sub">5.2.2 Penyusunan Request Body Gemini API</h3>
+  <p>Method <code>callGeminiApi()</code> menyusun HTTP request ke Gemini API dengan format JSON yang sesuai dengan spesifikasi Google AI. Berikut adalah struktur JSON yang dikirim:</p>
+
+  <div class="code-block">{
+  "system_instruction": {
+    "parts": [{"text": "Kamu adalah Siska..."}]
+  },
+  "contents": [
+    {
+      "role": "user",
+      "parts": [{"text": "Bagaimana cara menambah petani?"}]
+    }
+  ],
+  "generationConfig": {
+    "temperature": 0.7,
+    "maxOutputTokens": 1024,
+    "topP": 0.95
+  },
+  "safetySettings": [
+    {"category": "HARM_CATEGORY_HARASSMENT", "threshold": "BLOCK_ONLY_HIGH"},
+    {"category": "HARM_CATEGORY_HATE_SPEECH", "threshold": "BLOCK_ONLY_HIGH"},
+    {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_ONLY_HIGH"},
+    {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_ONLY_HIGH"}
+  ]
+}</div>
+  <p class="figure-caption">Kode 5.5 &mdash; Struktur JSON Request ke Gemini API</p>
+
+  <p>Parameter <code>temperature: 0.7</code> dipilih untuk memberikan keseimbangan antara kreativitas respons dan konsistensi. Nilai yang lebih tinggi (misal 1.0) akan membuat respons lebih kreatif tetapi kadang kurang fokus, sementara nilai yang lebih rendah (misal 0.3) lebih deterministik. <code>maxOutputTokens: 1024</code> membatasi panjang respons agar tidak terlalu panjang. <code>safetySettings</code> dikonfigurasi dengan threshold "BLOCK_ONLY_HIGH" untuk hanya memblokir konten berbahaya tingkat tinggi, memungkinkan diskusi yang lebih alami tentang topik pertanian tanpa terlalu ketat.</p>
+
+  <h3 class="sub-sub">5.2.3 Parsing Response Gemini API</h3>
+  <p>Setelah menerima response dari Gemini API, ChatbotService mengekstrak teks jawaban dari struktur JSON response:</p>
+
+  <div class="code-block">JsonNode root = objectMapper.readTree(responseBody);
+JsonNode candidates = root.get("candidates");
+if (candidates != null && candidates.isArray() && candidates.size() > 0) {
+    JsonNode firstCandidate = candidates.get(0);
+    JsonNode contentNode = firstCandidate.get("content");
+    if (contentNode != null) {
+        JsonNode partsNode = contentNode.get("parts");
+        if (partsNode != null && partsNode.isArray() && partsNode.size() > 0) {
+            JsonNode textNode = partsNode.get(0).get("text");
+            if (textNode != null) {
+                return textNode.asText();
+            }
+        }
+    }
+}</div>
+  <p class="figure-caption">Kode 5.6 &mdash; Parsing Response dari Gemini API</p>
+
+  <p>Struktur response JSON dari Gemini API mengikuti format: <code>candidates[0].content.parts[0].text</code>. Method di atas melakukan null-safe traversal untuk mengekstrak teks tersebut. Jika format response tidak sesuai (misalnya karena perubahan API), method akan mengembalikan pesan error yang informatif.</p>
+
+  <h3 class="sub-sub">5.2.4 Widget Chatbot Frontend (chatbot.js)</h3>
+  <p>Chatbot frontend diimplementasikan sebagai <em>immediately-invoked function expression</em> (IIFE) yang menghasilkan objek <code>SISKABOT</code> dengan method publik <code>init()</code>, <code>open()</code>, dan <code>close()</code>. Widget ini bersifat <em>self-contained</em> — tidak membutuhkan library eksternal selain fetch API native. Fitur utama meliputi:</p>
+  <ul>
+    <li><strong>Floating Action Button (FAB):</strong> Tombol bundar dengan ikon chat di pojok kanan bawah halaman. Warna hijau gradient (<code>#108e45</code> ke <code>#0a6b34</code>) yang konsisten dengan tema aplikasi.</li>
+    <li><strong>Panel Chat:</strong> Panel berukuran 380x540px yang muncul dengan animasi slide-up. Memiliki header dengan avatar Siska, area pesan dengan scroll otomatis, indikator typing (animasi bouncing dots), dan input area dengan auto-resize textarea.</li>
+    <li><strong>History Percakapan:</strong> Riwayat chat disimpan di <code>sessionStorage</code> sehingga tidak hilang selama sesi browser aktif (refresh halaman tidak menghapus history).</li>
+    <li><strong>Penanganan Error:</strong> Menangani HTTP 401 (redirect ke login), 403, 404, 500, dan network error dengan pesan yang informatif.</li>
+    <li><strong>Rendering Markdown:</strong> Mendukung format bold (<code>**teks**</code>) dan newline (<code>\n</code>) dalam respons chatbot.</li>
+    <li><strong>Dukungan Keyboard:</strong> Enter untuk mengirim, Shift+Enter untuk baris baru, Escape untuk menutup panel.</li>
+  </ul>
+
+  <h2 class="sub-bab">5.3 Penanganan Error (Exception Handling)</h2>
+  <p class="no-indent">SIMBADA PANGAN menerapkan penanganan error yang terpusat dan sistematis melalui dua mekanisme utama:</p>
+
+  <h3 class="sub-sub">5.3.1 Global Exception Handler</h3>
+  <p><code>GlobalExceptionHandler</code> adalah kelas yang dianotasi dengan <code>@RestControllerAdvice</code>, yang memungkinkannya menangani exception dari semua controller secara terpusat. Berikut adalah mapping exception yang ditangani:</p>
+  <table>
+    <tr><th>Exception</th><th>HTTP Status</th><th>Response</th></tr>
+    <tr><td>EntityNotFoundException</td><td>404 Not Found</td><td><code>ApiResponse.notFound()</code></td></tr>
+    <tr><td>IllegalArgumentException</td><td>400 Bad Request</td><td><code>ApiResponse.badRequest()</code></td></tr>
+    <tr><td>IllegalStateException</td><td>400 Bad Request</td><td><code>ApiResponse.badRequest()</code></td></tr>
+    <tr><td>MethodArgumentNotValidException</td><td>400 Bad Request</td><td><code>ApiResponse.badRequest()</code> dengan detail field error</td></tr>
+    <tr><td>ConstraintViolationException</td><td>400 Bad Request</td><td><code>ApiResponse.badRequest()</code></td></tr>
+    <tr><td>Exception (generic)</td><td>500 Internal Server Error</td><td><code>ApiResponse.error()</code></td></tr>
+  </table>
+  <p class="table-title">Tabel 5.1 &mdash; Mapping Exception di GlobalExceptionHandler</p>
+
+  <h3 class="sub-sub">5.3.2 Penanganan Error pada ChatbotService</h3>
+  <p>ChatbotService memiliki penanganan error yang lebih granular untuk mengantisipasi berbagai kemungkinan kegagalan komunikasi dengan Gemini API:</p>
+  <table>
+    <tr><th>Exception / Kondisi</th><th>Kode</th><th>Respons Chatbot</th></tr>
+    <tr><td>API Key null/blank</td><td>—</td><td>&#9888;&#65039; "API Key Gemini belum dikonfigurasi..."</td></tr>
+    <tr><td>API Key masih placeholder default</td><td>—</td><td>&#9888;&#65039; "API Key masih menggunakan placeholder default..."</td></tr>
+    <tr><td>HttpClientErrorException (400)</td><td>400</td><td>Deteksi error API Key → pesan spesifik; selain itu → "Coba tulis ulang pertanyaan"</td></tr>
+    <tr><td>HttpClientErrorException (401/403)</td><td>401/403</td><td>&#9888;&#65039; "API Key tidak valid atau kuota habis"</td></tr>
+    <tr><td>HttpClientErrorException (404)</td><td>404</td><td>&#9888;&#65039; "Model AI tidak ditemukan" + saran ganti model</td></tr>
+    <tr><td>HttpClientErrorException (429)</td><td>429</td><td>&#9203; "Terlalu banyak permintaan. Silakan tunggu..."</td></tr>
+    <tr><td>HttpServerErrorException (5xx)</td><td>500+</td><td>&#9888;&#65039; "Layanan AI sedang sibuk"</td></tr>
+    <tr><td>ResourceAccessException (timeout/koneksi)</td><td>—</td><td>&#9888;&#65039; "Gagal terhubung ke layanan AI"</td></tr>
+    <tr><td>Exception (unexpected)</td><td>—</td><td>"Maaf, terjadi kesalahan yang tidak terduga" + log stack trace</td></tr>
+  </table>
+  <p class="table-title">Tabel 5.2 &mdash; Penanganan Error pada ChatbotService</p>
+
+  <p>Pendekatan berlapis ini memastikan bahwa pengguna selalu mendapatkan pesan error yang informatif, dalam Bahasa Indonesia, dan sesuai dengan konteks masalah yang terjadi. Logging error yang ekstensif (menggunakan SLF4J Logger) membantu pengembang dalam mendiagnosis masalah di sisi server.</p>
+
+  <h2 class="sub-bab">5.4 Keamanan Sistem (Spring Security &amp; JWT)</h2>
+  <p class="no-indent">Keamanan sistem diimplementasikan melalui Spring Security dengan JWT (JSON Web Token) sebagai mekanisme autentikasi. Berikut adalah komponen utama yang diimplementasikan:</p>
+
+  <h3 class="sub-sub">5.4.1 SecurityConfig</h3>
+  <p><code>SecurityConfig</code> mendefinisikan aturan keamanan HTTP melalui <code>SecurityFilterChain</code>. Aturan yang diterapkan meliputi:</p>
+  <ul>
+    <li><strong>CORS:</strong> Diaktifkan dengan konfigurasi dari <code>CorsConfig</code> yang mengizinkan origin <code>localhost:8081</code> dan <code>localhost:8082</code> — berguna ketika frontend dikembangkan di port terpisah.</li>
+    <li><strong>CSRF:</strong> Dinonaktifkan (<code>AbstractHttpConfigurer::disable</code>) karena API menggunakan token JWT yang stateless, bukan session-based.</li>
+    <li><strong>Session Management:</strong> Stateless (<code>SessionCreationPolicy.STATELESS</code>) — setiap request harus menyertakan token JWT.</li>
+    <li><strong>Endpoint Permissions:</strong>
+      <ul>
+        <li><strong>PUBLIC:</strong> <code>/api/v1/chat</code>, <code>/api/v1/chat/**</code>, <code>/api/v1/auth/login</code>, <code>/api/v1/auth/register</code>, <code>/api/v1/auth/me</code>, semua halaman statis (HTML, CSS, JS, gambar), dan H2-console.</li>
+        <li><strong>AUTHENTICATED:</strong> Semua endpoint <code>/api/v1/**</code> lainnya.</li>
+        <li><strong>ANY REQUEST:</strong> Sisanya memerlukan autentikasi.</li>
+      </ul>
+    </li>
+    <li><strong>Exception Handling:</strong> Untuk request API yang tidak terautentikasi, dikembalikan response JSON 401. Untuk request halaman web, dilakukan redirect ke /login.html.</li>
+    <li><strong>JWT Filter:</strong> <code>JwtAuthenticationFilter</code> ditambahkan sebelum <code>UsernamePasswordAuthenticationFilter</code> untuk memvalidasi token pada setiap request.</li>
+  </ul>
+
+  <h3 class="sub-sub">5.4.2 JwtAuthenticationFilter dan JwtUtil</h3>
+  <p><code>JwtAuthenticationFilter</code> menganotasi setiap request yang masuk. Filter mengekstrak token dari header <code>Authorization: Bearer &lt;token&gt;</code>, memvalidasi signature dan expiry menggunakan <code>JwtUtil</code> (berbasis library jjwt 0.12.5), dan mengisi <code>SecurityContextHolder</code> dengan detail autentikasi. Token JWT dikonfigurasi dengan masa berlaku 24 jam (86400000 ms) dan secret key yang didefinisikan di <code>application.properties</code>:</p>
+
+  <div class="code-block">jwt.secret=SIMBADA_PANGAN_SECRET_KEY_2026_VERY_LONG_STRING_FOR_JWT_SIGNING
+jwt.expiration=86400000</div>
+  <p class="figure-caption">Kode 5.7 &mdash; Konfigurasi JWT di application.properties</p>
+
+  <p>Endpoint chatbot (<code>/api/v1/chat</code>) sengaja dibuat publik (permitAll) agar widget chat dapat diakses tanpa token JWT. Hal ini memungkinkan pengguna yang belum login untuk tetap berinteraksi dengan Siska, meskipun beberapa fitur (seperti chat di dashboard) tetap membutuhkan autentikasi. Keputusan desain ini diambil untuk memaksimalkan aksesibilitas fitur chatbot.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB VI — DEPLOYMENT & CLOUDFLARE -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB VI &mdash; DEPLOYMENT DAN CLOUDFLARE</h1>
+
+  <h2 class="sub-bab">6.1 Konfigurasi Server dan Port</h2>
+  <p class="no-indent">Aplikasi Spring Boot dikonfigurasi untuk berjalan di port 8081 melalui properti <code>server.port=8081</code> di <code>application.properties</code>. Port 8081 dipilih untuk menghindari konflik dengan aplikasi lain yang umumnya menggunakan port default 8080 (seperti Jenkins, Tomcat standalone, atau aplikasi Spring Boot lainnya).</p>
+  <p>Untuk lingkungan production, aplikasi dapat dikonfigurasi menggunakan profile-specific properties. File <code>application-mysql.properties</code> menyediakan konfigurasi khusus untuk lingkungan production dengan MySQL, sedangkan file <code>application.properties</code> utama menggunakan H2 in-memory untuk pengembangan. Perbedaan utama antara kedua konfigurasi adalah:</p>
+  <table>
+    <tr><th>Aspek</th><th>Development (H2)</th><th>Production (MySQL)</th></tr>
+    <tr><td>Database URL</td><td>jdbc:h2:mem:simbada_pangan;MODE=MySQL</td><td>jdbc:mysql://localhost:3306/simbada_pangan</td></tr>
+    <tr><td>Driver</td><td>org.h2.Driver</td><td>com.mysql.cj.jdbc.Driver</td></tr>
+    <tr><td>ddl-auto</td><td>create-drop</td><td>validate</td></tr>
+    <tr><td>H2 Console</td><td>enabled</td><td>disabled</td></tr>
+    <tr><td>Dialect</td><td>H2Dialect</td><td>MySQLDialect</td></tr>
+  </table>
+  <p class="table-title">Tabel 6.1 &mdash; Perbandingan Konfigurasi Development vs Production</p>
+  <p>Mode <code>ddl-auto=validate</code> di environment production memastikan bahwa skema database tidak dimodifikasi secara otomatis oleh Hibernate — perubahan skema harus dilakukan secara manual oleh DBA. Sementara itu, mode <code>create-drop</code> di development memungkinkan pembuatan tabel otomatis setiap kali aplikasi dijalankan, yang sangat memudahkan proses pengembangan.</p>
+
+  <h2 class="sub-bab">6.2 Deploy Aplikasi</h2>
+  <p class="no-indent">Proses deployment aplikasi SIMBADA PANGAN dilakukan melalui Maven build system. Langkah-langkah deployment adalah sebagai berikut:</p>
+  <ol>
+    <li><strong>Build:</strong> Jalankan <code>mvn clean install</code> untuk membersihkan direktori target, mengompilasi kode sumber, menjalankan tes, dan menghasilkan file JAR yang dapat dieksekusi di direktori <code>target/</code>.</li>
+    <li><strong>Konfigurasi Environment:</strong> Atur profile Spring aktif menjadi <code>mysql</code> melalui environment variable atau argumen JVM: <code>-Dspring.profiles.active=mysql</code>. Pastikan database MySQL sudah berjalan dan database <code>simbada_pangan</code> sudah dibuat.</li>
+    <li><strong>Menjalankan Aplikasi:</strong> Jalankan JAR file dengan perintah: <code>java -jar simbada-pangan-1.0.0.jar --server.port=8081</code>. Aplikasi akan berjalan dan mendengarkan HTTP request di port 8081.</li>
+    <li><strong>Proses Startup:</strong> Spring Boot akan melakukan auto-configuration, menjalankan migration database (DDL validation), dan menyajikan halaman statis dari direktori <code>src/main/resources/static/</code>. Data initializer (<code>DataInitializer</code>) akan mengisi data awal jika database masih kosong.</li>
+  </ol>
+
+  <h2 class="sub-bab">6.3 Cloudflare sebagai Reverse Proxy</h2>
+  <p class="no-indent">Cloudflare memainkan peran penting dalam infrastruktur deployment SIMBADA PANGAN, terutama untuk melindungi server origin dan mengoptimalkan pengiriman konten kepada pengguna. Berikut adalah peran dan mekanisme kerja Cloudflare:</p>
+
+  <h3 class="sub-sub">6.3.1 Cloudflare Tunnel (cloudflared)</h3>
+  <p>Alih-alih membuka port server secara langsung ke internet (yang rentan terhadap serangan), SIMBADA PANGAN menggunakan Cloudflare Tunnel — sebuah koneksi terenkripsi outbound dari server origin ke edge network Cloudflare. Proses setup Tunnel meliputi:</p>
+  <ol>
+    <li>Mengunduh dan menginstal <code>cloudflared</code> — agen command-line dari Cloudflare yang mengelola tunnel.</li>
+    <li>Menjalankan <code>cloudflared tunnel login</code> untuk mengautentikasi dan menghubungkan agen dengan akun Cloudflare.</li>
+    <li>Membuat tunnel baru: <code>cloudflared tunnel create simbada-pangan</code>. Perintah ini menghasilkan credentials file yang berisi token unik untuk tunnel.</li>
+    <li>Merouting DNS: <code>cloudflared tunnel route dns simbada-pangan api.simbadapangan.com</code> — ini membuat record CNAME di Cloudflare DNS yang mengarahkan subdomain <code>api.simbadapangan.com</code> ke tunnel ID.</li>
+    <li>Menjalankan tunnel: <code>cloudflared tunnel run simbada-pangan</code>. Tunnel akan membuat koneksi persistent ke edge Cloudflare dan meneruskan traffic dari <code>api.simbadapangan.com</code> ke <code>localhost:8081</code>.</li>
+  </ol>
+
+  <h3 class="sub-sub">6.3.2 Peran Cloudflare dalam Arsitektur</h3>
+  <ol>
+    <li><strong>Reverse Proxy:</strong> Cloudflare menerima semua HTTP/HTTPS request dari client dan meneruskannya ke server origin melalui tunnel. Client tidak pernah berkomunikasi langsung dengan server — hanya dengan edge server Cloudflare. Ini menyembunyikan alamat IP server origin dan secara dramatis mengurangi permukaan serangan.</li>
+    <li><strong>SSL/TLS Termination:</strong> Cloudflare menyediakan sertifikat SSL untuk subdomain <code>api.simbadapangan.com</code>. Semua traffic antara client dan Cloudflare dienkripsi dengan HTTPS. Koneksi antara Cloudflare dan server origin juga dapat dienkripsi (Full atau Strict mode).</li>
+    <li><strong>DDoS Protection:</strong> Cloudflare menyerap dan memitigasi serangan DDoS di edge network sebelum mencapai server origin. Fitur WAF (Web Application Firewall) dapat dikonfigurasi untuk memblokir pola serangan umum seperti SQL injection, XSS, dan path traversal.</li>
+    <li><strong>Caching dan CDN:</strong> Aset statis (CSS, JavaScript, gambar) dapat di-cache di edge server Cloudflare, mengurangi beban server origin dan mempercepat waktu muat halaman bagi pengguna. Untuk aset dinamis (API response), Cloudflare dapat dikonfigurasi untuk tidak melakukan caching.</li>
+    <li><strong>Routing Optimal:</strong> Cloudflare mengarahkan pengguna ke edge server terdekat secara geografis melalui anycast network, mengurangi latensi dan mempercepat waktu respons.</li>
+  </ol>
+
+  <h3 class="sub-sub">6.3.3 Keuntungan Arsitektur dengan Cloudflare Tunnel</h3>
+  <p>Dibandingkan dengan pendekatan tradisional (membuka port firewall dan menggunakan DNS A record langsung ke IP server), penggunaan Cloudflare Tunnel memberikan beberapa keuntungan signifikan: (a) tidak perlu membuka port inbound di firewall — tunnel adalah koneksi outbound, (b) server origin tidak memiliki alamat IP publik, sehingga hampir tidak mungkin menjadi target serangan langsung, (c) sertifikat SSL dikelola secara otomatis oleh Cloudflare tanpa perlu konfigurasi Let's Encrypt atau sertifikat manual, (d) integrasi dengan Cloudflare Access memungkinkan autentikasi tambahan sebelum request mencapai aplikasi.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB VII — PENGUJIAN -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB VII &mdash; PENGUJIAN</h1>
+
+  <h2 class="sub-bab">7.1 Skenario Pengujian Black Box</h2>
+  <p class="no-indent">Pengujian sistem SIMBADA PANGAN dilakukan menggunakan metode <em>Black Box Testing</em>, yaitu pengujian yang berfokus pada fungsionalitas sistem tanpa melihat struktur kode internal. Setiap modul diuji berdasarkan spesifikasi kebutuhan yang telah ditentukan. Berikut adalah skenario pengujian yang dilakukan:</p>
+
+  <h3 class="sub-sub">7.1.1 Pengujian Autentikasi</h3>
+  <table>
+    <tr><th>No.</th><th>Skenario</th><th>Input</th><th>Hasil Diharapkan</th></tr>
+    <tr><td>1.1</td><td>Login dengan kredensial valid</td><td>Username + password benar</td><td>Response 200, token JWT diterima</td></tr>
+    <tr><td>1.2</td><td>Login dengan password salah</td><td>Username benar, password salah</td><td>Response 401, error message</td></tr>
+    <tr><td>1.3</td><td>Login dengan username tidak terdaftar</td><td>Username tidak ada</td><td>Response 401, error message</td></tr>
+    <tr><td>1.4</td><td>Register akun baru</td><td>Data registrasi valid</td><td>Response 201, akun terdaftar</td></tr>
+    <tr><td>1.5</td><td>Register dengan username duplikat</td><td>Username sudah ada</td><td>Response 400, error message</td></tr>
+    <tr><td>1.6</td><td>Akses endpoint tanpa token</td><td>No Authorization header</td><td>Response 401 Unauthorized</td></tr>
+    <tr><td>1.7</td><td>Akses endpoint dengan token expired</td><td>Token JWT kedaluwarsa</td><td>Response 401 Unauthorized</td></tr>
+    <tr><td>1.8</td><td>Register dengan role ADMIN</td><td>Form register</td><td>Response 201, role otomatis PETUGAS</td></tr>
+  </table>
+  <p class="table-title">Tabel 7.1 &mdash; Skenario Pengujian Autentikasi</p>
+
+  <h3 class="sub-sub">7.1.2 Pengujian CRUD Data Utama</h3>
+  <table>
+    <tr><th>No.</th><th>Skenario</th><th>Modul</th><th>Hasil Diharapkan</th></tr>
+    <tr><td>2.1</td><td>Menambah petani baru</td><td>Petani</td><td>Response 201, data tersimpan</td></tr>
+    <tr><td>2.2</td><td>Menambah petani dengan NIK duplikat</td><td>Petani</td><td>Response 400, error validasi</td></tr>
+    <tr><td>2.3</td><td>Melihat daftar semua petani</td><td>Petani</td><td>Response 200, array petani</td></tr>
+    <tr><td>2.4</td><td>Melihat detail petani by ID</td><td>Petani</td><td>Response 200, data petani</td></tr>
+    <tr><td>2.5</td><td>Melihat petani dengan ID tidak ada</td><td>Petani</td><td>Response 404, EntityNotFoundException</td></tr>
+    <tr><td>2.6</td><td>Mengedit data petani</td><td>Petani</td><td>Response 200, data terupdate</td></tr>
+    <tr><td>2.7</td><td>Menghapus petani (oleh ADMIN)</td><td>Petani</td><td>Response 200, data terhapus</td></tr>
+    <tr><td>2.8</td><td>Menambah kelompok tani</td><td>Kelompok Tani</td><td>Response 201, data tersimpan</td></tr>
+    <tr><td>2.9</td><td>Menambah komoditas baru</td><td>Komoditas</td><td>Response 201, data tersimpan</td></tr>
+    <tr><td>2.10</td><td>Menambah stok pangan</td><td>Stok Pangan</td><td>Response 201, data tersimpan</td></tr>
+    <tr><td>2.11</td><td>Menambah distribusi baru</td><td>Distribusi</td><td>Response 201, status PROSES</td></tr>
+    <tr><td>2.12</td><td>Konfirmasi distribusi (PROSES → SELESAI)</td><td>Distribusi</td><td>Response 200, status SELESAI</td></tr>
+    <tr><td>2.13</td><td>Batalkan distribusi (PROSES → BATAL)</td><td>Distribusi</td><td>Response 200, status BATAL</td></tr>
+    <tr><td>2.14</td><td>Batalkan distribusi yang sudah SELESAI</td><td>Distribusi</td><td>Response 400, IllegalStateException</td></tr>
+    <tr><td>2.15</td><td>Hapus distribusi status BATAL</td><td>Distribusi</td><td>Response 200, terhapus</td></tr>
+    <tr><td>2.16</td><td>Hapus distribusi status PROSES</td><td>Distribusi</td><td>Response 400, IllegalStateException</td></tr>
+    <tr><td>2.17</td><td>PETUGAS menghapus data</td><td>Semua modul</td><td>Response 403 Forbidden</td></tr>
+  </table>
+  <p class="table-title">Tabel 7.2 &mdash; Skenario Pengujian CRUD Data Utama</p>
+
+  <h3 class="sub-sub">7.1.3 Pengujian Dashboard</h3>
+  <table>
+    <tr><th>No.</th><th>Skenario</th><th>Hasil Diharapkan</th></tr>
+    <tr><td>3.1</td><td>Membuka dashboard dengan token valid</td><td>Statistik, grafik, dan tabel terisi data</td></tr>
+    <tr><td>3.2</td><td>Membuka dashboard tanpa login</td><td>Redirect ke /login.html</td></tr>
+    <tr><td>3.3</td><td>Membuka dashboard sebagai PETUGAS</td><td>Tampilan dashboard petugas (menu terbatas)</td></tr>
+    <tr><td>3.4</td><td>Dashboard menampilkan grafik stok</td><td>Bar chart dengan data stok per komoditas</td></tr>
+    <tr><td>3.5</td><td>Dashboard menampilkan distribusi terbaru</td><td>Tabel 5 distribusi terakhir terurut tanggal</td></tr>
+  </table>
+  <p class="table-title">Tabel 7.3 &mdash; Skenario Pengujian Dashboard</p>
+
+  <h3 class="sub-sub">7.1.4 Pengujian Chatbot Siska</h3>
+  <table>
+    <tr><th>No.</th><th>Skenario</th><th>Input</th><th>Hasil Diharapkan</th></tr>
+    <tr><td>4.1</td><td>Membuka widget chatbot</td><td>Klik FAB button</td><td>Panel chat terbuka dengan sapaan Siska</td></tr>
+    <tr><td>4.2</td><td>Mengirim pesan tentang fitur aplikasi</td><td>"Bagaimana cara menambah data petani?"</td><td>Siska menjelaskan langkah-langkah dengan detail</td></tr>
+    <tr><td>4.3</td><td>Menanyakan identitas chatbot</td><td>"Kamu siapa?"</td><td>"Aku Siska, Asisten Pintar SIMBADA PANGAN!"</td></tr>
+    <tr><td>4.4</td><td>Menanyakan data real-time</td><td>"Berapa stok beras hari ini?"</td><td>Siska mengarahkan ke dashboard</td></tr>
+    <tr><td>4.5</td><td>Menanyakan topik di luar pangan</td><td>"Apa kabar?" atau "Jelaskan AI"</td><td>Siska menjawab ramah lalu arahkan ke topik pangan</td></tr>
+    <tr><td>4.6</td><td>Mengirim pesan kosong</td><td>String kosong / hanya spasi</td><td>Siska menyapa dan menawarkan bantuan</td></tr>
+    <tr><td>4.7</td><td>Koneksi Gemini terputus</td><td>Request ke Gemini gagal</td><td>Pesan error yang informatif dari ChatbotService</td></tr>
+    <tr><td>4.8</td><td>API Key tidak valid</td><td>Key salah/kadaluarsa</td><td>&#9888;&#65039; "API Key tidak valid" + panduan perbaikan</td></tr>
+    <tr><td>4.9</td><td>History chat setelah refresh halaman</td><td>Refresh dashboard</td><td>History chat tetap ada (sessionStorage)</td></tr>
+    <tr><td>4.10</td><td>Menutup panel dengan tombol X</td><td>Klik tombol close</td><td>Panel chat tertutup</td></tr>
+    <tr><td>4.11</td><td>Menutup panel dengan Escape</td><td>Tekan tombol Escape</td><td>Panel chat tertutup</td></tr>
+  </table>
+  <p class="table-title">Tabel 7.4 &mdash; Skenario Pengujian Chatbot Siska</p>
+
+  <h2 class="sub-bab">7.2 Hasil Pengujian</h2>
+  <p class="no-indent">Berdasarkan pengujian Black Box yang telah dilakukan terhadap seluruh skenario di atas, diperoleh hasil sebagai berikut:</p>
+
+  <ol>
+    <li><strong>Autentikasi (8 skenario):</strong> Seluruh skenario berhasil sesuai dengan yang diharapkan. Login dengan kredensial valid berhasil mendapatkan token JWT. Login dengan kredensial tidak valid ditolak dengan response 401. Register akun baru berhasil dengan role PETUGAS. Akses endpoint tanpa token atau dengan token expired berhasil ditolak.</li>
+    <li><strong>CRUD Data Utama (17 skenario):</strong> Seluruh operasi CRUD berfungsi dengan baik. Validasi data (unik NIK, status distribusi, hak akses) diterapkan dengan benar. Endpoint <code>konfirmasi</code> dan <code>batalkan</code> pada modul Distribusi berhasil mengubah status sesuai aturan bisnis. Exception handling untuk ID yang tidak ditemukan (EntityNotFoundException) mengembalikan response 404 dengan format JSON yang konsisten.</li>
+    <li><strong>Dashboard (5 skenario):</strong> Dashboard berhasil menampilkan statistik ringkasan, grafik batang stok per komoditas, grafik donat distribusi berdasarkan jenis, dan tabel distribusi terbaru. Dashboard hanya dapat diakses oleh pengguna yang sudah login. Tampilan dashboard menyesuaikan dengan role pengguna.</li>
+    <li><strong>Chatbot Siska (11 skenario):</strong> Seluruh skenario chatbot berhasil diuji. Widget chatbot muncul dengan benar, sapaan Siska ditampilkan, percakapan berjalan lancar dengan respons yang kontekstual. Penanganan error untuk berbagai skenario kegagalan (API Key tidak valid, koneksi terputus, model tidak ditemukan, rate limit) memberikan pesan yang informatif dan sesuai dengan konteks masalah. History chat tetap tersimpan setelah refresh halaman. Fitur keyboard shortcut (Enter, Shift+Enter, Escape) berfungsi dengan baik.</li>
+  </ol>
+
+  <p>Secara keseluruhan, seluruh skenario pengujian menunjukkan bahwa sistem SIMBADA PANGAN berfungsi sesuai dengan spesifikasi kebutuhan yang telah ditetapkan. Tidak ditemukan <em>critical bug</em> atau <em>major defect</em> yang menghambat fungsionalitas utama sistem.</p>
+</div>
+
+<!-- ============================================================ -->
+<!-- BAB VIII — KESIMPULAN -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">BAB VIII &mdash; KESIMPULAN</h1>
+
+  <h2 class="sub-bab">8.1 Kesimpulan</h2>
+  <p class="no-indent">Berdasarkan hasil perancangan, implementasi, dan pengujian sistem SIMBADA PANGAN, dapat ditarik beberapa kesimpulan sebagai berikut:</p>
+
+  <ol>
+    <li><strong>Sistem informasi manajemen basis data pangan telah berhasil diimplementasikan</strong> menggunakan arsitektur monolitik berlapis (layered architecture) dengan framework Java Spring Boot 3.3.0. Sistem ini mampu mengelola data petani, kelompok tani, komoditas, stok pangan, dan distribusi pangan secara digital dan terstruktur melalui REST API yang didokumentasikan dengan endpoint-endpoint yang jelas. Database MySQL digunakan untuk penyimpanan data production, dengan H2 in-memory sebagai alternatif untuk lingkungan pengembangan. Arsitektur layered (Controller → Service → Repository → Entity) memberikan pemisahan tanggung jawab yang jelas dan memudahkan pemeliharaan serta pengembangan fitur di masa mendatang.</li>
+    <li><strong>Integrasi dengan Google Gemini API melalui chatbot Siska telah berhasil diimplementasikan</strong> dan berfungsi sebagai asisten virtual yang cerdas, ramah, dan kontekstual. Chatbot Siska mampu memberikan penjelasan mendetail tentang struktur data, alur bisnis, panduan penggunaan aplikasi, dan pengetahuan umum ketahanan pangan Indonesia. Sistem prompt yang dirancang secara khusus memberikan identitas dan kepribadian yang unik pada Siska, membuatnya terasa seperti penyuluh pertanian yang bersemangat membantu. Penanganan error yang komprehensif pada <code>ChatbotService</code> memastikan bahwa berbagai skenario kegagalan komunikasi dengan API Gemini (API Key tidak valid, model tidak ditemukan, rate limit, timeout, server error) ditangani dengan pesan yang informatif dalam Bahasa Indonesia.</li>
+    <li><strong>Keamanan sistem diterapkan dengan baik</strong> melalui mekanisme autentikasi JWT (JSON Web Token) dengan masa berlaku 24 jam, role-based access control (RBAC) yang membedakan hak akses Administrator (CRUD penuh) dan Petugas (baca dan tulis tanpa hapus), serta enkripsi password menggunakan BCryptPasswordEncoder. Endpoint chatbot dibuat publik untuk memaksimalkan aksesibilitas, sementara endpoint CRUD data utama dilindungi dengan autentikasi. Global Exception Handler memberikan respons error yang konsisten dalam format JSON di seluruh aplikasi.</li>
+    <li><strong>Deployment dengan Cloudflare Tunnel</strong> memberikan lapisan keamanan tambahan melalui arsitektur reverse proxy yang menyembunyikan alamat IP server origin, SSL/TLS termination otomatis, mitigasi DDoS di edge network, dan routing yang optimal melalui CDN global. Tidak ada port inbound yang perlu dibuka di firewall server, sehingga secara dramatis mengurangi permukaan serangan.</li>
+    <li><strong>Pengujian Black Box pada seluruh modul</strong> menunjukkan bahwa semua fungsionalitas berjalan sesuai dengan spesifikasi yang diharapkan. Sebanyak 41 skenario pengujian telah dilakukan mencakup autentikasi (8 skenario), CRUD data utama (17 skenario), dashboard (5 skenario), dan chatbot Siska (11 skenario) — semuanya memberikan hasil yang positif tanpa ditemukan critical bug atau major defect.</li>
+  </ol>
+
+  <h2 class="sub-bab">8.2 Saran</h2>
+  <p class="no-indent">Untuk pengembangan SIMBADA PANGAN di masa mendatang, berikut adalah beberapa saran yang dapat dipertimbangkan:</p>
+  <ol>
+    <li><strong>Integrasi data real-time:</strong> Memberikan akses database kepada chatbot Siska agar dapat menjawab pertanyaan tentang data real-time (jumlah petani terkini, stok hari ini, dll.) dengan memanfaatkan tools/function calling yang disediakan oleh Gemini API.</li>
+    <li><strong>Pengembangan frontend dengan framework modern:</strong> Mengganti antarmuka frontend dari vanilla JavaScript ke framework modern seperti React, Vue, atau Next.js untuk meningkatkan maintainability, user experience, dan performance.</li>
+    <li><strong>Fitur ekspor laporan:</strong> Menambahkan fitur ekspor data ke format PDF dan Excel yang sudah diinisiasi, serta menambahkan fitur cetak (print) laporan langsung dari browser.</li>
+    <li><strong>Migrasi ke microservices:</strong> Jika aplikasi terus berkembang, mempertimbangkan migrasi dari arsitektur monolitik ke microservices untuk memisahkan modul-modul utama (Chatbot, Petani, Distribusi) menjadi service yang independen.</li>
+    <li><strong>Penambahan fitur mobile:</strong> Mengembangkan aplikasi mobile native (Android/iOS) atau progressive web app (PWA) untuk memudahkan pendataan di lapangan oleh petugas.</li>
+    <li><strong>Integrasi dengan sistem pemerintah:</strong> Mengintegrasikan sistem dengan basis data kependudukan (Dukcapil) untuk validasi NIK otomatis, dan dengan sistem pertanian nasional untuk pelaporan data produksi pangan.</li>
+    <li><strong>Peningkatan keamanan:</strong> Menambahkan refresh token mechanism, OAuth2 integration, logging audit trail untuk setiap operasi CRUD, dan rate limiting pada endpoint chatbot untuk mencegah penyalahgunaan API key.</li>
+  </ol>
+</div>
+
+<!-- ============================================================ -->
+<!-- DAFTAR PUSTAKA -->
+<!-- ============================================================ -->
+<div class="page page-break">
+  <h1 class="bab">DAFTAR PUSTAKA</h1>
+  <p class="no-indent" style="text-indent:0;">[1] Undang-Undang Republik Indonesia Nomor 18 Tahun 2012 tentang Pangan.</p>
+  <p style="text-indent:0;">[2] Peraturan Presiden Republik Indonesia Nomor 22 Tahun 2020 tentang Penyelenggaraan Ketahanan Pangan.</p>
+  <p style="text-indent:0;">[3] Spring Boot Documentation v3.3.x. "Spring Boot Reference Documentation." Diakses Juni 2026. https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/</p>
+  <p style="text-indent:0;">[4] Google AI for Developers. "Gemini API Documentation — Model gemini-2.5-flash." Diakses Juni 2026. https://ai.google.dev/gemini-api/docs</p>
+  <p style="text-indent:0;">[5] Cloudflare. "Cloudflare Tunnel Documentation — cloudflared." Diakses Juni 2026. https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/</p>
+  <p style="text-indent:0;">[6] Project Lombok. "Lombok Features Reference." Diakses Juni 2026. https://projectlombok.org/features/</p>
+  <p style="text-indent:0;">[7] JJWT (Java JWT). "JSON Web Token for Java — jjwt 0.12.x." Diakses Juni 2026. https://github.com/jwtk/jjwt</p>
+  <p style="text-indent:0;">[8] Spring Security Documentation. "Spring Security Reference — JWT Authentication." Diakses Juni 2026. https://docs.spring.io/spring-security/reference/</p>
+  <p style="text-indent:0;">[9] Hibernate ORM Documentation v6.x. "Hibernate ORM User Guide." Diakses Juni 2026. https://hibernate.org/orm/documentation/</p>
+  <p style="text-indent:0;">[10] Chart.js Documentation v4.x. "Chart.js — Open source HTML5 Charts." Diakses Juni 2026. https://www.chartjs.org/docs/latest/</p>
+  <p style="text-indent:0;">[11] Pressman, R.S. (2015). <em>Software Engineering: A Practitioner's Approach</em>. 8th Edition. McGraw-Hill Education.</p>
+  <p style="text-indent:0;">[12] Gamma, E., Helm, R., Johnson, R., Vlissides, J. (1994). <em>Design Patterns: Elements of Reusable Object-Oriented Software</em>. Addison-Wesley.</p>
+</div>
+
+</body>
+</html>
