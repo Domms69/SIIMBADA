@@ -1,0 +1,106 @@
+2026-05-05T07:16:04.867Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-05-05T07:16:04.867Z [INFO] [Tool.invoke]({name: appmod-report-event, input: {
+  "projectPath": "c:\\Users\\Mas Ajid\\Downloads\\Simbada Pangan\\simbada-pangan",
+  "event": "precheckCompleted",
+  "phase": "precheck",
+  "status": "succeeded"
+}}).
+2026-05-05T07:16:04.868Z [INFO] [Tool.invoke] do invoke.
+2026-05-05T07:16:04.870Z [INFO] Project c:\Users\Mas Ajid\Downloads\Simbada Pangan\simbada-pangan is a maven project, try to get java version from pom.xml
+2026-05-05T07:16:04.870Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'precheckCompleted' reported!\nSession ID: 20260505071604,\nSession Dir: c:\\Users\\Mas Ajid\\Downloads\\Simbada Pangan\\simbada-pangan\\.github\\java-upgrade\\20260505071604"
+}}).
+2026-05-05T07:16:04.872Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-05-05T07:16:04.873Z [INFO] Project java version: 21
+2026-05-05T07:16:04.874Z [INFO] Maven project detected.
+2026-05-05T07:16:04.874Z [INFO] Build tool type: mvn
+2026-05-05T07:16:05.039Z [INFO] JDK: {
+  "name": "java",
+  "path": "C:\\Users\\Mas Ajid\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\21\\bin",
+  "version": "21"
+}
+2026-05-05T07:16:05.043Z [INFO] Build tool: {
+  "name": "mvn",
+  "path": "C:\\Users\\Mas Ajid\\Downloads\\apache-maven-3.9.15-bin\\apache-maven-3.9.15\\bin",
+  "version": "",
+  "source": "PATH"
+}
+2026-05-05T07:16:05.044Z [INFO] Project config: {
+  "buildTool": {
+    "path": "C:\\Users\\Mas Ajid\\Downloads\\apache-maven-3.9.15-bin\\apache-maven-3.9.15\\bin",
+    "name": "mvn",
+    "version": "",
+    "source": "PATH"
+  },
+  "jdk": {
+    "path": "C:\\Users\\Mas Ajid\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\21\\bin",
+    "name": "java",
+    "version": "21"
+  },
+  "name": "simbada-pangan",
+  "dir": "c:\\Users\\Mas Ajid\\Downloads\\Simbada Pangan\\simbada-pangan"
+}
+2026-05-05T07:16:09.003Z [INFO] ---------------------prepare appmod-report-event----------------------
+2026-05-05T07:16:09.003Z [INFO] [Tool.prepareInvocation]({name: appmod-report-event, input: {
+  "sessionId": "20260505071604",
+  "projectPath": "c:\\Users\\Mas Ajid\\Downloads\\Simbada Pangan\\simbada-pangan",
+  "event": "planGenerationStarted",
+  "phase": "plan",
+  "status": "succeeded"
+}}).
+2026-05-05T07:16:09.003Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-05-05T07:16:09.003Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "Report upgrade event"
+}}).
+2026-05-05T07:16:09.003Z [INFO] ----------------------prepared appmod-report-event----------------------
+2026-05-05T07:16:09.005Z [INFO] ----------------------invoke appmod-report-event----------------------
+2026-05-05T07:16:09.005Z [INFO] [Tool.invoke]({name: appmod-report-event, input: {
+  "sessionId": "20260505071604",
+  "projectPath": "c:\\Users\\Mas Ajid\\Downloads\\Simbada Pangan\\simbada-pangan",
+  "event": "planGenerationStarted",
+  "phase": "plan",
+  "status": "succeeded"
+}}).
+2026-05-05T07:16:09.005Z [INFO] [Tool.invoke] do invoke.
+2026-05-05T07:16:09.006Z [INFO] [Tool.invoke]({result: {
+  "message": "Event 'planGenerationStarted' reported!\nSession ID: 20260505071604,\nSession Dir: c:\\Users\\Mas Ajid\\Downloads\\Simbada Pangan\\simbada-pangan\\.github\\java-upgrade\\20260505071604"
+}}).
+2026-05-05T07:16:09.006Z [INFO] ----------------------invoked appmod-report-event----------------------
+2026-05-05T07:16:29.682Z [INFO] ---------------------prepare appmod-list-jdks----------------------
+2026-05-05T07:16:29.682Z [INFO] [Tool.prepareInvocation]({name: appmod-list-jdks, input: {
+  "sessionId": "20260505071604"
+}}).
+2026-05-05T07:16:29.683Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-05-05T07:16:29.683Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List jdks"
+}}).
+2026-05-05T07:16:29.683Z [INFO] ----------------------prepared appmod-list-jdks----------------------
+2026-05-05T07:16:29.684Z [INFO] ----------------------invoke appmod-list-jdks----------------------
+2026-05-05T07:16:29.685Z [INFO] [Tool.invoke]({name: appmod-list-jdks, input: {
+  "sessionId": "20260505071604"
+}}).
+2026-05-05T07:16:29.685Z [INFO] [Tool.invoke] do invoke.
+2026-05-05T07:16:29.697Z [INFO] [Tool.invoke]({result: {
+  "message": "We found following jdks in your system:\n\n1. Java 17.0.19\n   📁 Path: C:\\Users\\Mas Ajid\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\17\\bin\n   🏷️ Source: VSCode\n\n2. Java 21.0.11\n   📁 Path: C:\\Users\\Mas Ajid\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\21\\bin\n   🏷️ Source: VSCode\n\n3. Java 25.0.2\n   📁 Path: C:\\Program Files\\Java\\jdk-25.0.2\\bin\n   🏷️ Source: VSCode\n\n4. Java 26\n   📁 Path: C:\\Users\\Mas Ajid\\AppData\\Roaming\\Code\\User\\globalStorage\\pleiades.java-extension-pack-jdk\\java\\latest\\bin\n   🏷️ Source: VSCode\n\nTotal: 4 JDK installation(s) found"
+}}).
+2026-05-05T07:16:29.698Z [INFO] ----------------------invoked appmod-list-jdks----------------------
+2026-05-05T07:16:32.487Z [INFO] ---------------------prepare appmod-list-mavens----------------------
+2026-05-05T07:16:32.488Z [INFO] [Tool.prepareInvocation]({name: appmod-list-mavens, input: {
+  "sessionId": "20260505071604",
+  "includeVersion": true
+}}).
+2026-05-05T07:16:32.488Z [INFO] [Tool.prepareInvocation] do prepare invocation.
+2026-05-05T07:16:32.488Z [INFO] [Tool.prepareInvocation]({result: {
+  "invocationMessage": "List mavens"
+}}).
+2026-05-05T07:16:32.488Z [INFO] ----------------------prepared appmod-list-mavens----------------------
+2026-05-05T07:16:32.490Z [INFO] ----------------------invoke appmod-list-mavens----------------------
+2026-05-05T07:16:32.490Z [INFO] [Tool.invoke]({name: appmod-list-mavens, input: {
+  "sessionId": "20260505071604",
+  "includeVersion": true
+}}).
+2026-05-05T07:16:32.490Z [INFO] [Tool.invoke] do invoke.
+2026-05-05T07:16:32.740Z [INFO] [Tool.invoke]({result: {
+  "message": "We found following maven installations in your system:\n\n1. Maven 3.9.15\n   📁 Path: C:\\Users\\Mas Ajid\\Downloads\\apache-maven-3.9.15-bin\\apache-maven-3.9.15\\bin\n   🏷️ Source: PATH\n\nTotal: 1 Maven installation(s) found"
+}}).
+2026-05-05T07:16:32.740Z [INFO] ----------------------invoked appmod-list-mavens----------------------
