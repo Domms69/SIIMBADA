@@ -1,0 +1,372 @@
+/* ============================================================
+   CHATBOT WIDGET — SIMBADA PANGAN
+   Floating button di pojok kanan bawah + chat panel
+   Tema: Hijau Forest (#0d7931 / #108e45) + Putih + Abu-abu
+   ============================================================ */
+
+/* ── Tombol Floating ────────────────────────────────────── */
+#siskabot-fab {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #108e45 0%, #0a6b34 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(17, 148, 69, 0.35);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#siskabot-fab:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 28px rgba(17, 148, 69, 0.45);
+}
+
+#siskabot-fab:active {
+    transform: scale(0.95);
+}
+
+#siskabot-fab svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Badge notif jumlah pesan baru */
+#siskabot-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #dc2626;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+}
+
+/* ── Panel Chat ─────────────────────────────────────────── */
+#siskabot-panel {
+    position: fixed;
+    bottom: 100px;
+    right: 28px;
+    width: 380px;
+    height: 540px;
+    max-height: calc(100vh - 160px);
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    z-index: 9998;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    animation: siskabot-slideUp 0.25s ease-out;
+}
+
+@keyframes siskabot-slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ── Header Panel ────────────────────────────────────────── */
+#siskabot-header {
+    background: linear-gradient(135deg, #108e45 0%, #0a6b34 100%);
+    color: white;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+#siskabot-header-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+}
+
+#siskabot-header-info {
+    flex: 1;
+    min-width: 0;
+}
+
+#siskabot-header-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+#siskabot-header-status {
+    font-size: 0.7rem;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#siskabot-header-status::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    display: inline-block;
+}
+
+#siskabot-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+#siskabot-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+#siskabot-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* ── Area Pesan ─────────────────────────────────────────── */
+#siskabot-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 16px 8px;
+    background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+#siskabot-messages::-webkit-scrollbar {
+    width: 5px;
+}
+#siskabot-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+#siskabot-messages::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+/* ── Bubble Chat ────────────────────────────────────────── */
+.siskabot-bubble {
+    max-width: 85%;
+    padding: 11px 15px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+    animation: siskabot-fadeIn 0.25s ease;
+}
+
+@keyframes siskabot-fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Bubble user — kanan */
+.siskabot-user {
+    background: #108e45;
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+/* Bubble bot — kiri */
+.siskabot-bot {
+    background: white;
+    color: #1e293b;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* Bubble error */
+.siskabot-error {
+    background: #fef2f2;
+    color: #dc2626;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid #fecaca;
+}
+
+/* Timestamp */
+.siskabot-time {
+    font-size: 0.6rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    opacity: 0.7;
+}
+
+.siskabot-user .siskabot-time {
+    color: rgba(255, 255, 255, 0.6);
+    text-align: right;
+}
+
+/* ── Typing Indicator ───────────────────────────────────── */
+#siskabot-typing {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: white;
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+#siskabot-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #94a3b8;
+    animation: siskabot-bounce 1.2s infinite;
+}
+
+#siskabot-typing span:nth-child(2) { animation-delay: 0.2s; }
+#siskabot-typing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes siskabot-bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+}
+
+/* ── Input Area ─────────────────────────────────────────── */
+#siskabot-input-area {
+    padding: 12px 16px 14px;
+    background: white;
+    border-top: 1px solid #f1f5f9;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+#siskabot-input {
+    flex: 1;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    color: #1e293b;
+    outline: none;
+    resize: none;
+    min-height: 42px;
+    max-height: 120px;
+    line-height: 1.4;
+    transition: border-color 0.2s;
+}
+
+#siskabot-input:focus {
+    border-color: #108e45;
+    box-shadow: 0 0 0 3px rgba(17, 148, 69, 0.1);
+}
+
+#siskabot-input::placeholder {
+    color: #94a3b8;
+}
+
+#siskabot-send {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: none;
+    background: #108e45;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.1s;
+}
+
+#siskabot-send:hover {
+    background: #0d7931;
+}
+
+#siskabot-send:active {
+    transform: scale(0.92);
+}
+
+#siskabot-send:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#siskabot-send svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 480px) {
+    #siskabot-panel {
+        bottom: 0;
+        right: 0;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+    }
+
+    #siskabot-fab {
+        bottom: 18px;
+        right: 18px;
+        width: 52px;
+        height: 52px;
+    }
+
+    #siskabot-fab svg {
+        width: 24px;
+        height: 24px;
+    }
+}

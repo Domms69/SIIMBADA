@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distribusi Pangan | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Page Protection: hanya ADMIN yang bisa akses -->
+    <script src="../js/page-protection.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #fbfcfd;
+            color: #334155;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: #064e27;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 30px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-brand svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            color: #a7f3d0;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #d1fae5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: #10753d;
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-info-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px;
+            margin: auto 15px 20px 15px;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .sidebar-info-box svg {
+            width: 24px;
+            height: 24px;
+            color: #a7f3d0;
+        }
+
+        .sidebar-info-box div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-info-box strong {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-info-box span {
+            font-size: 0.7rem;
+            color: #a7f3d0;
+            line-height: 1.4;
+        }
+
+        .sidebar-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-image: url('../sidebar_pattern.png');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .menu-icon:hover {
+            color: #1e293b;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .separator {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb .current {
+            color: #108e45;
+            font-weight: 600;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar-icon {
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 24px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #16a34a;
+        }
+
+        .user-info { display: flex; flex-direction: column; }
+        .user-name { font-size: 0.85rem; font-weight: 600; color: #1e293b; }
+        .user-role { font-size: 0.75rem; color: #64748b; }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            display: block;
+            height: 100%;
+            min-height: 0;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .header-titles h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+
+        .header-titles p {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        .btn-primary {
+            background-color: #108e45;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(16, 142, 69, 0.2);
+            transition: background 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: #0d7931;
+        }
+
+        .btn-primary svg { width: 18px; height: 18px; }
+
+        /* Tabs Navigation */
+        .tabs-container {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover { background: #f8fafc; }
+
+        .tab-btn.active {
+            background: #108e45;
+            color: white;
+            border-color: #108e45;
+            box-shadow: 0 2px 8px rgba(16, 142, 69, 0.2);
+        }
+
+        .tab-badge {
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .tab-btn.active .tab-badge { background: white; color: #108e45; }
+        
+        .badge-proses { background: #fff7ed; color: #ea580c; }
+        .badge-selesai { background: #dcfce7; color: #16a34a; }
+        .badge-batal { background: #fee2e2; color: #dc2626; }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .date-picker {
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            min-width: 250px;
+            justify-content: space-between;
+        }
+
+        .date-picker svg { width: 18px; height: 18px; color: #64748b; }
+
+        .filter-select {
+            padding: 10px 40px 10px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 500;
+            outline: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            min-width: 180px;
+        }
+
+        /* Timeline Table Card */
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow-x: auto;
+            overflow-y: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .timeline-table {
+            width: 100%;
+            border-collapse: collapse;
+            position: relative;
+        }
+
+        /* Vertical Line for Timeline */
+        .timeline-table::before {
+            content: '';
+            position: absolute;
+            left: 36px;
+            top: 50px;
+            bottom: 30px;
+            width: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+
+        .timeline-table th {
+            padding: 16px 20px;
+            text-align: left;
+            background: #fcfcfc;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+        
+        .timeline-table th:first-child { padding-left: 65px; }
+
+        .timeline-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            color: #475569;
+            vertical-align: middle;
+            position: relative;
+        }
+        
+        .timeline-table tr:hover td { background: #f8fafc; }
+        .timeline-table tr:last-child td { border-bottom: none; }
+        
+        .timeline-table td:first-child {
+            padding-left: 65px;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Timeline Node Indicators */
+        .timeline-node {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #cbd5e1;
+            z-index: 2;
+        }
+
+        .node-proses { border-color: #ea580c; }
+        .node-selesai { border-color: #16a34a; }
+        .node-batal { border-color: #dc2626; }
+
+        .timeline-node::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+        }
+
+        .node-proses::after { background: #ea580c; }
+        .node-selesai::after { background: #16a34a; }
+        .node-batal::after { background: #dc2626; }
+
+        /* Badges & Pills */
+        .komoditas-cell { display: flex; align-items: center; gap: 8px; font-weight: 500; color: #1e293b; }
+        
+        .pill-jenis {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .jenis-bantuan { background: #eff6ff; color: #2563eb; }
+        .jenis-jual { background: #f0fdf4; color: #16a34a; }
+        .jenis-hibah { background: #f5f3ff; color: #7c3aed; }
+
+        .pill-status {
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .status-proses { background: #fff7ed; color: #ea580c; }
+        .status-selesai { background: #f0fdf4; color: #16a34a; }
+        .status-batal { background: #fef2f2; color: #dc2626; }
+
+        /* Actions */
+        .action-group {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .btn-action {
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            background: white;
+            transition: all 0.2s;
+        }
+        
+        .btn-confirm { background: #1d4ed8; color: white; }
+        .btn-confirm:hover { background: #1e3a8a; }
+        
+        .btn-detail { border-color: #cbd5e1; color: #475569; }
+        .btn-detail:hover { background: #f1f5f9; color: #1e293b; }
+        
+        .btn-cancel { border-color: #fca5a5; color: #dc2626; }
+        .btn-cancel:hover { background: #fef2f2; }
+        
+        .btn-disabled { border-color: #e2e8f0; color: #cbd5e1; cursor: not-allowed; }
+
+        /* Chart Card */
+        .chart-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 25px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .chart-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .chart-title svg {
+            width: 16px;
+            height: 16px;
+            color: #94a3b8;
+            cursor: help;
+        }
+
+        .chart-select {
+            padding: 8px 30px 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #475569;
+            outline: none;
+            background: white;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            position: relative;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>SIMBADA<br>PANGAN</h1>
+                    <p>Sistem Informasi Manajemen<br>Basis Data Pangan</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard.html" class="nav-item">
+                    <i data-lucide="layout-grid"></i> Dashboard
+                </a>
+                <a href="petani.html" class="nav-item">
+                    <i data-lucide="user"></i> Petani
+                </a>
+                <a href="kelompok-tani.html" class="nav-item">
+                    <i data-lucide="users"></i> Kelompok Tani
+                </a>
+                <a href="komoditas.html" class="nav-item">
+                    <i data-lucide="leaf"></i> Komoditas
+                </a>
+                <a href="stok.html" class="nav-item">
+                    <i data-lucide="box"></i> Stok Pangan
+                </a>
+                <a href="distribusi.html" class="nav-item active">
+                    <i data-lucide="truck"></i> Distribusi
+                </a>
+                <a href="pengguna.html" class="nav-item">
+                                    <i data-lucide="shield"></i>
+                                    Pengguna
+                                </a>
+            </nav>
+
+            <div class="sidebar-info-box">
+                <i data-lucide="bar-chart-2"></i>
+                <div>
+                    <strong>SIMBADA PANGAN</strong>
+                    <span>Versi 1.0.0</span>
+                    <span>&copy; 2024</span>
+                </div>
+            </div>
+
+            <div class="sidebar-bg"></div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <i data-lucide="menu" class="menu-icon"></i>
+                    <div class="breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a> <span class="separator">/</span>
+                        <span class="current">Distribusi</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="topbar-icon" id="topbarSearchBtn" title="Cari">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div class="topbar-icon" id="topbarNotifBtn" title="Notifikasi">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </div>
+                    <div class="user-profile" id="topbarUserBtn">
+                        <div class="user-avatar">
+                            <i data-lucide="user" style="width:20px; height:20px;"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Admin SIMBADA</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <div class="user-dropdown">
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="content-area">
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="header-titles">
+                        <h2>Manajemen Distribusi Pangan</h2>
+                        <p>Kelola dan pantau distribusi pangan secara real-time</p>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='buat-distribusi.html'">
+                        <i data-lucide="plus"></i> Buat Distribusi
+                    </button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <button class="tab-btn active" onclick="filterDistribusi(this, `all`)">
+                        Semua <span class="tab-badge">124</span>
+                    </button>
+                    <button class="tab-btn" onclick="filterDistribusi(this)">
+                        Proses <span class="tab-badge badge-proses">18</span>
+                    </button>
+                    <button class="tab-btn" onclick="filterDistribusi(this)">
+                        Selesai <span class="tab-badge badge-selesai">92</span>
+                    </button>
+                    <button class="tab-btn" onclick="filterDistribusi(this)">
+                        Batal <span class="tab-badge badge-batal">14</span>
+                    </button>
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="filter-bar">
+
+                    <select class="filter-select">
+                        <option>Jenis: Semua</option>
+                        <option>Bantuan</option>
+                        <option>Jual</option>
+                        <option>Hibah</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Komoditas: Semua</option>
+                        <option>Beras</option>
+                        <option>Jagung</option>
+                    </select>
+                </div>
+
+                <!-- Timeline Table Card -->
+                <div class="table-card">
+                    <table class="timeline-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Tanggal</th>
+                                <th>Komoditas</th>
+                                <th>Jumlah</th>
+                                <th>Jenis</th>
+                                <th>Tujuan</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="distribusi-tbody">
+                            <tr><td colspan="8" style="text-align:center;padding:60px;color:#94a3b8;">Memuat data distribusi...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Line Chart Card -->
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            Distribusi per Bulan
+                            <i data-lucide="info"></i>
+                        </div>
+                        <select class="chart-select">
+                            <option>Tahun 2024</option>
+                            <option>Tahun 2023</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="distribusiChart"></canvas>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- App Data Script -->
+    <script src="../js/app-data.js?v=3"></script>
+    <script>
+        (async function() {
+            var data = await fetchData('/api/v1/distribusi');
+            var tbody = document.getElementById('distribusi-tbody');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:60px;color:#94a3b8;">Tidak ada data</td></tr>';
+                return;
+            }
+
+            // Count by status for tab badges
+            var countAll = data.length;
+            var countProses = 0, countSelesai = 0, countBatal = 0;
+            for (var i = 0; i < data.length; i++) {
+                var st = (data[i].status || '').toString().toUpperCase();
+                if (st === 'PROSES') countProses++;
+                else if (st === 'SELESAI') countSelesai++;
+                else if (st === 'BATAL') countBatal++;
+            }
+
+            // Update tab badges
+            var tabBadges = document.querySelectorAll('.tab-btn .tab-badge');
+            if (tabBadges.length >= 4) {
+                tabBadges[0].textContent = countAll;
+                tabBadges[1].textContent = countProses;
+                tabBadges[2].textContent = countSelesai;
+                tabBadges[3].textContent = countBatal;
+            }
+
+            // Populate komoditas filter
+            var komSet = {};
+            for (var ci = 0; ci < data.length; ci++) {
+                if (data[ci].namaKomoditas) komSet[data[ci].namaKomoditas] = true;
+            }
+            var komFilter = document.querySelectorAll('.filter-select')[1];
+            if (komFilter) {
+                Object.keys(komSet).sort().forEach(function(kom) {
+                    var opt = document.createElement('option');
+                    opt.textContent = kom;
+                    komFilter.appendChild(opt);
+                });
+            }
+
+            var html = '';
+            for (var i = 0; i < data.length; i++) {
+                var d = data[i];
+                var status = (d.status || 'PROSES').toString().toUpperCase();
+                var statusClass = status.toLowerCase();
+                var nodeClass = 'node-' + statusClass;
+                var komoditas = d.namaKomoditas || '-';
+                var emoji = komoditas.includes('Padi') || komoditas.includes('Beras') ? '🌾' : komoditas.includes('Jagung') ? '🌽' : komoditas.includes('Kedelai') ? '🫘' : komoditas.includes('Cabai') ? '🌶️' : komoditas.includes('Bawang') ? '🧅' : komoditas.includes('Tomat') ? '🍅' : komoditas.includes('Ubi') ? '🍠' : komoditas.includes('Singkong') ? '🥔' : komoditas.includes('Kentang') ? '🥔' : komoditas.includes('Wortel') ? '🥕' : komoditas.includes('Kacang') ? '🥜' : '📦';
+                var jenis = (d.jenisDistribusi || 'BANTUAN').toString().toUpperCase();
+                var jenisClass = jenis.toLowerCase();
+                var jumlah = d.jumlah || 0;
+                var tujuan = d.tujuan || '-';
+                var tanggal = d.tanggalDistribusi || '-';
+                var id = 'DIST-' + String(d.id || (i+1)).padStart(3, '0');
+
+                var actions = '';
+                if (statusClass === 'proses') {
+                    actions = '<div class="action-group">' +
+                        '<button class="btn-action btn-confirm" onclick="konfirmasiDistribusi(this, ' + (d.id || 0) + ')">Konfirmasi</button>' +
+                        '<button class="btn-action btn-detail" onclick="window.location.href=\'detail-distribusi.html\'">Detail</button>' +
+                        '<button class="btn-action btn-cancel" onclick="batalkanDistribusi(this, ' + (d.id || 0) + ')">Batalkan</button>' +
+                    '</div>';
+                } else {
+                    actions = '<div class="action-group">' +
+                        '<button class="btn-action btn-detail" onclick="window.location.href=\'detail-distribusi.html\'">Detail</button>' +
+                        '<button class="btn-action btn-disabled" disabled>Batalkan</button>' +
+                    '</div>';
+                }
+
+                html += '<tr>' +
+                    '<td><div class="timeline-node ' + nodeClass + '"></div>' + id + '</td>' +
+                    '<td>' + formatDate(tanggal) + '</td>' +
+                    '<td><div class="komoditas-cell">' + emoji + ' ' + komoditas + '</div></td>' +
+                    '<td style="font-weight:600; color:#1e293b;">' + formatNumber(jumlah) + ' kg</td>' +
+                    '<td><span class="pill-jenis jenis-' + jenisClass + '">' + jenis + '</span></td>' +
+                    '<td>' + tujuan + '</td>' +
+                    '<td><span class="pill-status status-' + statusClass + '">' + status + '</span></td>' +
+                    '<td>' + actions + '</td>' +
+                '</tr>';
+            }
+            tbody.innerHTML = html;
+            window._distribusiData = data;
+            if (window.lucide) lucide.createIcons();
+
+            // Setup tab filter with real data
+            var tabBtns = document.querySelectorAll('.tab-btn');
+            for (var t = 0; t < tabBtns.length; t++) {
+                (function(btn, idx) {
+                    btn.onclick = function() {
+                        document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+                        btn.classList.add('active');
+                        var statuses = ['all', 'PROSES', 'SELESAI', 'BATAL'];
+                        var filter = statuses[idx];
+                        var rows = tbody.querySelectorAll('tr');
+                        for (var r = 0; r < rows.length; r++) {
+                            if (filter === 'all') {
+                                rows[r].style.display = '';
+                            } else {
+                                var rowText = rows[r].textContent.toUpperCase();
+                                rows[r].style.display = rowText.includes(filter) ? '' : 'none';
+                            }
+                        }
+                    };
+                })(tabBtns[t], t);
+            }
+
+            // Setup komoditas filter
+            if (komFilter) {
+                komFilter.addEventListener('change', function() {
+                    var sel = this.value;
+                    var rows = tbody.querySelectorAll('tr');
+                    for (var r = 0; r < rows.length; r++) {
+                        if (sel === 'Komoditas: Semua' || sel === '') {
+                            rows[r].style.display = '';
+                        } else {
+                            rows[r].style.display = rows[r].textContent.includes(sel) ? '' : 'none';
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+    <!-- Topbar UI: Search, Notifications, User Dropdown -->
+    <script src="../js/topbar-ui.js"></script>
+    <!-- Utils Script -->
+    <script src="../js/utils.js"></script>
+    <!-- Page Scripts -->
+    <script>
+        function filterDistribusi(btn, status) {
+            document.querySelectorAll('.tab-btn').forEach(function(t) { t.classList.remove('active'); });
+            btn.classList.add('active');
+            var st = status || btn.textContent.trim().toLowerCase();
+            var data = window._distribusiData || [];
+            var tbody = document.getElementById('distribusi-tbody');
+            var rows = tbody.querySelectorAll('tr');
+            for (var i = 0; i < rows.length; i++) {
+                if (st === 'all' || st.includes('semua')) {
+                    rows[i].style.display = '';
+                } else {
+                    var rowText = rows[i].textContent.toUpperCase();
+                    rows[i].style.display = rowText.includes(st.toUpperCase()) ? '' : 'none';
+                }
+            }
+        }
+        function konfirmasiDistribusi(btn, id) {
+            var row = btn.closest('tr');
+            showConfirmModal('Konfirmasi Distribusi', 'Apakah Anda yakin ingin mengonfirmasi distribusi ini?', function() {
+                apiCall('/api/v1/distribusi/' + id + '/konfirmasi', { method: 'PATCH' }).then(function() {
+                    showToast('Distribusi berhasil dikonfirmasi', 'success');
+                    var statusBadge = row.querySelector('.pill-status');
+                    if (statusBadge) { statusBadge.textContent = 'SELESAI'; statusBadge.className = 'pill-status status-selesai'; }
+                    var confirmBtn = row.querySelector('.btn-confirm');
+                    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = 'Terkonfirmasi'; }
+                    var cancelBtn = row.querySelector('.btn-cancel');
+                    if (cancelBtn) { cancelBtn.disabled = true; cancelBtn.textContent = '-'; }
+                    // Update node
+                    var node = row.querySelector('.timeline-node');
+                    if (node) { node.className = 'timeline-node node-selesai'; }
+                    // Recount badges
+                    recountDistribusiBadges();
+                }).catch(function() {
+                    showToast('Gagal mengonfirmasi distribusi', 'error');
+                });
+            });
+        }
+        function batalkanDistribusi(btn, id) {
+            var row = btn.closest('tr');
+            showConfirmModal('Batalkan Distribusi', 'Apakah Anda yakin ingin membatalkan distribusi ini?', function() {
+                apiCall('/api/v1/distribusi/' + id + '/batalkan', { method: 'PATCH', body: { alasanBatal: 'Dibatalkan oleh admin' } }).then(function() {
+                    showToast('Distribusi berhasil dibatalkan', 'success');
+                    var statusBadge = row.querySelector('.pill-status');
+                    if (statusBadge) { statusBadge.textContent = 'BATAL'; statusBadge.className = 'pill-status status-batal'; }
+                    var cancelBtn = row.querySelector('.btn-cancel');
+                    if (cancelBtn) { cancelBtn.disabled = true; cancelBtn.textContent = '-'; }
+                    var confirmBtn = row.querySelector('.btn-confirm');
+                    if (confirmBtn) { confirmBtn.disabled = true; confirmBtn.textContent = '-'; }
+                    var node = row.querySelector('.timeline-node');
+                    if (node) { node.className = 'timeline-node node-batal'; }
+                    recountDistribusiBadges();
+                }).catch(function() {
+                    showToast('Gagal membatalkan distribusi', 'error');
+                });
+            });
+        }
+        function recountDistribusiBadges() {
+            var data = window._distribusiData || [];
+            var cP = 0, cS = 0, cB = 0;
+            for (var i = 0; i < data.length; i++) {
+                var st = (data[i].status || '').toString().toUpperCase();
+                if (st === 'PROSES') cP++;
+                else if (st === 'SELESAI') cS++;
+                else if (st === 'BATAL') cB++;
+            }
+            var badges = document.querySelectorAll('.tab-btn .tab-badge');
+            if (badges.length >= 4) {
+                badges[0].textContent = data.length;
+                badges[1].textContent = cP;
+                badges[2].textContent = cS;
+                badges[3].textContent = cB;
+            }
+        }
+    </script>
+    <!-- Initialization Scripts -->
+    <script>
+        lucide.createIcons();
+        // Init Chart.js with real data from API
+        (function() {
+            var ctx = document.getElementById('distribusiChart').getContext('2d');
+            var gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(16, 142, 69, 0.2)');
+            gradient.addColorStop(1, 'rgba(16, 142, 69, 0)');
+
+            // Use real data if available, otherwise use placeholder
+            var labels = [];
+            var data = [];
+
+            // Try to build chart from window._distribusiData (loaded earlier)
+            if (window._distribusiData && window._distribusiData.length > 0) {
+                // Group by month
+                var monthMap = {};
+                var months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+                for (var i = 0; i < window._distribusiData.length; i++) {
+                    var d = window._distribusiData[i];
+                    if (d.tanggalDistribusi) {
+                        var parts = d.tanggalDistribusi.split('-');
+                        var year = parts[0];
+                        var monthIdx = parseInt(parts[1]) - 1;
+                        var key = months[monthIdx] + ' ' + year;
+                        var jumlah = d.jumlah ? d.jumlah : 0;
+                        monthMap[key] = (monthMap[key] || 0) + jumlah;
+                    }
+                }
+                labels = Object.keys(monthMap);
+                data = Object.values(monthMap).map(function(v) { return Math.round(v / 1000 * 10) / 10; }); // convert to ton
+            }
+
+            // Fallback if no data
+            if (labels.length === 0) {
+                labels = ['Belum ada data'];
+                data = [0];
+            }
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Distribusi (Ton)',
+                        data: data,
+                        borderColor: '#108e45',
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        pointBackgroundColor: '#108e45',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            padding: 12,
+                            titleFont: { size: 13, family: 'Inter' },
+                            bodyFont: { size: 14, weight: 'bold', family: 'Inter' },
+                            displayColors: false,
+                            callbacks: { label: function(context) { return context.parsed.y + ' Ton'; } }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#94a3b8', font: { size: 11, family: 'Inter' } },
+                            grid: { color: '#f1f5f9', drawBorder: false },
+                            title: { display: true, text: 'Ton', align: 'end', color: '#94a3b8', font: { size: 11, family: 'Inter' } }
+                        },
+                        x: {
+                            ticks: { color: '#64748b', font: { size: 11, family: 'Inter' } },
+                            grid: { display: false, drawBorder: false }
+                        }
+                    }
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

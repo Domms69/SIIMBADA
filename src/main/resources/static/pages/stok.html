@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Pangan | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: #064e27;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 30px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-brand svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            color: #a7f3d0;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #d1fae5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: #10753d;
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 20px 15px;
+            z-index: 2;
+            margin-top: auto;
+        }
+
+        .sidebar-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-image: url('../sidebar_pattern.png');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .menu-icon:hover {
+            color: #1e293b;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .separator {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb .current {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar-icon {
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .topbar-icon:hover {
+            color: #0f172a;
+        }
+
+        .topbar-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 24px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #16a34a;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #108e45;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 10px rgba(16, 142, 69, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #0d7931;
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* KPI Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .kpi-info-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            z-index: 2;
+        }
+
+        .kpi-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .kpi-icon svg { width: 24px; height: 24px; }
+
+        .kpi-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .kpi-title {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .kpi-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            line-height: 1;
+        }
+
+        .kpi-sub {
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        .kpi-chart {
+            width: 100px;
+            height: 45px;
+            z-index: 1;
+        }
+
+        /* KPI Colors */
+        .kpi-green { border-color: #dcfce7; }
+        .kpi-green .kpi-icon { background: #dcfce7; color: #16a34a; }
+        .kpi-green .kpi-value { color: #16a34a; }
+
+        .kpi-red { border-color: #fee2e2; }
+        .kpi-red .kpi-icon { background: #fee2e2; color: #dc2626; }
+        .kpi-red .kpi-value { color: #dc2626; }
+
+        .kpi-blue { border-color: #dbeafe; }
+        .kpi-blue .kpi-icon { background: #dbeafe; color: #2563eb; }
+        .kpi-blue .kpi-value { color: #2563eb; }
+
+        /* Filter Bar */
+        .table-filters {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            padding: 10px 40px 10px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 500;
+            outline: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            min-width: 200px;
+        }
+
+        .date-picker-simulate {
+            padding: 10px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            min-width: 240px;
+        }
+
+        .date-picker-simulate svg.cal { color: #64748b; width: 16px; height: 16px; }
+        .date-picker-simulate svg.chev { margin-left: auto; width: 16px; height: 16px; }
+
+        /* Table Card */
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+            margin-bottom: 20px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .stok-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .stok-table th {
+            padding: 16px 20px;
+            text-align: left;
+            background: #fcfcfc;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #1e293b;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .stok-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: top;
+        }
+        
+        .stok-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .cell-main {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cell-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .text-green { color: #16a34a; }
+        .text-orange { color: #ea580c; }
+        .text-red { color: #dc2626; }
+
+        /* Progress Bar in Table */
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .progress-bg {
+            flex: 1;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            min-width: 100px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .bg-green { background: #16a34a; }
+        .bg-orange { background: #ea580c; }
+        .bg-red { background: #dc2626; }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .badge-aman { background: #f0fdf4; color: #16a34a; }
+        .badge-aman .dot { background: #16a34a; }
+
+        .badge-waspada { background: #fff7ed; color: #ea580c; }
+        .badge-waspada .dot { background: #ea580c; }
+
+        .badge-kritis { background: #fef2f2; color: #dc2626; }
+        .badge-kritis .dot { background: #dc2626; }
+
+        /* Action Buttons */
+        .action-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            border-color: #cbd5e1;
+            color: #1e293b;
+            background: #f8fafc;
+        }
+
+        .btn-icon svg { width: 14px; height: 14px; }
+
+        /* Pagination & Footer */
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .showing-text {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .page-item {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #475569;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .page-item:hover:not(.active):not(.dots) {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+        }
+
+        .page-item.active {
+            background: #108e45;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(16, 142, 69, 0.2);
+            border-color: #108e45;
+        }
+
+        .page-item.nav-arrow {
+            border: 1px solid #e2e8f0;
+        }
+
+        .page-item.nav-arrow svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-item.dots {
+            cursor: default;
+            background: transparent;
+        }
+
+        .rows-per-page {
+            padding: 8px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: white;
+            color: #475569;
+            font-size: 0.85rem;
+            outline: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 30px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>SIMBADA<br>PANGAN</h1>
+                    <p>Sistem Informasi Manajemen<br>Basis Data Pangan</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard.html" class="nav-item">
+                    <i data-lucide="layout-grid"></i>
+                    Dashboard
+                </a>
+                <a href="petani.html" class="nav-item">
+                    <i data-lucide="user"></i>
+                    Petani
+                </a>
+                <a href="kelompok-tani.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    Kelompok Tani
+                </a>
+                <a href="komoditas.html" class="nav-item">
+                    <i data-lucide="leaf"></i>
+                    Komoditas
+                </a>
+                <a href="stok.html" class="nav-item active">
+                    <i data-lucide="box"></i>
+                    Stok Pangan
+                </a>
+                <a href="distribusi.html" class="nav-item">
+                    <i data-lucide="truck"></i>
+                    Distribusi
+                </a>
+                <a href="pengguna.html" class="nav-item">
+                                    <i data-lucide="shield"></i>
+                                    Pengguna
+                                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    Bantuan <i data-lucide="chevron-right" style="margin-left: auto; width: 16px; height: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="sidebar-bg"></div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <i data-lucide="menu" class="menu-icon"></i>
+                    <div class="breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a> <span class="separator">/</span>
+                        <span class="current">Stok Pangan</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="topbar-icon" id="topbarSearchBtn" title="Cari">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div class="topbar-icon" id="topbarNotifBtn" title="Notifikasi">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </div>
+                    <div class="user-profile" id="topbarUserBtn">
+                        <div class="user-avatar">
+                            <i data-lucide="user" style="width:20px; height:20px;"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Admin SIMBADA</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <div class="user-dropdown">
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="content-area">
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h2 class="page-title">Monitoring Stok Pangan</h2>
+                    <button class="btn-primary" onclick="window.location.href=`update-stok.html`">
+                        <i data-lucide="plus"></i> Update Stok
+                    </button>
+                </div>
+
+                <!-- Top KPI Cards -->
+                <div class="kpi-grid">
+                    
+                    <!-- KPI 1 -->
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-info-group">
+                            <div class="kpi-icon">
+                                <i data-lucide="package"></i>
+                            </div>
+                            <div class="kpi-text">
+                                <div class="kpi-title">Total Stok Nasional</div>
+                                <div class="kpi-value">12,450 Ton</div>
+                                <div class="kpi-sub">Total seluruh komoditas</div>
+                            </div>
+                        </div>
+                        <div class="kpi-chart">
+                            <!-- SVG placeholder for sparkline -->
+                            <svg width="100" height="40" viewBox="0 0 100 40">
+                                <path d="M0,35 Q10,25 20,30 T40,20 T60,15 T80,25 T100,5" fill="none" stroke="#22c55e" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- KPI 2 -->
+                    <div class="kpi-card kpi-red">
+                        <div class="kpi-info-group">
+                            <div class="kpi-icon">
+                                <i data-lucide="alert-triangle"></i>
+                            </div>
+                            <div class="kpi-text">
+                                <div class="kpi-title">Stok Menipis (< 500 ton)</div>
+                                <div class="kpi-value">3 Komoditas</div>
+                                <div class="kpi-sub">Perlu perhatian segera</div>
+                            </div>
+                        </div>
+                        <div class="kpi-chart">
+                            <svg width="100" height="40" viewBox="0 0 100 40">
+                                <path d="M0,10 Q15,15 30,5 T60,25 T80,20 T100,35" fill="none" stroke="#ef4444" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- KPI 3 -->
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-info-group">
+                            <div class="kpi-icon">
+                                <i data-lucide="home"></i>
+                            </div>
+                            <div class="kpi-text">
+                                <div class="kpi-title">Gudang Aktif</div>
+                                <div class="kpi-value">24 Lokasi</div>
+                                <div class="kpi-sub">Tersebar di 12 Provinsi</div>
+                            </div>
+                        </div>
+                        <div class="kpi-chart">
+                            <svg width="100" height="40" viewBox="0 0 100 40">
+                                <path d="M0,25 Q20,25 40,20 T70,10 T85,15 T100,5" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Filter Bar -->
+                <div class="table-filters">
+                    <select class="filter-select">
+                        <option>Komoditas: Semua</option>
+                        <option>Beras</option>
+                        <option>Jagung</option>
+                    </select>
+                    <select class="filter-select">
+                        <option>Lokasi Gudang: Semua</option>
+                        <option>Gudang Pusat</option>
+                        <option>Gudang Daerah</option>
+                    </select>
+                    
+                </div>
+
+                <!-- Main Table Card -->
+                <div class="table-card">
+                    <div class="table-responsive">
+                        <table class="stok-table">
+                            <thead>
+                                <tr>
+                                    <th>Komoditas</th>
+                                    <th>Jumlah Stok (ton)</th>
+                                    <th>Lokasi Gudang</th>
+                                    <th>Tanggal Update</th>
+                                    <th>Updated By</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody><tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8;">Memuat data stok...</td></tr></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer & Pagination -->
+                    <div class="table-footer">
+                        <div class="showing-text">Menampilkan 1 - 6 dari 24 data</div>
+                        <div class="pagination">
+                            <div class="page-item nav-arrow"><i data-lucide="chevron-left"></i></div>
+                            <div class="page-item active">1</div>
+                            <div class="page-item">2</div>
+                            <div class="page-item">3</div>
+                            <div class="page-item">4</div>
+                            <div class="page-item dots">...</div>
+                            <div class="page-item">8</div>
+                            <div class="page-item nav-arrow"><i data-lucide="chevron-right"></i></div>
+                        </div>
+                        <select class="rows-per-page">
+                            <option>10 / halaman</option>
+                            <option>25 / halaman</option>
+                            <option>50 / halaman</option>
+                        </select>
+                    </div>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- App Data Script -->
+    <script src="../js/app-data.js?v=3"></script>
+    <script>
+        (async function() {
+            var stokData = await fetchData('/api/v1/stok');
+            var tbody = document.querySelector('.stok-table tbody');
+            if (!stokData || stokData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:#94a3b8;">Tidak ada data</td></tr>';
+                return;
+            }
+
+            // Calculate KPI values from real data
+            var totalStok = 0;
+            var gudangSet = {};
+            var komoditasStok = {};
+            var lowStock = 0;
+            var threshold = 500;
+
+            for (var i = 0; i < stokData.length; i++) {
+                var s = stokData[i];
+                var jumlah = s.jumlahStok || 0;
+                totalStok += jumlah;
+                if (s.lokasiGudang) gudangSet[s.lokasiGudang] = true;
+                if (s.namaKomoditas) {
+                    komoditasStok[s.namaKomoditas] = (komoditasStok[s.namaKomoditas] || 0) + jumlah;
+                }
+                if (jumlah < threshold) lowStock++;
+            }
+
+            var totalGudang = Object.keys(gudangSet).length;
+            var totalStokTon = (totalStok / 1000).toFixed(1);
+
+            // Update KPI cards
+            var kpiValues = document.querySelectorAll('.kpi-value');
+            if (kpiValues.length >= 3) {
+                kpiValues[0].textContent = totalStokTon + ' Ton';
+                kpiValues[1].textContent = lowStock + ' Komoditas';
+                kpiValues[2].textContent = totalGudang + ' Lokasi';
+            }
+
+            // Update KPI sub text
+            var kpiSubs = document.querySelectorAll('.kpi-sub');
+            if (kpiSubs.length >= 3) {
+                kpiSubs[0].textContent = 'Total ' + stokData.length + ' entri stok';
+                kpiSubs[1].textContent = 'Di bawah ' + formatNumber(threshold) + ' kg';
+                kpiSubs[2].textContent = 'Gudang aktif';
+            }
+
+            // Render table
+            var html = '';
+            for (var j = 0; j < stokData.length; j++) {
+                var s = stokData[j];
+                var jumlah = s.jumlahStok || 0;
+                var status = 'aman';
+                var statusLabel = 'Aman';
+                if (jumlah < 500) { status = 'kritis'; statusLabel = 'Kritis'; }
+                else if (jumlah < 2000) { status = 'waspada'; statusLabel = 'Waspada'; }
+
+                var progressPct = Math.min(100, Math.round((jumlah / 8000) * 100));
+                var progressColor = status === 'aman' ? 'bg-green' : status === 'waspada' ? 'bg-orange' : 'bg-red';
+
+                html += '<tr data-id="' + s.id + '">' +
+                    '<td>' +
+                        '<div class="cell-main">' + (s.namaKomoditas || '-') + '</div>' +
+                        '<div class="cell-sub">ID: ' + (s.komoditasId || '-') + '</div>' +
+                    '</td>' +
+                    '<td>' +
+                        '<div class="progress-wrap">' +
+                            '<div class="progress-bg"><div class="progress-fill ' + progressColor + '" style="width:' + progressPct + '%;"></div></div>' +
+                            '<span class="progress-text">' + formatNumber(jumlah) + ' kg</span>' +
+                        '</div>' +
+                    '</td>' +
+                    '<td>' +
+                        '<div class="cell-main">' + (s.lokasiGudang || '-') + '</div>' +
+                    '</td>' +
+                    '<td>' + formatDate(s.tanggalUpdate) + '</td>' +
+                    '<td>' + (s.updatedBy || '-') + '</td>' +
+                    '<td><span class="status-badge badge-' + status + '"><span class="dot"></span>' + statusLabel + '</span></td>' +
+                    '<td><div class="action-btns">' +
+                        '<button class="btn-icon" title="Edit" onclick="editstok(this)"><i data-lucide="edit-2"></i></button>' +
+                        '<button class="btn-icon" title="Lihat" onclick="showToast(\'Detail stok: ' + (s.namaKomoditas || '-') + '\', \'info\')"><i data-lucide="eye"></i></button>' +
+                        '<button class="btn-icon btn-delete" title="Hapus" onclick="deletestok(this)"><i data-lucide="trash-2"></i></button>' +
+                    '</div></td></tr>';
+            }
+            tbody.innerHTML = html;
+            window._stokData = stokData;
+            if (window.lucide) lucide.createIcons();
+
+            window.updatePaginationUI('.stok-table', stokData.length);
+
+            // Populate komoditas filter
+            var komFilter = document.querySelectorAll('.filter-select')[0];
+            if (komFilter) {
+                var komNames = Object.keys(komoditasStok).sort();
+                for (var k = 0; k < komNames.length; k++) {
+                    var opt = document.createElement('option');
+                    opt.textContent = komNames[k];
+                    komFilter.appendChild(opt);
+                }
+                komFilter.addEventListener('change', function() {
+                    var sel = this.value;
+                    var rows = document.querySelectorAll('.stok-table tbody tr');
+                    for (var r = 0; r < rows.length; r++) {
+                        if (sel === 'Komoditas: Semua' || sel === '') {
+                            rows[r].style.display = '';
+                        } else {
+                            rows[r].style.display = rows[r].textContent.includes(sel) ? '' : 'none';
+                        }
+                    }
+                });
+            }
+
+            // Populate gudang filter
+            var gudangFilter = document.querySelectorAll('.filter-select')[1];
+            if (gudangFilter) {
+                var gudangNames = Object.keys(gudangSet).sort();
+                for (var g = 0; g < gudangNames.length; g++) {
+                    var opt = document.createElement('option');
+                    opt.textContent = gudangNames[g];
+                    gudangFilter.appendChild(opt);
+                }
+                gudangFilter.addEventListener('change', function() {
+                    var sel = this.value;
+                    var rows = document.querySelectorAll('.stok-table tbody tr');
+                    for (var r = 0; r < rows.length; r++) {
+                        if (sel === 'Lokasi Gudang: Semua' || sel === '') {
+                            rows[r].style.display = '';
+                        } else {
+                            rows[r].style.display = rows[r].textContent.includes(sel) ? '' : 'none';
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+    <!-- Topbar UI: Search, Notifications, User Dropdown -->
+    <script src="../js/topbar-ui.js"></script>
+    <!-- Utils Script -->
+    <script src="../js/utils.js"></script>
+    <!-- Page Scripts -->
+    <script>
+        function editstok(btn) {
+            var row = btn.closest('tr');
+            var cells = row.querySelectorAll('td');
+            var nama = cells[1] ? cells[1].textContent.trim() : '';
+            showConfirmModal('Edit Data', 'Fitur edit untuk stok akan membuka form. Nama: ' + nama, function() {
+                showToast('Membuka form edit...', 'info');
+            });
+        }
+        function deletestok(btn) {
+            var row = btn.closest('tr');
+            var id = row.dataset.id;
+            var cells = row.querySelectorAll('td');
+            var nama = cells[1] ? cells[1].textContent.trim() : 'data ini';
+            showConfirmModal('Hapus Data', 'Apakah Anda yakin ingin menghapus ' + nama + '? Data yang dihapus tidak dapat dikembalikan.', function() {
+                apiCall('/api/v1/stok/' + id, { method: 'DELETE' }).then(function() {
+                    showToast('Stok "' + nama + '" berhasil dihapus', 'success');
+                    row.remove();
+                }).catch(function(err) {
+                    showToast('Gagal menghapus stok: ' + (err.message || 'Unknown error'), 'error');
+                });
+            });
+        }
+    </script>
+    <!-- Initialization Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

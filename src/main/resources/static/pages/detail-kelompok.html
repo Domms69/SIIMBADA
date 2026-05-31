@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Kelompok Tani | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: #064e27;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 30px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-brand svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            color: #a7f3d0;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #d1fae5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: #10753d;
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 20px 15px;
+            z-index: 2;
+            margin-top: auto;
+        }
+
+        .sidebar-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-image: url('../sidebar_pattern.png');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .menu-icon:hover {
+            color: #1e293b;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #64748b;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .separator {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb .current {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar-icon {
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .topbar-icon:hover {
+            color: #0f172a;
+        }
+
+        .topbar-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 24px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #16a34a;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Profile Top Card */
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .profile-info-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #e6f4ea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #bbf7d0;
+            overflow: hidden;
+        }
+
+        .profile-avatar svg {
+            width: 60px;
+            height: 60px;
+            color: #108e45;
+        }
+
+        .profile-details h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .profile-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .profile-location svg {
+            width: 16px;
+            height: 16px;
+            color: #108e45;
+        }
+
+        .profile-stats {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .profile-stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .profile-stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .profile-stat-label svg {
+            width: 16px;
+            height: 16px;
+            color: #94a3b8;
+        }
+
+        .profile-stat-value {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #16a34a;
+        }
+
+        .badge-total-anggota {
+            background: #dcfce7;
+            color: #16a34a;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        .profile-divider {
+            width: 1px;
+            height: 40px;
+            background: #e2e8f0;
+        }
+
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-action {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            min-width: 140px;
+        }
+
+        .btn-action:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            color: #1e293b;
+        }
+
+        .btn-action svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 2fr 1.2fr;
+            gap: 25px;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-icon-circle {
+            width: 36px;
+            height: 36px;
+            background: #108e45;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .section-icon-circle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .section-header h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Members Table */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .members-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .members-table th {
+            padding: 14px 16px;
+            text-align: left;
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .members-table td {
+            padding: 16px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.85rem;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .members-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .members-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .pill-padi {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #dcfce7;
+        }
+
+        .pill-jagung {
+            background: #fffbeb;
+            color: #d97706;
+            border: 1px solid #fef3c7;
+        }
+
+        /* Pagination */
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            margin-top: 10px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .showing-text {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .page-item {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #475569;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .page-item:hover:not(.active):not(.dots) {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+        }
+
+        .page-item.active {
+            background: #108e45;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(16, 142, 69, 0.2);
+            border-color: #108e45;
+        }
+
+        .page-item.nav-arrow {
+            border: 1px solid #e2e8f0;
+        }
+
+        .page-item.nav-arrow svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-item.dots {
+            cursor: default;
+            background: transparent;
+        }
+
+        /* Commodities specific */
+        .commodity-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+            background: white;
+        }
+
+        .commodity-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .commodity-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .icon-padi {
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+        }
+
+        .icon-jagung {
+            background: #fffbeb;
+            border: 1px solid #fef3c7;
+        }
+
+        .commodity-info {
+            flex: 1;
+        }
+
+        .commodity-info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .commodity-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .commodity-target {
+            background: #e6f4ea;
+            color: #108e45;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .commodity-realization {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .commodity-realization strong {
+            font-size: 1.2rem;
+            color: #108e45;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .progress-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .progress-bar-bg {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: #108e45;
+            border-radius: 3px;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            min-width: 32px;
+        }
+
+        /* Stats Grid Bottom Right */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat-item {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .stat-icon-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .stat-icon-label svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        
+        .stat-icon-label.green svg { color: #108e45; }
+        .stat-icon-label.blue svg { color: #3b82f6; }
+        .stat-icon-label.purple svg { color: #8b5cf6; }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 2px;
+            line-height: 1;
+        }
+
+        .stat-sub {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>SIMBADA<br>PANGAN</h1>
+                    <p>Sistem Informasi Manajemen<br>Basis Data Pangan</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard.html" class="nav-item">
+                    <i data-lucide="layout-grid"></i>
+                    Dashboard
+                </a>
+                <a href="petani.html" class="nav-item">
+                    <i data-lucide="user"></i>
+                    Petani
+                </a>
+                <a href="kelompok-tani.html" class="nav-item active">
+                    <i data-lucide="users"></i>
+                    Kelompok Tani
+                </a>
+                <a href="komoditas.html" class="nav-item">
+                    <i data-lucide="leaf"></i>
+                    Komoditas
+                </a>
+                <a href="stok.html" class="nav-item">
+                    <i data-lucide="box"></i>
+                    Stok Pangan
+                </a>
+                <a href="distribusi.html" class="nav-item">
+                    <i data-lucide="truck"></i>
+                    Distribusi
+                </a>
+                <a href="pengguna.html" class="nav-item">
+                                    <i data-lucide="shield"></i>
+                                    Pengguna
+                                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    Bantuan <i data-lucide="chevron-right" style="margin-left: auto; width: 16px; height: 16px;"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <i data-lucide="menu" class="menu-icon"></i>
+                    <div class="breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a> <span class="separator">/</span>
+                        <a href="kelompok-tani.html">Kelompok Tani</a> <span class="separator">/</span>
+                        <span class="current">Tani Sejahtera</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="topbar-icon" id="topbarSearchBtn" title="Cari">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div class="topbar-icon" id="topbarNotifBtn" title="Notifikasi">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </div>
+                    <div class="user-profile" id="topbarUserBtn">
+                        <div class="user-avatar">
+                            <i data-lucide="user" style="width:20px; height:20px;"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Admin SIMBADA</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <div class="user-dropdown">
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="content-area">
+                
+                <!-- Profile Top Card -->
+                <div class="profile-card">
+                    <div class="profile-info-wrapper">
+                        <!-- Avatar / Logo -->
+                        <div class="profile-avatar">
+                            <!-- Placeholder icon resembling the image's logo -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="profile-details">
+                            <h2>Kelompok Tani: Tani Sejahtera</h2>
+                            <div class="profile-location">
+                                <i data-lucide="map-pin"></i> Desa Mekarsari, Kecamatan Ciawi
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <div class="profile-stat-item">
+                                    <span class="profile-stat-label"><i data-lucide="user"></i> Ketua Kelompok</span>
+                                    <span class="profile-stat-value">Pak Joko</span>
+                                </div>
+                                <div class="profile-divider"></div>
+                                <div class="profile-stat-item">
+                                    <span class="profile-stat-label"><i data-lucide="users"></i> Total Anggota</span>
+                                    <span class="badge-total-anggota">45 Anggota</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-actions">
+                        <a href="#" class="btn-action"><i data-lucide="edit-2"></i> Edit</a>
+                        <a href="kelompok-tani.html" class="btn-action"><i data-lucide="arrow-left"></i> Kembali</a>
+                    </div>
+                </div>
+
+                <!-- Main Details Grid -->
+                <div class="details-grid">
+                    
+                    <!-- Left Column: Daftar Anggota -->
+                    <div class="details-left">
+                        <div class="section-card">
+                            <div class="section-header">
+                                <div class="section-icon-circle">
+                                    <i data-lucide="users"></i>
+                                </div>
+                                <h3>Daftar Anggota</h3>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="members-table">
+                                    <thead>
+                                        <tr>
+                                            <th>NIK</th>
+                                            <th>Nama</th>
+                                            <th>Luas Lahan (ha)</th>
+                                            <th>Komoditas Utama</th>
+                                            <th>No. HP</th>
+                                        </tr>
+                                    </thead>
+                                        <tr>
+                                            <td>320122198501010001</td>
+                                            <td>Joko Hermanto</td>
+                                            <td>2.50</td>
+                                            <td><span class="pill-badge pill-padi">?? Padi</span></td>
+                                            <td>0812-3456-7890</td>
+                                        </tr>
+                                        <tr>
+                                            <td>320122198703150002</td>
+                                            <td>Ahmad Supriyadi</td>
+                                            <td>1.75</td>
+                                            <td><span class="pill-badge pill-padi">?? Padi</span></td>
+                                            <td>0813-2222-3333</td>
+                                        </tr>
+                                        <tr>
+                                            <td>320122199002200003</td>
+                                            <td>Dedi Kurniawan</td>
+                                            <td>2.00</td>
+                                            <td><span class="pill-badge pill-padi">?? Padi</span></td>
+                                            <td>0812-4444-5555</td>
+                                        </tr>
+                                        <tr>
+                                            <td>320122198809050004</td>
+                                            <td>Slamet Riyadi</td>
+                                            <td>1.50</td>
+                                            <td><span class="pill-badge pill-jagung">?? Jagung</span></td>
+                                            <td>0813-6666-7777</td>
+                                        </tr>
+                                        <tr>
+                                            <td>320122199105120005</td>
+                                            <td>Asep Saepudin</td>
+                                            <td>2.25</td>
+                                            <td><span class="pill-badge pill-padi">?? Padi</span></td>
+                                            <td>0812-8888-9999</td>
+                                        </tr>
+                                        <tr>
+                                            <td>320122198912300006</td>
+                                            <td>Nana Suryana</td>
+                                            <td>1.80</td>
+                                            <td><span class="pill-badge pill-jagung">?? Jagung</span></td>
+                                            <td>0813-1010-2020</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="table-footer">
+                                <div class="showing-text">Menampilkan 1 - 6 dari 45 anggota</div>
+                                <div class="pagination">
+                                    <div class="page-item nav-arrow"><i data-lucide="chevron-left"></i></div>
+                                    <div class="page-item active">1</div>
+                                    <div class="page-item">2</div>
+                                    <div class="page-item">3</div>
+                                    <div class="page-item dots">...</div>
+                                    <div class="page-item">8</div>
+                                    <div class="page-item nav-arrow"><i data-lucide="chevron-right"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="details-right">
+                        
+                        <!-- Komoditas Dikelola -->
+                        <div class="section-card">
+                            <div class="section-header">
+                                <div class="section-icon-circle">
+                                    <i data-lucide="leaf"></i>
+                                </div>
+                                <h3>Komoditas Dikelola</h3>
+                            </div>
+                            
+                            <!-- Commodity 1: Padi -->
+                            <div class="commodity-item">
+                                <div class="commodity-icon icon-padi">??</div>
+                                <div class="commodity-info">
+                                    <div class="commodity-info-header">
+                                        <div class="commodity-name">Padi</div>
+                                        <div class="commodity-target">Target: 50 ton</div>
+                                    </div>
+                                    <div class="commodity-realization">
+                                        Realisasi <strong>42 ton</strong>
+                                    </div>
+                                    <div class="progress-wrapper">
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 84%;"></div>
+                                        </div>
+                                        <div class="progress-text">84%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Commodity 2: Jagung -->
+                            <div class="commodity-item">
+                                <div class="commodity-icon icon-jagung">??</div>
+                                <div class="commodity-info">
+                                    <div class="commodity-info-header">
+                                        <div class="commodity-name">Jagung</div>
+                                        <div class="commodity-target" style="color: #64748b; background: #f1f5f9;">Target: 20 ton</div>
+                                    </div>
+                                    <div class="commodity-realization">
+                                        Realisasi <strong style="color:#d97706;">18 ton</strong>
+                                    </div>
+                                    <div class="progress-wrapper">
+                                        <div class="progress-bar-bg">
+                                            <div class="progress-bar-fill" style="width: 90%; background: #d97706;"></div>
+                                        </div>
+                                        <div class="progress-text">90%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Statistik Kelompok -->
+                        <div class="section-card">
+                            <div class="section-header">
+                                <div class="section-icon-circle">
+                                    <i data-lucide="bar-chart-2"></i>
+                                </div>
+                                <h3>Statistik Kelompok</h3>
+                            </div>
+                            
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon-label green">
+                                        <i data-lucide="map"></i> Total Luas<br>Lahan
+                                    </div>
+                                    <div class="stat-value">125</div>
+                                    <div class="stat-sub">Hektar</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon-label blue">
+                                        <i data-lucide="trending-up"></i> Rata-rata<br>Produktivitas
+                                    </div>
+                                    <div class="stat-value">4.2</div>
+                                    <div class="stat-sub">ton/ha</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon-label purple">
+                                        <i data-lucide="calendar"></i> Musim<br>Tanam
+                                    </div>
+                                    <div class="stat-value">2026</div>
+                                    <div class="stat-sub">Musim</div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- App Data Script -->
+    <script src="../js/app-data.js?v=3"></script>
+    <!-- Topbar UI: Search, Notifications, User Dropdown -->
+    <script src="../js/topbar-ui.js"></script>
+    <script>
+        (async function() {
+            var id = new URLSearchParams(window.location.search).get('id') || '1';
+            var data = await fetchData('/api/v1/kelompok-tani/' + id);
+            if (!data) return;
+            var kt = data;
+            
+            // Update profile card
+            var h2 = document.querySelector('.profile-details h2');
+            if (h2) h2.textContent = 'Kelompok Tani: ' + (kt.namaKelompok || '-');
+            
+            var location = document.querySelector('.profile-location');
+            if (location) location.innerHTML = '<i data-lucide="map-pin"></i> Desa ' + (kt.desa || '-') + ', Kecamatan ' + (kt.kecamatan || '-');
+            
+            var ketua = document.querySelector('.profile-stat-value');
+            if (ketua) ketua.textContent = kt.namaKetua || '-';
+            
+            var anggota = document.querySelector('.badge-total-anggota');
+            if (anggota) anggota.textContent = (kt.jumlahAnggota || 0) + ' Anggota';
+            
+            // Update members table
+            var tbody = document.querySelector('.members-table tbody');
+            if (tbody && kt.anggota && kt.anggota.length > 0) {
+                var html = '';
+                for (var i = 0; i < kt.anggota.length; i++) {
+                    var a = kt.anggota[i];
+                    html += '<tr>' +
+                        '<td>' + (a.nik || '-') + '</td>' +
+                        '<td>' + (a.nama || '-') + '</td>' +
+                        '<td>' + (a.luasLahan || '-') + '</td>' +
+                        '<td><span class="pill-badge pill-padi">?? ' + (a.komoditas || '-') + '</span></td>' +
+                        '<td>' + (a.noHp || '-') + '</td>' +
+                    '</tr>';
+                }
+                tbody.innerHTML = html;
+            }
+            
+            window._detailKelompokData = kt;
+            if (window.lucide) lucide.createIcons();
+        })();
+    </script>
+    <!-- Initialization Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

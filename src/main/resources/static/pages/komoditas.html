@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Komoditas | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Page Protection: hanya ADMIN yang bisa akses -->
+    <script src="../js/page-protection.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: #064e27;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 30px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-brand svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            color: #a7f3d0;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #d1fae5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: #10753d;
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 20px 15px;
+            z-index: 2;
+            margin-top: auto;
+        }
+
+        .sidebar-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-image: url('../sidebar_pattern.png');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 5;
+            flex-shrink: 0;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .menu-icon:hover {
+            color: #1e293b;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .separator {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb .current {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar-icon {
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .topbar-icon:hover {
+            color: #0f172a;
+        }
+
+        .topbar-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 24px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #16a34a;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1e293b;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #108e45;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 10px rgba(16, 142, 69, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #0d7931;
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Category Filters */
+        .category-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .cat-pill {
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.01);
+        }
+
+        .cat-pill:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+
+        .cat-pill.active {
+            background: #108e45;
+            color: white;
+            border-color: #108e45;
+            box-shadow: 0 2px 8px rgba(16, 142, 69, 0.15);
+        }
+
+        .cat-pill svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Grid Layout */
+        .komoditas-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 25px;
+            align-items: start;
+            margin-bottom: 20px;
+        }
+
+        /* Table Card */
+        .komoditas-table-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            padding: 16px 20px;
+            text-align: left;
+            background: #fcfcfc;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .data-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.9rem;
+            color: #475569;
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        .komoditas-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .pill-beras { background: #e6f4ea; color: #108e45; }
+        .pill-palawija { background: #fef3c7; color: #d97706; }
+        .pill-horti { background: #f3e8ff; color: #9333ea; }
+        .pill-lainnya { background: #f1f5f9; color: #475569; }
+
+        .text-green {
+            color: #16a34a !important;
+            font-weight: 600;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            transition: all 0.2s;
+        }
+
+        .btn-icon:hover {
+            border-color: #cbd5e1;
+            color: #1e293b;
+            background: #f8fafc;
+        }
+        
+        .btn-icon.delete:hover {
+            border-color: #fca5a5;
+            color: #dc2626;
+            background: #fee2e2;
+        }
+
+        .btn-icon svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Pagination */
+        .table-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-top: 1px solid #e2e8f0;
+            background: white;
+        }
+
+        .showing-text {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .page-item {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #475569;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .page-item:hover:not(.active):not(.dots) {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+        }
+
+        .page-item.active {
+            background: #108e45;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(16, 142, 69, 0.2);
+            border-color: #108e45;
+        }
+
+        .page-item.nav-arrow {
+            border: 1px solid #e2e8f0;
+        }
+
+        .page-item.nav-arrow svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .page-item.dots {
+            cursor: default;
+            background: transparent;
+        }
+
+        /* Summary Sidebar Card */
+        .komoditas-summary-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.01);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #108e45;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .summary-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .summary-title h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .summary-title p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        .bar-chart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 15px;
+        }
+
+        .bar-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bar-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .bar-name {
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .bar-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .bar-bg {
+            height: 8px;
+            background: #f1f5f9;
+            border-radius: 4px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #108e45;
+            border-radius: 4px;
+            transition: width 1s ease-out;
+        }
+
+        .x-axis {
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 8px;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .x-axis-label {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        .total-box {
+            margin-top: 40px;
+            background: #f0fdf4;
+            border: 1px solid #dcfce7;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .total-box-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #86efac;
+            color: #108e45;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .total-box-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .total-box-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .total-box-label {
+            font-size: 0.9rem;
+            color: #1e293b;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .total-box-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .total-box-sub {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* Modal Overlay */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-box {
+            background: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 28px 0;
+        }
+        .modal-header h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .modal-close {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: #475569;
+        }
+        .modal-body {
+            padding: 20px 28px;
+        }
+        .modal-form .form-group {
+            margin-bottom: 18px;
+        }
+        .modal-form label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+        .modal-form input, .modal-form select, .modal-form textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+            box-sizing: border-box;
+        }
+        .modal-form input:focus, .modal-form select:focus, .modal-form textarea:focus {
+            border-color: #108e45;
+            box-shadow: 0 0 0 3px rgba(16, 142, 69, 0.1);
+        }
+        .modal-footer {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            padding: 0 28px 24px;
+        }
+        .modal-footer .btn-save {
+            background: #108e45;
+            color: white;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .modal-footer .btn-save:hover {
+            background: #0d7931;
+        }
+        .modal-footer .btn-cancel-modal {
+            background: white;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            padding: 11px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .modal-footer .btn-cancel-modal:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>SIMBADA<br>PANGAN</h1>
+                    <p>Sistem Informasi Manajemen<br>Basis Data Pangan</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard.html" class="nav-item">
+                    <i data-lucide="layout-grid"></i>
+                    Dashboard
+                </a>
+                <a href="petani.html" class="nav-item">
+                    <i data-lucide="user"></i>
+                    Petani
+                </a>
+                <a href="kelompok-tani.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    Kelompok Tani
+                </a>
+                <a href="komoditas.html" class="nav-item active">
+                    <i data-lucide="leaf"></i>
+                    Komoditas
+                </a>
+                <a href="stok.html" class="nav-item">
+                    <i data-lucide="box"></i>
+                    Stok Pangan
+                </a>
+                <a href="distribusi.html" class="nav-item">
+                    <i data-lucide="truck"></i>
+                    Distribusi
+                </a>
+                <a href="pengguna.html" class="nav-item">
+                                    <i data-lucide="shield"></i>
+                                    Pengguna
+                                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    Bantuan <i data-lucide="chevron-right" style="margin-left: auto; width: 16px; height: 16px;"></i>
+                </a>
+            </div>
+
+            <div class="sidebar-bg"></div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <i data-lucide="menu" class="menu-icon"></i>
+                    <div class="breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a> <span class="separator">/</span>
+                        <span class="current">Komoditas</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="topbar-icon" id="topbarSearchBtn" title="Cari">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div class="topbar-icon" id="topbarNotifBtn" title="Notifikasi">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </div>
+                    <div class="user-profile" id="topbarUserBtn">
+                        <div class="user-avatar">
+                            <i data-lucide="user" style="width:20px; height:20px;"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Admin SIMBADA</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <div class="user-dropdown">
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="content-area">
+                
+                <!-- Page Header -->
+                <div class="page-header">
+                    <h2 class="page-title">Manajemen Komoditas Pangan</h2>
+                    <button class="btn-primary" onclick="openKomoditasModal()">
+                        <i data-lucide="plus"></i> Tambah Komoditas
+                    </button>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="category-filters">
+                    <button class="cat-pill active" onclick="filterKomoditas(this, `all`)"><i data-lucide="layout-grid"></i> Semua</button>
+                    <button class="cat-pill" onclick="filterKomoditas(this)">🌾 Beras</button>
+                    <button class="cat-pill" onclick="filterKomoditas(this)">🌽 Palawija</button>
+                    <button class="cat-pill" onclick="filterKomoditas(this)">🌱 Hortikultura</button>
+                    <button class="cat-pill" onclick="filterKomoditas(this)"><i data-lucide="more-horizontal"></i> Lainnya</button>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="komoditas-grid">
+                    
+                    <!-- Left Column: Table Card -->
+                    <div class="komoditas-table-card">
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Kode</th>
+                                        <th>Nama Komoditas</th>
+                                        <th>Kategori</th>
+                                        <th>Satuan</th>
+                                        <th>Harga Referensi (Rp)</th>
+                                        <th>Total Stok</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody><tr><td colspan="8" style="text-align:center;padding:40px;color:#94a3b8;">Memuat data komoditas...</td></tr></tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div class="table-footer">
+                            <div class="showing-text">Menampilkan 1 - 10 dari 48 komoditas</div>
+                            <div class="pagination">
+                                <div class="page-item nav-arrow"><i data-lucide="chevron-left"></i></div>
+                                <div class="page-item active">1</div>
+                                <div class="page-item">2</div>
+                                <div class="page-item">3</div>
+                                <div class="page-item">4</div>
+                                <div class="page-item">5</div>
+                                <div class="page-item dots">...</div>
+                                <div class="page-item">15</div>
+                                <div class="page-item nav-arrow"><i data-lucide="chevron-right"></i></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Summary Card -->
+                    <div class="komoditas-summary-card">
+                        
+                        <div class="summary-header">
+                            <div class="summary-icon">
+                                <i data-lucide="bar-chart-2"></i>
+                            </div>
+                            <div class="summary-title">
+                                <h3>Ringkasan Komoditas</h3>
+                                <p>Top 5 komoditas berdasarkan volume stok</p>
+                            </div>
+                        </div>
+
+                        <!-- Bar Charts -->
+                        <div class="bar-chart-list">
+                            <!-- Bar 1 -->
+                            <div class="bar-item">
+                                <div class="bar-item-header">
+                                    <span class="bar-name">Beras Medium</span>
+                                    <span class="bar-value">7,850 ton</span>
+                                </div>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: 78.5%;"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Bar 2 -->
+                            <div class="bar-item">
+                                <div class="bar-item-header">
+                                    <span class="bar-name">Beras Premium</span>
+                                    <span class="bar-value">5,200 ton</span>
+                                </div>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: 52%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Bar 3 -->
+                            <div class="bar-item">
+                                <div class="bar-item-header">
+                                    <span class="bar-name">Jagung</span>
+                                    <span class="bar-value">3,100 ton</span>
+                                </div>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: 31%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Bar 4 -->
+                            <div class="bar-item">
+                                <div class="bar-item-header">
+                                    <span class="bar-name">Gula Pasir</span>
+                                    <span class="bar-value">2,300 ton</span>
+                                </div>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: 23%;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Bar 5 -->
+                            <div class="bar-item">
+                                <div class="bar-item-header">
+                                    <span class="bar-name">Minyak Goreng</span>
+                                    <span class="bar-value">1,900 ton</span>
+                                </div>
+                                <div class="bar-bg">
+                                    <div class="bar-fill" style="width: 19%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Axis Label -->
+                        <div class="x-axis">
+                            <span>0</span>
+                            <span>2K</span>
+                            <span>4K</span>
+                            <span>6K</span>
+                            <span>8K</span>
+                            <span>10K</span>
+                        </div>
+                        <div class="x-axis-label">Volume Stok (ton)</div>
+
+                        <!-- Total Box -->
+                        <div class="total-box">
+                            <div class="total-box-icon">
+                                <i data-lucide="leaf"></i>
+                            </div>
+                            <div class="total-box-content">
+                                <div class="total-box-label">Total Komoditas</div>
+                                <div class="total-box-value">48</div>
+                                <div class="total-box-sub">jenis komoditas</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- App Data Script -->
+    <script src="../js/app-data.js?v=3"></script>
+    <script>
+        // ===== Reusable function: fetch + render SEMUA komponen =====
+        async function loadKomoditasData() {
+            showTableLoading('.data-table tbody');
+            var data = await fetchData('/api/v1/komoditas');
+            window._komoditasData = data || [];
+            var tbody = document.querySelector('.data-table tbody');
+            if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:#94a3b8;">Tidak ada data</td></tr>';
+                return;
+            }
+            // Render tabel
+            var html = '';
+            for (var i = 0; i < data.length; i++) {
+                var k = data[i];
+                var kategori = k.kategori || '-';
+                var pillClass = '';
+                if (kategori === 'BERAS') pillClass = 'pill-beras';
+                else if (kategori === 'PALAWIJA') pillClass = 'pill-palawija';
+                else if (kategori === 'HORTIKULTURA') pillClass = 'pill-horti';
+                else pillClass = 'pill-lainnya';
+
+                html += '<tr data-id="' + k.id + '">' +
+                    '<td><code>' + (k.kodeKomoditas || '-') + '</code></td>' +
+                    '<td><div class="komoditas-name">' + (k.namaKomoditas || '-') + '</div></td>' +
+                    '<td><span class="status-pill ' + pillClass + '">' + kategori + '</span></td>' +
+                    '<td>' + (k.satuan || '-') + '</td>' +
+                    '<td class="text-green">' + formatNumber(k.hargaReferensi) + '</td>' +
+                    '<td>' + formatNumber(k.totalStok || 0) + ' ' + (k.satuan || 'kg') + '</td>' +
+                    '<td><div class="action-btns">' +
+                        '<button class="btn-icon" title="Edit" onclick="editkomoditas(this)"><i data-lucide="edit-2"></i></button>' +
+                        '<button class="btn-icon delete" title="Hapus" onclick="deletekomoditas(this)"><i data-lucide="trash-2"></i></button>' +
+                    '</div></td></tr>';
+            }
+            tbody.innerHTML = html;
+            if (window.lucide) lucide.createIcons();
+
+            // Update summary sidebar
+            var totalKomoditas = data.length;
+            var totalBoxValue = document.querySelector('.total-box-value');
+            if (totalBoxValue) totalBoxValue.textContent = totalKomoditas;
+            var totalBoxSub = document.querySelector('.total-box-sub');
+            if (totalBoxSub) totalBoxSub.textContent = 'jenis komoditas';
+
+            // Render bar chart
+            var barChartList = document.querySelector('.bar-chart-list');
+            if (barChartList && data.length > 0) {
+                var sorted = data.slice().sort(function(a, b) {
+                    return (b.totalStok || 0) - (a.totalStok || 0);
+                }).slice(0, 5);
+                var maxStok = sorted.length > 0 ? (sorted[0].totalStok || 1) : 1;
+                var barHtml = '';
+                for (var j = 0; j < sorted.length; j++) {
+                    var item = sorted[j];
+                    var vol = item.totalStok || 0;
+                    var pct = Math.round((vol / maxStok) * 100);
+                    barHtml += '<div class="bar-item">' +
+                        '<div class="bar-item-header">' +
+                            '<span class="bar-name">' + (item.namaKomoditas || '-') + '</span>' +
+                            '<span class="bar-value">' + formatNumber(vol) + ' ' + (item.satuan || 'kg') + '</span>' +
+                        '</div>' +
+                        '<div class="bar-bg">' +
+                            '<div class="bar-fill" style="width: ' + pct + '%;"></div>' +
+                        '</div>' +
+                    '</div>';
+                }
+                barChartList.innerHTML = barHtml;
+                var xAxis = document.querySelector('.x-axis');
+                if (xAxis) {
+                    var maxVal = Math.ceil(maxStok / 1000) * 1000;
+                    xAxis.innerHTML = '<span>0</span><span>' + formatNumber(Math.round(maxVal * 0.2)) + '</span><span>' + formatNumber(Math.round(maxVal * 0.4)) + '</span><span>' + formatNumber(Math.round(maxVal * 0.6)) + '</span><span>' + formatNumber(Math.round(maxVal * 0.8)) + '</span><span>' + formatNumber(maxVal) + '</span>';
+                }
+            }
+
+            window.updatePaginationUI('.data-table', data.length);
+        }
+
+        // Panggil pertama kali saat halaman dimuat
+        loadKomoditasData();
+    </script>
+    <!-- Topbar UI: Search, Notifications, User Dropdown -->
+    <script src="../js/topbar-ui.js"></script>
+    <!-- Utils Script -->
+    <script src="../js/utils.js"></script>
+    <!-- Page Scripts: CRUD Functions -->
+    <script>
+        // ===== Category Filter =====
+        function filterKomoditas(btn, category) {
+            document.querySelectorAll('.cat-pill').forEach(function(p) { p.classList.remove('active'); });
+            btn.classList.add('active');
+            var cat = category || btn.textContent.trim();
+            document.querySelectorAll('.data-table tbody tr').forEach(function(row) {
+                if (cat === 'all' || cat.includes('Semua')) { row.style.display = ''; return; }
+                var text = row.textContent.toLowerCase();
+                var match = false;
+                if (cat.includes('Beras') && text.includes('beras')) match = true;
+                if (cat.includes('Palawija') && (text.includes('jagung') || text.includes('kedelai'))) match = true;
+                if (cat.includes('Hortikultura') && (text.includes('cabai') || text.includes('tomat'))) match = true;
+                if (cat.includes('Lainnya') && !text.includes('beras') && !text.includes('jagung') && !text.includes('kedelai') && !text.includes('cabai') && !text.includes('tomat')) match = true;
+                row.style.display = match ? '' : 'none';
+            });
+        }
+
+        // ===== Modal Controls =====
+        function openKomoditasModal() {
+            document.getElementById('komoditasId').value = '';
+            document.getElementById('komoditasForm').reset();
+            document.getElementById('komoditasModalTitle').textContent = 'Tambah Komoditas';
+            document.getElementById('inputSatuan').value = 'kg';
+            document.getElementById('komoditasModal').classList.add('active');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeKomoditasModal() {
+            document.getElementById('komoditasModal').classList.remove('active');
+        }
+
+        // ===== CREATE / UPDATE =====
+        function saveKomoditas() {
+            var id = document.getElementById('komoditasId').value;
+            var formData = {
+                namaKomoditas: document.getElementById('inputNamaKomoditas').value.trim(),
+                kodeKomoditas: document.getElementById('inputKodeKomoditas').value.trim(),
+                kategori: document.getElementById('inputKategori').value,
+                satuan: document.getElementById('inputSatuan').value.trim() || 'kg',
+                hargaReferensi: parseFloat(document.getElementById('inputHargaReferensi').value) || 0,
+                deskripsi: document.getElementById('inputDeskripsi').value.trim() || ''
+            };
+
+            // Validasi
+            if (!formData.namaKomoditas || !formData.kodeKomoditas || !formData.kategori) {
+                showToast('Nama, kode, dan kategori komoditas wajib diisi', 'error');
+                return;
+            }
+
+            var url = id ? '/api/v1/komoditas/' + id : '/api/v1/komoditas';
+            var method = id ? 'PUT' : 'POST';
+
+            apiCall(url, { method: method, body: formData }).then(function() {
+                showToast('Data komoditas berhasil disimpan', 'success');
+                closeKomoditasModal();
+                // 🔄 Auto-refresh: fetch ulang + render ulang SEMUA (tabel, bar chart, summary)
+                loadKomoditasData();
+            }).catch(function(err) {
+                showToast('Gagal menyimpan: ' + (err.message || 'Unknown error'), 'error');
+            });
+        }
+
+        // ===== EDIT (Open Modal with Data) =====
+        function editkomoditas(btn) {
+            var row = btn.closest('tr');
+            var id = row.dataset.id;
+            var cells = row.querySelectorAll('td');
+
+            // Isi modal dengan data dari baris tabel
+            document.getElementById('komoditasId').value = id;
+            document.getElementById('inputNamaKomoditas').value = cells[1] ? cells[1].textContent.trim() : '';
+            document.getElementById('inputKodeKomoditas').value = cells[0] ? cells[0].textContent.trim() : '';
+
+            // Mapping kategori
+            var kategoriText = cells[2] ? cells[2].textContent.trim() : '';
+            var kategoriMap = { 'BERAS': 'BERAS', 'PALAWIJA': 'PALAWIJA', 'HORTIKULTURA': 'HORTIKULTURA' };
+            document.getElementById('inputKategori').value = kategoriMap[kategoriText] || 'LAINNYA';
+
+            document.getElementById('inputSatuan').value = cells[3] ? cells[3].textContent.trim() : 'kg';
+
+            // Harga: ambil dari teks, hapus format Rp
+            var hargaText = cells[4] ? cells[4].textContent.trim() : '0';
+            document.getElementById('inputHargaReferensi').value = parseFloat(hargaText.replace(/[^0-9.-]/g, '')) || 0;
+
+            document.getElementById('inputDeskripsi').value = '';
+
+            // Fetch detail untuk isi deskripsi
+            fetchData('/api/v1/komoditas/' + id).then(function(detail) {
+                if (detail && detail.deskripsi) {
+                    document.getElementById('inputDeskripsi').value = detail.deskripsi;
+                }
+            });
+
+            document.getElementById('komoditasModalTitle').textContent = 'Edit Komoditas';
+            document.getElementById('komoditasModal').classList.add('active');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ===== DELETE =====
+        function deletekomoditas(btn) {
+            var row = btn.closest('tr');
+            var id = row.dataset.id;
+            var cells = row.querySelectorAll('td');
+            var nama = cells[1] ? cells[1].textContent.trim() : 'data ini';
+            showConfirmModal('Hapus Data', 'Apakah Anda yakin ingin menghapus komoditas "' + nama + '"? Data yang dihapus tidak dapat dikembalikan.', function() {
+                apiCall('/api/v1/komoditas/' + id, { method: 'DELETE' }).then(function() {
+                    showToast('Komoditas "' + nama + '" berhasil dihapus', 'success');
+                    // 🔄 Auto-refresh: fetch ulang + render ulang SEMUA
+                    loadKomoditasData();
+                }).catch(function(err) {
+                    showToast('Gagal menghapus komoditas: ' + (err.message || 'Unknown error'), 'error');
+                });
+            });
+        }
+    </script>
+    <!-- Modal Form for Create/Edit -->
+    <div class="modal-overlay" id="komoditasModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="komoditasModalTitle">Tambah Komoditas</h3>
+                <button class="modal-close" onclick="closeKomoditasModal()"><i data-lucide="x" style="width:22px;height:22px;"></i></button>
+            </div>
+            <div class="modal-body">
+                <form class="modal-form" id="komoditasForm" onsubmit="return false;">
+                    <input type="hidden" id="komoditasId" value="">
+                    <div class="form-group">
+                        <label>Nama Komoditas <span style="color:#ef4444;">*</span></label>
+                        <input type="text" id="inputNamaKomoditas" placeholder="Contoh: Beras Medium" required>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                        <div class="form-group">
+                            <label>Kode Komoditas <span style="color:#ef4444;">*</span></label>
+                            <input type="text" id="inputKodeKomoditas" placeholder="Contoh: BRM-001" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Kategori <span style="color:#ef4444;">*</span></label>
+                            <select id="inputKategori" required>
+                                <option value="">Pilih kategori</option>
+                                <option value="BERAS">Beras</option>
+                                <option value="PALAWIJA">Palawija</option>
+                                <option value="HORTIKULTURA">Hortikultura</option>
+                                <option value="LAINNYA">Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                        <div class="form-group">
+                            <label>Satuan</label>
+                            <input type="text" id="inputSatuan" placeholder="Contoh: kg, ton" value="kg">
+                        </div>
+                        <div class="form-group">
+                            <label>Harga Referensi (Rp)</label>
+                            <input type="number" id="inputHargaReferensi" placeholder="0" min="0">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Deskripsi</label>
+                        <textarea id="inputDeskripsi" placeholder="Deskripsi komoditas (opsional)" rows="2"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-cancel-modal" onclick="closeKomoditasModal()">Batal</button>
+                <button class="btn-save" onclick="saveKomoditas()"><i data-lucide="save" style="width:16px;height:16px;"></i> Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Initialization Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
+

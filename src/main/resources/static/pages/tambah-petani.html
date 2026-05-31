@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Petani | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: #064e27;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 30px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-brand svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            color: #a7f3d0;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #d1fae5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: #10753d;
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 20px 15px;
+            z-index: 2;
+            margin-top: auto;
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 35px;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 5;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            color: #64748b;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .menu-icon:hover {
+            color: #1e293b;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #16a34a;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb .separator {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        .breadcrumb .current {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .topbar-icon {
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .topbar-icon:hover {
+            color: #0f172a;
+        }
+
+        .topbar-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 24px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #16a34a;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .user-dropdown {
+            color: #64748b;
+            margin-left: 8px;
+        }
+
+        .user-dropdown svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Page Header Back */
+        .page-header-back {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .btn-back {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #475569;
+            text-decoration: none;
+            transition: all 0.2s;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .btn-back:hover {
+            background: #f8fafc;
+            color: #1e293b;
+            border-color: #cbd5e1;
+        }
+
+        .btn-back svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+
+        .form-section {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            background: #108e45;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .section-title h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #108e45;
+        }
+
+        .form-row {
+            display: grid;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .three-cols {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .two-cols {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .required {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        input[type="text"], input[type="number"], textarea, select {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #334155;
+            padding: 12px 16px;
+            outline: none;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #108e45;
+            box-shadow: 0 0 0 3px rgba(16, 142, 69, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper input, .input-wrapper select {
+            width: 100%;
+        }
+
+        .input-suffix {
+            position: absolute;
+            right: 16px;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            color: #94a3b8;
+            width: 18px;
+            height: 18px;
+            pointer-events: none;
+        }
+
+        .has-icon input, .has-icon select {
+            padding-left: 44px;
+        }
+
+        select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%2364748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            cursor: pointer;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .section-divider {
+            border: none;
+            border-top: 1px solid #f1f5f9;
+            margin: 35px 0;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .btn-save {
+            background: #108e45;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+            box-shadow: 0 4px 12px rgba(16, 142, 69, 0.15);
+        }
+
+        .btn-save:hover {
+            background: #0d7931;
+        }
+
+        .btn-save svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn-cancel {
+            background: white;
+            color: #475569;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .btn-cancel:hover {
+            background: #f8fafc;
+            color: #1e293b;
+            border-color: #94a3b8;
+        }
+
+        .btn-cancel svg {
+            width: 18px;
+            height: 18px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>SIMBADA<br>PANGAN</h1>
+                    <p>Sistem Informasi Manajemen<br>Basis Data Pangan</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="../dashboard.html" class="nav-item">
+                    <i data-lucide="layout-grid"></i>
+                    Dashboard
+                </a>
+                <a href="petani.html" class="nav-item active">
+                    <i data-lucide="user"></i>
+                    Petani
+                </a>
+                <a href="kelompok-tani.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    Kelompok Tani
+                </a>
+                <a href="komoditas.html" class="nav-item">
+                    <i data-lucide="leaf"></i>
+                    Komoditas
+                </a>
+                <a href="stok.html" class="nav-item">
+                    <i data-lucide="box"></i>
+                    Stok Pangan
+                </a>
+                <a href="distribusi.html" class="nav-item">
+                    <i data-lucide="truck"></i>
+                    Distribusi
+                </a>
+                <a href="pengguna.html" class="nav-item">
+                                    <i data-lucide="shield"></i>
+                                    Pengguna
+                                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    Bantuan <i data-lucide="chevron-right" style="margin-left: auto; width: 16px; height: 16px;"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <i data-lucide="menu" class="menu-icon"></i>
+                    <div class="breadcrumb">
+                        <a href="../dashboard.html">Dashboard</a> <span class="separator">/</span>
+                        <a href="petani.html">Petani</a> <span class="separator">/</span>
+                        <span class="current">Tambah</span>
+                    </div>
+                </div>
+                
+                <div class="topbar-right">
+                    <div class="topbar-icon" id="topbarSearchBtn" title="Cari">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <div class="topbar-icon" id="topbarNotifBtn" title="Notifikasi">
+                        <i data-lucide="bell"></i>
+                        <span class="notification-badge" id="notifBadge">3</span>
+                    </div>
+                    <div class="user-profile" id="topbarUserBtn">
+                        <div class="user-avatar">
+                            <i data-lucide="user" style="width:20px; height:20px;"></i>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Admin SIMBADA</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                        <div class="user-dropdown">
+                            <i data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="content-area">
+                
+                <!-- Page Header Back -->
+                <div class="page-header-back">
+                    <a href="petani.html" class="btn-back"><i data-lucide="arrow-left"></i></a>
+                    <h2 class="page-title">Tambah Data Petani Baru</h2>
+                </div>
+
+                <!-- Form Card -->
+                <div class="form-card">
+                    <!-- Section 1: Informasi Pribadi -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon"><i data-lucide="user"></i></div>
+                            <h3>1. Informasi Pribadi</h3>
+                        </div>
+                        
+                        <div class="form-row three-cols">
+                            <div class="form-group">
+                                <label>NIK (16 digit) <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="text" name="nik" placeholder="Masukkan NIK (16 digit)" maxlength="16">
+                                    <span class="input-suffix">0/16</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Nama Lengkap <span class="required">*</span></label>
+                                <input type="text" name="nama" placeholder="Masukkan nama lengkap">
+                            </div>
+                            <div class="form-group">
+                                <label>No. HP <span class="required">*</span></label>
+                                <div class="input-wrapper has-icon">
+                                    <i data-lucide="phone" class="input-icon"></i>
+                                    <input type="text" name="noHp" placeholder="08xxxxxxxxxx">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Alamat <span class="required">*</span></label>
+                                <textarea name="alamat" placeholder="Masukkan alamat lengkap" rows="2"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <!-- Section 2: Data Pertanian -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon"><i data-lucide="leaf"></i></div>
+                            <h3>2. Data Pertanian</h3>
+                        </div>
+                        
+                        <div class="form-row three-cols">
+                            <div class="form-group">
+                                <label>Luas Lahan (hektar) <span class="required">*</span></label>
+                                <div class="input-wrapper">
+                                    <input type="number" name="luasLahan" placeholder="Contoh: 1.50" step="0.01">
+                                    <span class="input-suffix">ha</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Kelompok Tani <span class="required">*</span></label>
+                                <div class="input-wrapper has-icon">
+                                    <i data-lucide="search" class="input-icon"></i>
+                                    <select name="kelompokTaniId" class="form-select">
+                                        <option value="" disabled selected>Pilih kelompok tani</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Komoditas Utama <span class="required">*</span></label>
+                                <input type="text" name="komoditasUtama" placeholder="Contoh: Padi">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="section-divider">
+
+                    <!-- Section 3: Lokasi -->
+                    <div class="form-section">
+                        <div class="section-title">
+                            <div class="section-icon"><i data-lucide="map-pin"></i></div>
+                            <h3>3. Lokasi</h3>
+                        </div>
+                        
+                        <div class="form-row two-cols">
+                            <div class="form-group">
+                                <label>Kecamatan <span class="required">*</span></label>
+                                <select name="kecamatan" class="form-select">
+                                    <option value="" disabled selected>Pilih kecamatan</option>
+                                    <option>Cikajang</option>
+                                    <option>Cibatu</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Desa <span class="required">*</span></label>
+                                <select name="desa" class="form-select">
+                                    <option value="" disabled selected>Pilih desa</option>
+                                    <option>Sukamaju</option>
+                                    <option>Sukaraja</option>
+                                    <option>Cibodas</option>
+                                    <option>Sukamulya</option>
+                                    <option>Mekarwangi</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions (Simpan / Batal) -->
+                <div class="form-actions">
+                    <button class="btn-save" onclick="savePetani(this)"><i data-lucide="save"></i> Simpan Data</button>
+                    <a href="petani.html" class="btn-cancel"><i data-lucide="x"></i> Batal</a>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- App Data Script -->
+    <script src="../js/app-data.js?v=3"></script>
+    <script>
+        // Load kelompok tani options from API
+        (async function() {
+            var data = await fetchData('/api/v1/kelompok-tani');
+            var selects = document.querySelectorAll('.form-select');
+            for (var i = 0; i < selects.length; i++) {
+                var sel = selects[i];
+                if (sel.innerHTML.includes('Tani Makmur') || sel.innerHTML.includes('Pilih kelompok')) {
+                    sel.innerHTML = '<option value="" disabled selected>Pilih kelompok tani</option>';
+                    for (var j = 0; j < data.length; j++) {
+                        var opt = document.createElement('option');
+                        opt.value = data[j].id;
+                        opt.textContent = data[j].namaKelompok || data[j].nama;
+                        sel.appendChild(opt);
+                    }
+                }
+            }
+        })();
+    </script>
+    <!-- Topbar UI: Search, Notifications, User Dropdown -->
+    <script src="../js/topbar-ui.js"></script>
+    <!-- Utils Script -->
+    <script src="../js/utils.js"></script>
+    <!-- Page Scripts -->
+    <script>
+        function savePetani(btn) {
+            setButtonLoading(btn, true);
+
+            // Collect form data — hanya field yang dikenali backend
+            var allowedFields = ['nik', 'nama', 'alamat', 'noHp', 'luasLahan', 'kelompokTaniId'];
+            var formData = {};
+            allowedFields.forEach(function(field) {
+                var el = document.querySelector('[name="' + field + '"]');
+                if (el && el.value) formData[field] = el.value;
+            });
+
+            // Deteksi mode: edit (PUT) atau create (POST)
+            var params = new URLSearchParams(window.location.search);
+            var editId = params.get('id');
+            var url = editId ? '/api/v1/petani/' + editId : '/api/v1/petani';
+            var method = editId ? 'PUT' : 'POST';
+
+            apiCall(url, { method: method, body: formData }).then(function() {
+                showToast('Data petani berhasil disimpan', 'success');
+                setTimeout(function() { window.location.href = 'petani.html'; }, 1000);
+            }).catch(function(err) {
+                setButtonLoading(btn, false);
+                showToast('Gagal menyimpan data: ' + (err.message || 'Unknown error'), 'error');
+            });
+        }
+        // Pre-fill form if URL params exist (from edit navigation)
+        (function() {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('id')) {
+                document.querySelectorAll('input, select, textarea').forEach(function(el) {
+                    if (el.name && params.get(el.name)) el.value = params.get(el.name);
+                });
+            }
+        })();
+    </script>
+    <!-- Initialization Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Optional: Implement simple character count logic for NIK
+        const nikInput = document.querySelector('input[placeholder="Masukkan NIK (16 digit)"]');
+        const nikCounter = nikInput.nextElementSibling;
+        
+        nikInput.addEventListener('input', function() {
+            // Hanya angka
+            this.value = this.value.replace(/[^0-9]/g, '');
+            nikCounter.textContent = this.value.length + '/16';
+        });
+    </script>
+</body>
+</html>

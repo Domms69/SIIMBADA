@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Petugas | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Chatbot Siska -->
+    <link rel="stylesheet" href="/css/chatbot.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Navigation Bar */
+        .topbar {
+            background: white;
+            padding: 0 32px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .topbar-logo {
+            width: 34px;
+            height: 34px;
+            background: #108e45;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 0.75rem;
+        }
+
+        .topbar-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1a202c;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #108e45;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1a202c;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #718096;
+        }
+
+        .btn-logout {
+            padding: 8px 18px;
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-logout:hover {
+            background: #fecaca;
+        }
+
+        .btn-logout svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            flex: 1;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #108e45 0%, #0a6b34 100%);
+            border-radius: 16px;
+            padding: 36px 40px;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .welcome-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .welcome-subtitle {
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            transition: transform 0.15s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: #f0fdf4;
+            color: #16a34a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+        }
+
+        .stat-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #718096;
+        }
+
+        /* Info Cards */
+        .info-card {
+            background: white;
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            margin-bottom: 18px;
+        }
+
+        .info-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-card h3 svg {
+            width: 20px;
+            height: 20px;
+            color: #108e45;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table td {
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .info-table td:first-child {
+            color: #718096;
+            width: 140px;
+            font-weight: 500;
+        }
+
+        .info-table td:last-child {
+            color: #1a202c;
+            font-weight: 500;
+        }
+
+        .info-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        .footer-text {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            padding: 20px;
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top-color: #108e45;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .topbar { padding: 0 16px; }
+            .user-info { display: none; }
+            .welcome-section { padding: 24px 20px; }
+            .welcome-title { font-size: 1.2rem; }
+            .container { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div class="loading-text">Memeriksa sesi...</div>
+    </div>
+
+    <!-- Top Navigation -->
+    <nav class="topbar">
+        <div class="topbar-left">
+            <div class="topbar-logo">SP</div>
+            <span class="topbar-title">SIMBADA PANGAN</span>
+        </div>
+        <div class="topbar-right">
+            <div class="user-badge">
+                <div class="user-info">
+                    <div class="user-name" id="displayName">-</div>
+                    <div class="user-role">Petugas</div>
+                </div>
+                <div class="user-avatar" id="displayAvatar">P</div>
+            </div>
+            <button class="btn-logout" id="logoutBtn">
+                <i data-lucide="log-out"></i> Keluar
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <div class="welcome-title" id="welcomeMessage">Selamat Datang, Petugas!</div>
+            <div class="welcome-subtitle">Anda telah masuk sebagai Petugas SIMBADA PANGAN. Gunakan menu di bawah untuk mengelola data.</div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="users"></i></div>
+                <div class="stat-value" id="statPetani">-</div>
+                <div class="stat-label">Total Petani</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="sprout"></i></div>
+                <div class="stat-value" id="statKelompok">-</div>
+                <div class="stat-label">Kelompok Tani</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="warehouse"></i></div>
+                <div class="stat-value" id="statStok">-</div>
+                <div class="stat-label">Total Stok (ton)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i data-lucide="truck"></i></div>
+                <div class="stat-value" id="statDistribusi">-</div>
+                <div class="stat-label">Distribusi Aktif</div>
+            </div>
+        </div>
+
+        <!-- Account Info -->
+        <div class="info-card">
+            <h3><i data-lucide="user-check"></i> Informasi Akun</h3>
+            <table class="info-table">
+                <tr><td>Nama Lengkap</td><td id="infoNama">-</td></tr>
+                <tr><td>Username</td><td id="infoUsername">-</td></tr>
+                <tr><td>Role</td><td><span style="background:#dbeafe;color:#2563eb;padding:2px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">PETUGAS</span></td></tr>
+                <tr><td>Status</td><td><span style="background:#dcfce7;color:#16a34a;padding:2px 10px;border-radius:20px;font-size:0.75rem;font-weight:600;">AKTIF</span></td></tr>
+            </table>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="info-card">
+            <h3><i data-lucide="link"></i> Navigasi Cepat</h3>
+            <p style="color:#64748b;font-size:0.85rem;margin-bottom:12px;">Gunakan menu navigasi di halaman dashboard utama untuk mengelola data:</p>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <a href="/dashboard.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f0fdf4;color:#16a34a;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+                    <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i> Dashboard Utama
+                </a>
+                <a href="/pages/stok.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f0fdf4;color:#16a34a;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+                    <i data-lucide="package" style="width:16px;height:16px;"></i> Kelola Stok
+                </a>
+                <a href="/pages/distribusi.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f0fdf4;color:#16a34a;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+                    <i data-lucide="truck" style="width:16px;height:16px;"></i> Distribusi
+                </a>
+                <a href="/pages/laporan.html" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:#f0fdf4;color:#16a34a;border-radius:8px;text-decoration:none;font-size:0.85rem;font-weight:600;transition:background 0.2s;" onmouseover="this.style.background='#dcfce7'" onmouseout="this.style.background='#f0fdf4'">
+                    <i data-lucide="file-text" style="width:16px;height:16px;"></i> Laporan
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-text">
+            &copy; 2026 SIMBADA PANGAN | Sistem Informasi Manajemen Basis Data Pangan
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+
+    <!-- Chatbot Siska -->
+    <script src="/js/chatbot.js"></script>
+
+    <script>
+        // ============================================
+        // PROTEKSI HALAMAN: Hanya Petugas yang sudah login bisa akses
+        // ============================================
+        (function() {
+            // Cek apakah user sudah login dan role-nya PETUGAS
+            if (!auth.isLoggedIn()) {
+                window.location.href = '/login.html';
+                return;
+            }
+
+            const user = auth.getUser();
+            if (!user || user.role !== 'PETUGAS') {
+                // Jika bukan PETUGAS (misal ADMIN), redirect ke dashboard utama
+                if (user && user.role === 'ADMIN') {
+                    window.location.href = '/dashboard.html';
+                } else {
+                    window.location.href = '/login.html';
+                }
+                return;
+            }
+
+            // User valid - tampilkan konten
+            document.getElementById('loadingOverlay').style.display = 'none';
+            loadDashboard(user);
+        })();
+
+        // ============================================
+        // LOAD DASHBOARD DATA
+        // ============================================
+        async function loadDashboard(user) {
+            // Set user info
+            const displayName = document.getElementById('displayName');
+            const displayAvatar = document.getElementById('displayAvatar');
+            const welcomeMsg = document.getElementById('welcomeMessage');
+            const infoNama = document.getElementById('infoNama');
+            const infoUsername = document.getElementById('infoUsername');
+
+            const nama = user.namaLengkap || 'Petugas';
+            displayName.textContent = nama;
+            displayAvatar.textContent = nama.charAt(0).toUpperCase();
+            welcomeMsg.textContent = 'Selamat Datang, ' + nama + '!';
+            infoNama.textContent = nama;
+            infoUsername.textContent = user.username || '-';
+
+            // Load stats from API
+            try {
+                const resp = await fetch('/api/v1/dashboard', {
+                    headers: {
+                        'Accept': 'application/json',
+                        'Authorization': 'Bearer ' + (localStorage.getItem('token') || localStorage.getItem('authToken') || '')
+                    }
+                });
+
+                if (resp.ok) {
+                    const json = await resp.json();
+                    const data = json && json.data ? json.data : null;
+
+                    if (data && data.stats) {
+                        const s = data.stats;
+                        document.getElementById('statPetani').textContent = s.totalPetani != null ? Number(s.totalPetani).toLocaleString('id-ID') : '0';
+                        document.getElementById('statKelompok').textContent = s.totalKelompokTani != null ? Number(s.totalKelompokTani).toLocaleString('id-ID') : '0';
+                        document.getElementById('statStok').textContent = s.totalStok != null ? Number(s.totalStok).toLocaleString('id-ID') : '0';
+                        document.getElementById('statDistribusi').textContent = s.distribusiAktif != null ? Number(s.distribusiAktif).toLocaleString('id-ID') : '0';
+                    }
+                }
+            } catch (e) {
+                console.warn('Gagal memuat data dashboard:', e);
+            }
+
+            // Re-init icons
+            if (window.lucide) lucide.createIcons();
+        }
+
+        // ============================================
+        // LOGOUT
+        // ============================================
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            auth.logout();
+        });
+
+        // Inisialisasi chatbot setelah halaman siap
+        SISKABOT.init();
+    </script>
+</body>
+</html>

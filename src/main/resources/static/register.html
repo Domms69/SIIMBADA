@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            background-color: #fcfcfc;
+        }
+
+        /* Split Layout Container */
+        .split-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Left Panel - Green Branding */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #24b54e 0%, #0d7931 100%);
+            color: white;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 80px;
+            height: 80px;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+            background-size: 16px 16px;
+        }
+
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        .brand-logo svg {
+            width: 70px;
+            height: 70px;
+            fill: white;
+        }
+
+        .brand-text-container {
+            z-index: 2;
+        }
+
+        .brand-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 1.15rem;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        .illustration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background-image: url('hero.png');
+            background-size: cover;
+            background-position: bottom center;
+            background-repeat: no-repeat;
+            opacity: 0.85;
+            z-index: 1;
+            mix-blend-mode: luminosity;
+        }
+
+        /* Right Panel - Register Form */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #fafafa;
+            padding: 20px;
+        }
+
+        .right-panel::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 120px;
+            height: 120px;
+            background-image: radial-gradient(#e0e0e0 2px, transparent 2px);
+            background-size: 16px 16px;
+            opacity: 0.7;
+        }
+
+        .right-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.03) 0%, transparent 60%);
+            border-radius: 100% 0 0 0;
+        }
+
+        .register-card {
+            background: white;
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 38px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border: 2px solid #119445;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            color: #119445;
+            background: white;
+        }
+
+        .card-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 5px;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            color: #718096;
+            margin-bottom: 28px;
+        }
+
+        /* Form Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px 16px 13px 46px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            outline: none;
+            background-color: #fff;
+        }
+
+        .input-group input:focus {
+            border-color: #119445;
+            box-shadow: 0 0 0 4px rgba(17, 148, 69, 0.1);
+        }
+
+        .input-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            cursor: pointer;
+            border: none;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:focus {
+            outline: none;
+        }
+
+        .toggle-password svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .toggle-password:hover {
+            color: #119445;
+        }
+
+        /* Register Button */
+        .btn-register {
+            width: 100%;
+            padding: 14px;
+            background: #108e45;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-register:hover {
+            background: #0d7931;
+        }
+
+        .btn-register:active {
+            transform: scale(0.98);
+        }
+
+        .btn-register:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .login-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .login-link a {
+            color: #108e45;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .login-link a:hover {
+            color: #0b6631;
+        }
+
+        /* Error / Success Toast */
+        .toast-message {
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: none;
+            text-align: left;
+            line-height: 1.4;
+        }
+
+        .toast-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .toast-success {
+            background: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            .left-panel {
+                flex: none;
+                height: 30vh;
+                padding: 30px 20px;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+            .brand-title {
+                font-size: 2.2rem;
+            }
+            .brand-subtitle {
+                max-width: 100%;
+                font-size: 0.95rem;
+            }
+            .right-panel {
+                flex: 1;
+                border-radius: 30px 30px 0 0;
+                margin-top: -30px;
+                background-color: #fff;
+                overflow-y: auto;
+            }
+            .right-panel::before, .right-panel::after {
+                display: none;
+            }
+            .register-card {
+                box-shadow: none;
+                padding: 20px 16px;
+            }
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-layout">
+        <!-- Left Panel: Branding & Illustration -->
+        <div class="left-panel">
+            <div class="brand-logo">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="brand-text-container">
+                <h1 class="brand-title">SIMBADA<br>PANGAN</h1>
+                <p class="brand-subtitle">Sistem Informasi Manajemen Basis Data Pangan</p>
+            </div>
+            <div class="illustration"></div>
+        </div>
+
+        <!-- Right Panel: Register Form -->
+        <div class="right-panel">
+            <div class="register-card">
+                <!-- Circular Icon -->
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <line x1="19" y1="8" x2="19" y2="14"/>
+                        <line x1="22" y1="11" x2="16" y2="11"/>
+                    </svg>
+                </div>
+                
+                <h2 class="card-title">Daftar Petugas</h2>
+                <p class="card-subtitle">Buat akun petugas baru untuk memulai</p>
+
+                <div id="messageBox" class="toast-message"></div>
+
+                <form id="registerForm" novalidate>
+                    <div class="input-group">
+                        <span class="input-icon"><i data-lucide="user"></i></span>
+                        <input type="text" id="namaLengkap" placeholder="Nama Lengkap" required autofocus>
+                    </div>
+
+                    <div class="input-group">
+                        <span class="input-icon"><i data-lucide="at-sign"></i></span>
+                        <input type="text" id="username" placeholder="Username (min. 3 karakter)" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <span class="input-icon"><i data-lucide="lock"></i></span>
+                        <input type="password" id="password" placeholder="Password (min. 6 karakter)" required>
+                        <button type="button" class="toggle-password" id="togglePassword1">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+
+                    <div class="input-group">
+                        <span class="input-icon"><i data-lucide="lock"></i></span>
+                        <input type="password" id="confirmPassword" placeholder="Konfirmasi Password" required>
+                        <button type="button" class="toggle-password" id="togglePassword2">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+
+                    <button type="submit" class="btn-register" id="submitBtn">
+                        <span class="btn-text">Daftar</span>
+                        <span class="btn-loading" style="display: none;"><i data-lucide="loader-2" class="spin"></i></span>
+                    </button>
+                </form>
+
+                <div class="login-link">
+                    Sudah punya akun? <a href="/login.html">Masuk</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Toggle Password Visibility
+        function setupTogglePassword(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            if (btn && input) {
+                btn.addEventListener('click', function () {
+                    const isPassword = input.getAttribute('type') === 'password';
+                    input.setAttribute('type', isPassword ? 'text' : 'password');
+                    this.innerHTML = isPassword
+                        ? '<i data-lucide="eye-off"></i>'
+                        : '<i data-lucide="eye"></i>';
+                    lucide.createIcons();
+                });
+            }
+        }
+        setupTogglePassword('togglePassword1', 'password');
+        setupTogglePassword('togglePassword2', 'confirmPassword');
+
+        // Form Submission
+        const registerForm = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoading = submitBtn.querySelector('.btn-loading');
+        const messageBox = document.getElementById('messageBox');
+
+        function showMessage(text, type) {
+            messageBox.textContent = text;
+            messageBox.className = 'toast-message toast-' + type;
+            messageBox.style.display = 'block';
+        }
+
+        function hideMessage() {
+            messageBox.style.display = 'none';
+        }
+
+        if (registerForm) {
+            registerForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+
+                // Validate form
+                const namaLengkap = document.getElementById('namaLengkap').value.trim();
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+
+                if (!namaLengkap || namaLengkap.length < 3) {
+                    showMessage('Nama lengkap harus diisi (min. 3 karakter)', 'error');
+                    return;
+                }
+                if (!username || username.length < 3) {
+                    showMessage('Username harus diisi (min. 3 karakter)', 'error');
+                    return;
+                }
+                if (!password || password.length < 6) {
+                    showMessage('Password harus diisi (min. 6 karakter)', 'error');
+                    return;
+                }
+                if (password !== confirmPassword) {
+                    showMessage('Konfirmasi password tidak cocok!', 'error');
+                    return;
+                }
+
+                // Show loading state
+                hideMessage();
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline-block';
+                submitBtn.disabled = true;
+
+                try {
+                    const response = await fetch('/api/v1/auth/register', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            namaLengkap: namaLengkap,
+                            username: username,
+                            password: password
+                        })
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.status === 'success') {
+                        // Store token and user data (auto-login)
+                        localStorage.setItem('token', result.data.token);
+                        localStorage.setItem('authToken', result.data.token);
+                        sessionStorage.setItem('authToken', result.data.token);
+                        localStorage.setItem('user', JSON.stringify({
+                            username: result.data.username,
+                            role: result.data.role,
+                            namaLengkap: result.data.namaLengkap
+                        }));
+
+                        // Redirect to petugas dashboard
+                        window.location.href = '/petugas-dashboard.html';
+                    } else {
+                        showMessage(result.message || 'Registrasi gagal. Silakan coba lagi.', 'error');
+                        submitBtn.disabled = false;
+                        btnText.style.display = 'inline';
+                        btnLoading.style.display = 'none';
+                    }
+                } catch (error) {
+                    showMessage('Tidak dapat terhubung ke server. Pastikan backend running di port 8081.', 'error');
+                    submitBtn.disabled = false;
+                    btnText.style.display = 'inline';
+                    btnLoading.style.display = 'none';
+                }
+            });
+        }
+
+        // Spinner animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .spin {
+                animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

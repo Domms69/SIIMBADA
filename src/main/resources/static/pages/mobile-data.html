@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mobile Data List | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Mobile Container Simulation */
+        .mobile-app {
+            width: 100%;
+            max-width: 414px; /* iPhone size */
+            height: 100vh;
+            max-height: 896px;
+            background-color: #fbfcfd;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar hide */
+        .mobile-app::-webkit-scrollbar { display: none; }
+        .mobile-app { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Header */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-icon {
+            color: #475569;
+            cursor: pointer;
+        }
+        
+        .header-icon svg { width: 22px; height: 22px; }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: #108e45;
+            flex: 1;
+            text-align: center;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-add {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #108e45;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(16, 142, 69, 0.3);
+        }
+
+        .btn-add svg { width: 18px; height: 18px; }
+
+        /* Main Content Padding */
+        .app-content {
+            padding: 10px 20px 100px 20px; /* Bottom padding for nav */
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .search-container svg {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #94a3b8;
+        }
+
+        .search-container input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 15px 12px 42px;
+            outline: none;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: border-color 0.2s;
+        }
+
+        .search-container input:focus { border-color: #108e45; }
+        .search-container input::placeholder { color: #94a3b8; }
+
+        /* Filter Pills */
+        .filter-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            padding-bottom: 5px; /* for safe scroll */
+            scrollbar-width: none;
+        }
+        
+        .filter-scroll::-webkit-scrollbar { display: none; }
+
+        .filter-pill {
+            padding: 8px 18px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: #475569;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+
+        .filter-pill.active {
+            background: #108e45;
+            color: white;
+            border-color: #108e45;
+        }
+
+        /* Data List */
+        .data-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .data-card {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .data-card:active {
+            transform: scale(0.98);
+        }
+
+        .dc-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        /* Avatar Colors */
+        .av-green { background: #dcfce7; color: #16a34a; }
+        .av-blue { background: #dbeafe; color: #2563eb; }
+        .av-yellow { background: #fef3c7; color: #d97706; }
+        .av-purple { background: #f3e8ff; color: #9333ea; }
+        .av-teal { background: #ccfbf1; color: #0d9488; }
+        .av-pink { background: #fce7f3; color: #db2777; }
+
+        .dc-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .dc-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .dc-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .detail-label {
+            font-size: 0.65rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 0.75rem;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .detail-value.green {
+            color: #16a34a;
+        }
+
+        .dc-chevron {
+            color: #cbd5e1;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: white;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 100;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-item svg { width: 22px; height: 22px; }
+        .nav-item span { font-size: 0.7rem; font-weight: 600; }
+
+        .nav-item.active { color: #108e45; }
+        .nav-item.active svg { fill: rgba(16, 142, 69, 0.1); }
+
+        /* iPhone Notch Simulation */
+        .notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: black;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- iPhone style wrapper -->
+    <div style="border-radius: 40px; overflow: hidden; border: 8px solid #1e293b; background: white; position: relative;">
+        
+        <div class="notch"></div>
+
+        <div class="mobile-app">
+            
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="header-icon">
+                    <i data-lucide="arrow-left"></i>
+                </div>
+                
+                <h1 class="header-title">Data Petani</h1>
+
+                <div class="header-actions">
+                    <div class="header-icon">
+                        <i data-lucide="search"></i>
+                    </div>
+                    <button class="btn-add" onclick="showToast(`Form tambah data akan segera tersedia`, `info`)">
+                        <i data-lucide="plus"></i>
+                    </button>
+                </div>
+            </header>
+
+            <main class="app-content">
+                
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Cari petani...">
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="filter-scroll">
+                    <button class="filter-pill active" onclick="filterByLocation(this)">Semua</button>
+                    <button class="filter-pill" onclick="filterByLocation(this)">Ciawi</button>
+                    <button class="filter-pill" onclick="filterByLocation(this)">Mekarsari</button>
+                    <button class="filter-pill" onclick="filterByLocation(this)">Sukamaju</button>
+                    <button class="filter-pill" onclick="filterByLocation(this)">Cigombong</button>
+                </div>
+
+                <!-- Data List -->
+                <div class="data-list">
+                    
+                    <!-- Card 1 -->
+                    <div class="data-card">
+                        <div class="dc-avatar av-green">AS</div>
+                        <div class="dc-content">
+                            <div class="dc-name">Ahmad Suryadi</div>
+                            <div class="dc-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">NIK</span>
+                                    <span class="detail-value">3201****0001</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kelompok</span>
+                                    <span class="detail-value green">Tani Sejahtera</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Luas Lahan</span>
+                                    <span class="detail-value green">1.5 Ha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="dc-chevron"></i>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="data-card">
+                        <div class="dc-avatar av-blue">BS</div>
+                        <div class="dc-content">
+                            <div class="dc-name">Budi Santoso</div>
+                            <div class="dc-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">NIK</span>
+                                    <span class="detail-value">3201****0002</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kelompok</span>
+                                    <span class="detail-value green">Tani Makmur</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Luas Lahan</span>
+                                    <span class="detail-value green">2.0 Ha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="dc-chevron"></i>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="data-card">
+                        <div class="dc-avatar av-yellow">SR</div>
+                        <div class="dc-content">
+                            <div class="dc-name">Siti Rahayu</div>
+                            <div class="dc-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">NIK</span>
+                                    <span class="detail-value">3201****0003</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kelompok</span>
+                                    <span class="detail-value green">Tani Harapan</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Luas Lahan</span>
+                                    <span class="detail-value green">1.2 Ha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="dc-chevron"></i>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="data-card">
+                        <div class="dc-avatar av-purple">MJ</div>
+                        <div class="dc-content">
+                            <div class="dc-name">Maman Junaedi</div>
+                            <div class="dc-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">NIK</span>
+                                    <span class="detail-value">3201****0004</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kelompok</span>
+                                    <span class="detail-value green">Tani Sejahtera</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Luas Lahan</span>
+                                    <span class="detail-value green">0.8 Ha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="dc-chevron"></i>
+                    </div>
+
+                    <!-- Card 5 -->
+                    <div class="data-card">
+                        <div class="dc-avatar av-teal">YT</div>
+                        <div class="dc-content">
+                            <div class="dc-name">Yanto Tri Wibowo</div>
+                            <div class="dc-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">NIK</span>
+                                    <span class="detail-value">3201****0005</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kelompok</span>
+                                    <span class="detail-value green">Tani Makmur</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Luas Lahan</span>
+                                    <span class="detail-value green">2.5 Ha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="dc-chevron"></i>
+                    </div>
+
+                    <!-- Card 6 -->
+                    <div class="data-card">
+                        <div class="dc-avatar av-pink">DA</div>
+                        <div class="dc-content">
+                            <div class="dc-name">Deden Asep</div>
+                            <div class="dc-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">NIK</span>
+                                    <span class="detail-value">3201****0006</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Kelompok</span>
+                                    <span class="detail-value green">Tani Harapan</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Luas Lahan</span>
+                                    <span class="detail-value green">1.0 Ha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <i data-lucide="chevron-right" class="dc-chevron"></i>
+                    </div>
+
+                </div>
+
+            </main>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="mobile-dashboard.html" class="nav-item">
+                    <i data-lucide="home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item active">
+                    <i data-lucide="bar-chart-2"></i>
+                    <span>Data</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="box"></i>
+                    <span>Stok</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="truck"></i>
+                    <span>Distribusi</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i data-lucide="user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+        </div>
+    </div>
+
+    <!-- App Data Script -->
+    <script src="../js/app-data.js?v=3"></script>
+    <script>
+        (async function() {
+            var data = await fetchData('/api/v1/petani');
+            var list = document.querySelector('.data-list');
+            if (!data || data.length === 0) {
+                list.innerHTML = '<div style="text-align:center;padding:40px;color:#94a3b8;">Tidak ada data</div>';
+                return;
+            }
+            var html = '';
+            var colors = ['av-green', 'av-blue', 'av-yellow', 'av-purple', 'av-teal', 'av-pink'];
+            for (var i = 0; i < data.length; i++) {
+                var p = data[i];
+                var nama = p.nama || '-';
+                var nik = p.nik || '-';
+                var maskedNik = nik.length > 4 ? nik.substring(0, 4) + '****' + nik.substring(nik.length - 4) : nik;
+                var kelompok = p.kelompokTani || p.kelompokTaniNama || '-';
+                var luas = p.luasLahan || '-';
+                var initials = nama.split(' ').map(function(w) { return w.charAt(0); }).join('').substring(0, 2).toUpperCase();
+                var colorClass = colors[i % colors.length];
+                
+                html += '<div class="data-card">' +
+                    '<div class="dc-avatar ' + colorClass + '">' + initials + '</div>' +
+                    '<div class="dc-content">' +
+                        '<div class="dc-name">' + nama + '</div>' +
+                        '<div class="dc-details">' +
+                            '<div class="detail-item"><span class="detail-label">NIK</span><span class="detail-value">' + maskedNik + '</span></div>' +
+                            '<div class="detail-item"><span class="detail-label">Kelompok</span><span class="detail-value green">' + kelompok + '</span></div>' +
+                            '<div class="detail-item"><span class="detail-label">Luas Lahan</span><span class="detail-value green">' + luas + ' Ha</span></div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<i data-lucide="chevron-right" class="dc-chevron"></i>' +
+                '</div>';
+            }
+            list.innerHTML = html;
+            window._mobileData = data;
+            if (window.lucide) lucide.createIcons();
+        })();
+    </script>
+    <!-- Utils Script -->
+    <script src="../js/utils.js"></script>
+    <!-- Page Scripts -->
+    <script>
+        function filterByLocation(btn) {
+            document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+            btn.classList.add('active');
+            var location = btn.textContent.trim();
+            document.querySelectorAll('.data-card').forEach(function(card) {
+                if (location === 'Semua') { card.style.display = ''; return; }
+                var cardLoc = card.querySelector('.location') ? card.querySelector('.location').textContent.trim() : '';
+                card.style.display = cardLoc.includes(location) ? '' : 'none';
+            });
+        }
+        // Add onclick to filter pills
+        document.querySelectorAll('.filter-pill').forEach(function(pill) {
+            pill.onclick = function() { filterByLocation(pill); };
+        });
+    </script>
+    <!-- Initialization Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

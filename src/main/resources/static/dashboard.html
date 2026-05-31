@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Chatbot Siska -->
+    <link rel="stylesheet" href="/css/chatbot.css">
+
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            background-color: #f8fafc;
+            color: #334155;
+            overflow: hidden;
+        }
+
+        /* Layout */
+        .dashboard-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background-color: #064e27;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sidebar-brand {
+            padding: 30px 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-brand svg {
+            width: 42px;
+            height: 42px;
+            fill: white;
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+            letter-spacing: 0.2px;
+        }
+
+        .brand-text p {
+            font-size: 0.65rem;
+            color: #a7f3d0;
+            margin: 3px 0 0 0;
+            opacity: 0.9;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 10px 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2;
+            overflow-y: auto;
+        }
+
+        /* Hide scrollbar for sidebar nav */
+        .sidebar-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: #d1fae5;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-item:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: white;
+        }
+
+        .nav-item.active {
+            background-color: #10753d;
+            color: white;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .sidebar-footer {
+            padding: 20px 15px;
+            z-index: 2;
+            margin-top: auto;
+        }
+
+        .sidebar-bg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 250px;
+            background-image: url('sidebar_pattern.png');
+            background-size: cover;
+            background-position: bottom;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Main Content Wrapper */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        /* Topbar */
+        .topbar {
+            height: 70px;
+            background-color: white;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 35px;
+            gap: 24px;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 5;
+        }
+
+        .topbar-icon {
+            color: #64748b;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .topbar-icon:hover {
+            color: #0f172a;
+        }
+
+        .topbar-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -2px;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 700;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            border-left: 1px solid #e2e8f0;
+            padding-left: 24px;
+        }
+
+        .user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dcfce7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #16a34a;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .user-dropdown {
+            color: #64748b;
+            margin-left: 8px;
+        }
+
+        .user-dropdown svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 30px 35px;
+            overflow-y: auto;
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+
+        .banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 60%;
+        }
+
+        .banner-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #064e27;
+            margin-bottom: 8px;
+        }
+
+        .banner-subtitle {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 18px;
+        }
+
+        .banner-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #16a34a;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .banner-date svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .banner-bg {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 50%;
+            background-image: url('hero.png');
+            background-size: cover;
+            background-position: left center;
+            mask-image: linear-gradient(to right, transparent, black 40%);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 40%);
+            z-index: 1;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .stat-icon svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .icon-petani { background-color: #dcfce7; color: #16a34a; }
+        .icon-kelompok { background-color: #e0f2fe; color: #0284c7; }
+        .icon-stok { background-color: #ffedd5; color: #ea580c; }
+        .icon-distribusi { background-color: #f3e8ff; color: #9333ea; }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-title {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .stat-unit {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #64748b;
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+        }
+
+        .trend-up {
+            color: #16a34a;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .trend-up svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .trend-text {
+            color: #94a3b8;
+        }
+
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 12px;
+        }
+
+        .chart-dropdown {
+            padding: 6px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            color: #475569;
+            background: white;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .chart-legend {
+            display: flex;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .legend-color {
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+        }
+
+        .chart-body {
+            flex: 1;
+            position: relative;
+            min-height: 250px;
+        }
+
+        /* Donut Chart Specifics */
+        .donut-container {
+            position: relative;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .donut-center-text {
+            position: absolute;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-center-text h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .donut-center-text p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .custom-legend-right {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .legend-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #475569;
+        }
+
+        .legend-circle {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-value {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Table */
+        .table-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border: 1px solid #f1f5f9;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .table-title {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .btn-lihat-semua {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #16a34a;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 6px 12px;
+            border: 1px solid #dcfce7;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+
+        .btn-lihat-semua:hover {
+            background: #f0fdf4;
+        }
+
+        .btn-lihat-semua svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 12px 10px;
+            color: #64748b;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .data-table td {
+            padding: 16px 10px;
+            color: #334155;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-status {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-selesai { background: #dcfce7; color: #16a34a; }
+        .status-proses { background: #fef3c7; color: #d97706; }
+        .status-batal { background: #fee2e2; color: #dc2626; }
+
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>SIMBADA<br>PANGAN</h1>
+                    <p>Sistem Informasi Manajemen<br>Basis Data Pangan</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i data-lucide="layout-grid"></i>
+                    Dashboard
+                </a>
+                <a href="pages/petani.html" class="nav-item">
+                    <i data-lucide="user"></i>
+                    Petani
+                </a>
+                <a href="pages/kelompok-tani.html" class="nav-item">
+                    <i data-lucide="users"></i>
+                    Kelompok Tani
+                </a>
+                <a href="pages/komoditas.html" class="nav-item">
+                    <i data-lucide="leaf"></i>
+                    Komoditas
+                </a>
+                <a href="pages/stok.html" class="nav-item">
+                    <i data-lucide="box"></i>
+                    Stok Pangan
+                </a>
+                <a href="pages/distribusi.html" class="nav-item">
+                    <i data-lucide="truck"></i>
+                    Distribusi
+                </a>
+                <a href="pages/pengguna.html" class="nav-item">
+                    <i data-lucide="shield"></i>
+                    Pengguna
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" class="nav-item">
+                    <i data-lucide="help-circle"></i>
+                    Bantuan & Panduan
+                </a>
+            </div>
+
+            <!-- Sidebar Background Illustration -->
+            <div class="sidebar-bg"></div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-wrapper">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-icon" id="topbarSearchBtn" title="Cari">
+                    <i data-lucide="search"></i>
+                </div>
+                <div class="topbar-icon" id="topbarNotifBtn" title="Notifikasi">
+                    <i data-lucide="bell"></i>
+                    <span class="notification-badge" id="notifBadge">3</span>
+                </div>
+                <div class="user-profile" id="topbarUserBtn">
+                    <div class="user-avatar">
+                        <i data-lucide="user" style="width:20px; height:20px;"></i>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Admin SIMBADA</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                    <div class="user-dropdown">
+                        <i data-lucide="chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <main class="content-area">
+                
+                <!-- Banner -->
+                <div class="banner">
+                    <div class="banner-content">
+                        <h2 class="banner-title">Dashboard Ketahanan Pangan</h2>
+                        <p class="banner-subtitle">Pantau data dan distribusi pangan secara real-time</p>
+                        <div class="banner-date">
+                            <i data-lucide="calendar"></i>
+                            21 Mei 2024, Selasa
+                        </div>
+                    </div>
+                    <div class="banner-bg"></div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <!-- Stat 1 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-petani">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-title">Total Petani</div>
+                            <div class="stat-value" id="statPetani">-</div>
+                            <div class="stat-trend">
+                                <span class="trend-up"><i data-lucide="arrow-up"></i> 12%</span>
+                                <span class="trend-text">dari bulan lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stat 2 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-kelompok">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-title">Kelompok Tani</div>
+                            <div class="stat-value" id="statKelompok">-</div>
+                            <div class="stat-trend">
+                                <span class="trend-up"><i data-lucide="arrow-up"></i> 12%</span>
+                                <span class="trend-text">dari bulan lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stat 3 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-stok">
+                            <i data-lucide="archive"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-title">Stok Pangan</div>
+                            <div class="stat-value" id="statStok">- <span class="stat-unit">ton</span></div>
+                            <div class="stat-trend">
+                                <span class="trend-up"><i data-lucide="arrow-up"></i> 12%</span>
+                                <span class="trend-text">dari bulan lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Stat 4 -->
+                    <div class="stat-card">
+                        <div class="stat-icon icon-distribusi">
+                            <i data-lucide="truck"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-title">Distribusi Aktif</div>
+                            <div class="stat-value" id="statDistribusi">-</div>
+                            <div class="stat-trend">
+                                <span class="trend-up"><i data-lucide="arrow-up"></i> 12%</span>
+                                <span class="trend-text">dari bulan lalu</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Left Chart: Bar -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <div>
+                                <h3 class="chart-title">Stok Komoditas per Bulan</h3>
+                                <div class="chart-legend" id="barChartLegend">
+                                    <!-- Legend akan diisi oleh JS -->
+                                </div>
+                            </div>
+                            <select class="chart-dropdown">
+                                <option>Semua Waktu</option>
+                            </select>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right Chart: Donut -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Distribusi by Jenis</h3>
+                        </div>
+                        <div class="chart-body" style="display:flex; flex-direction:row; align-items:center; gap:20px; overflow-x: auto; padding-bottom: 5px;">
+                            <div class="donut-container" style="flex:1; min-width: 150px;">
+                                <canvas id="donutChart"></canvas>
+                                <div class="donut-center-text">
+                                    <h3 id="donutCenterVal">0</h3>
+                                    <p>Total</p>
+                                </div>
+                            </div>
+                            <div class="custom-legend-right" id="donutLegendRight" style="flex:1; min-width: 120px;">
+                                <!-- Legend akan diisi oleh JS -->
+                                <p style="font-size:0.8rem; color:#94a3b8;">Tidak ada data</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3 class="table-title">Distribusi Terbaru</h3>
+                        <a href="#" class="btn-lihat-semua">Lihat Semua <i data-lucide="arrow-right"></i></a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Komoditas</th>
+                                <th>Jumlah</th>
+                                <th>Tujuan</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-tbody">
+                            <tr><td colspan="6" style="text-align:center;padding:40px;color:#94a3b8;">Memuat data...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Topbar UI: Search, Notifications, User Dropdown -->
+    <script src="js/topbar-ui.js"></script>
+    <!-- Dashboard Data Script -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Check for access error (redirected from protected page)
+        (function() {
+            var err = sessionStorage.getItem('accessError');
+            if (err) {
+                sessionStorage.removeItem('accessError');
+                var toast = document.createElement('div');
+                toast.style.cssText = 'position:fixed;top:20px;right:20px;z-index:9999;background:#dc2626;color:white;padding:14px 24px;border-radius:8px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,0.15);animation:fadeIn 0.3s ease;max-width:400px;';
+                toast.textContent = err;
+                document.body.appendChild(toast);
+                setTimeout(function() { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.3s'; setTimeout(function() { toast.remove(); }, 300); }, 4000);
+            }
+        })();
+
+        // Load dashboard data from API
+        (async function() {
+            try {
+                var token = sessionStorage.getItem('authToken') || localStorage.getItem('authToken') || '';
+                var headers = { 'Accept': 'application/json' };
+                if (token) { headers['Authorization'] = 'Bearer ' + token; }
+
+                var resp = await fetch('/api/v1/dashboard', { headers: headers });
+                if (!resp.ok) { console.warn('Dashboard API failed:', resp.status); return; }
+                var json = await resp.json();
+                var data = (json && json.data) ? json.data : null;
+                if (!data) return;
+
+                // Update stats
+                var stats = data.stats;
+                if (stats) {
+                    var elPetani = document.getElementById('statPetani');
+                    if (elPetani) elPetani.textContent = Number(stats.totalPetani).toLocaleString('id-ID');
+                    var elKelompok = document.getElementById('statKelompok');
+                    if (elKelompok) elKelompok.textContent = Number(stats.totalKelompokTani).toLocaleString('id-ID');
+                    var elStok = document.getElementById('statStok');
+                    if (elStok) elStok.innerHTML = Number(stats.totalStok).toLocaleString('id-ID') + ' <span class="stat-unit">ton</span>';
+                    var elDistribusi = document.getElementById('statDistribusi');
+                    if (elDistribusi) elDistribusi.textContent = Number(stats.distribusiAktif).toLocaleString('id-ID');
+                }
+
+                // Update Bar Chart (Stok per Komoditas)
+                var barCtx = document.getElementById('barChart').getContext('2d');
+                var colors = ['#16a34a', '#14b8a6', '#f59e0b', '#3b82f6', '#8b5cf6', '#ef4444', '#ec4899', '#06b6d4'];
+                var barLabels = [];
+                var barData = [];
+                
+                if (data.stokChart && data.stokChart.length > 0) {
+                    var stokData = data.stokChart[0];
+                    barLabels = stokData.labels || [];
+                    barData = stokData.data || [];
+                }
+
+                new Chart(barCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: barLabels,
+                        datasets: [{
+                            label: 'Stok',
+                            data: barData,
+                            backgroundColor: colors.slice(0, barLabels.length),
+                            borderRadius: 4,
+                            barPercentage: 0.5,
+                            categoryPercentage: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                callbacks: { label: function(ctx) { return ctx.parsed.y.toLocaleString('id-ID') + ' ton'; } }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: '#f1f5f9', drawBorder: false, borderDash: [5, 5] },
+                                ticks: {
+                                    callback: function(value) { return value >= 1000 ? (value / 1000) + 'K' : value; },
+                                    color: '#94a3b8',
+                                    font: { size: 11, family: "'Inter', sans-serif" },
+                                    padding: 10
+                                },
+                                border: { display: false }
+                            },
+                            x: {
+                                grid: { display: false, drawBorder: false },
+                                ticks: {
+                                    color: '#94a3b8',
+                                    font: { size: 11, family: "'Inter', sans-serif" }
+                                },
+                                border: { display: false }
+                            }
+                        }
+                    }
+                });
+
+                // Update bar chart legend dynamically
+                var legendContainer = document.getElementById('barChartLegend');
+                if (legendContainer) {
+                    if (barLabels.length > 0) {
+                        var legendHtml = '';
+                        for (var i = 0; i < barLabels.length && i < colors.length; i++) {
+                            legendHtml += '<div class="legend-item"><div class="legend-color" style="background:' + colors[i] + ';"></div> ' + barLabels[i] + ' (ton)</div>';
+                        }
+                        legendContainer.innerHTML = legendHtml;
+                    } else {
+                        legendContainer.innerHTML = '<span style="font-size:0.8rem;color:#94a3b8;">Belum ada stok komoditas</span>';
+                    }
+                }
+
+                // Update Donut Chart (Distribusi by Jenis)
+                var donutCtx = document.getElementById('donutChart').getContext('2d');
+                var donutLabels = [];
+                var donutDataArr = [];
+                var donutColors = { 'BANTUAN': '#16a34a', 'JUAL': '#3b82f6', 'HIBAH': '#a855f7' };
+                
+                if (data.distribusiChart && data.distribusiChart.length > 0) {
+                    var distData = data.distribusiChart[0];
+                    donutLabels = distData.labels || [];
+                    donutDataArr = distData.data || [];
+                }
+                
+                var total = donutDataArr.reduce(function(a, b) { return a + b; }, 0);
+                
+                // If empty, draw a grey circle
+                var bgColors = donutLabels.length > 0 
+                    ? donutLabels.map(function(l) { return donutColors[l] || '#64748b'; }) 
+                    : ['#e2e8f0'];
+                
+                new Chart(donutCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: donutLabels.length > 0 ? donutLabels : ['Belum ada data'],
+                        datasets: [{
+                            data: donutLabels.length > 0 ? donutDataArr : [1], // dummy 1 for empty circle
+                            backgroundColor: bgColors,
+                            borderWidth: 3,
+                            borderColor: '#ffffff',
+                            hoverOffset: donutLabels.length > 0 ? 4 : 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '75%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                enabled: donutLabels.length > 0,
+                                callbacks: {
+                                    label: function(context) {
+                                        var val = context.raw;
+                                        var pct = total > 0 ? Math.round((val / total) * 100) : 0;
+                                        return ' ' + context.label + ': ' + val + ' (' + pct + '%)';
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+
+                // Update donut center text
+                var centerText = document.getElementById('donutCenterVal');
+                if (centerText) centerText.textContent = total + '';
+
+                // Update custom legend
+                var legendRight = document.getElementById('donutLegendRight');
+                if (legendRight) {
+                    if (donutLabels.length > 0) {
+                        var legendHtml = '';
+                        for (var j = 0; j < donutLabels.length; j++) {
+                            var label = donutLabels[j];
+                            var value = donutDataArr[j] || 0;
+                            var pct = total > 0 ? Math.round((value / total) * 100) : 0;
+                            var color = donutColors[label] || '#64748b';
+                            legendHtml += '<div class="legend-row">' +
+                                '<div class="legend-label"><div class="legend-circle" style="background:' + color + ';"></div> ' + label + '</div>' +
+                                '<div class="legend-value">' + value + ' (' + pct + '%)</div>' +
+                                '</div>';
+                        }
+                        legendRight.innerHTML = legendHtml;
+                    } else {
+                        legendRight.innerHTML = '<p style="font-size:0.8rem; color:#94a3b8;">Belum ada data distribusi</p>';
+                    }
+                }
+
+                // Update Recent Distribusi Table
+                if (data.recentDistribusi) {
+                    var tbody = document.getElementById('dashboard-tbody');
+                    if (tbody) {
+                        if (data.recentDistribusi.length === 0) {
+                            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;color:#94a3b8;">Tidak ada data</td></tr>';
+                        } else {
+                            var html = '';
+                            for (var k = 0; k < data.recentDistribusi.length; k++) {
+                                var d = data.recentDistribusi[k];
+                                var statusClass = (d.status || '').toLowerCase();
+                                var statusLabel = d.status === 'PROSES' ? 'Proses' : d.status === 'SELESAI' ? 'Selesai' : d.status === 'BATAL' ? 'Batal' : d.status;
+                                html += '<tr>' +
+                                    '<td>DISTR-' + (d.id || (k + 1)) + '</td>' +
+                                    '<td>' + (d.komoditas || '-') + '</td>' +
+                                    '<td>' + Number(d.jumlah).toLocaleString('id-ID') + ' kg</td>' +
+                                    '<td>' + (d.tujuan || '-') + '</td>' +
+                                    '<td><span class="badge-status status-' + statusClass + '">' + statusLabel + '</span></td>' +
+                                    '<td>' + (d.tanggal || '-') + '</td>' +
+                                    '</tr>';
+                            }
+                            tbody.innerHTML = html;
+                        }
+                    }
+                }
+
+                // Re-init lucide icons after dynamic content
+                if (window.lucide) lucide.createIcons();
+
+            } catch (e) {
+                console.error('Dashboard load error:', e);
+            }
+        })();
+    </script>
+    
+    <!-- Preserved scripts from previous structure (can be reactivated later) -->
+    <!-- <script src="js/api.js"></script> -->
+    <!-- <script src="js/auth.js"></script> -->
+    <!-- <script src="js/role-config.js"></script> -->
+    <!-- <script src="js/app.js"></script> -->
+    <!-- <script src="js/dashboard.js"></script> -->
+    <script src="js/topbar-ui.js"></script>
+    <script src="js/utils.js"></script>
+
+    <!-- Chatbot Siska -->
+    <script src="/js/chatbot.js"></script>
+    <script>SISKABOT.init();</script>
+</body>
+</html>

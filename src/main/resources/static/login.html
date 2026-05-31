@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SIMBADA PANGAN</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* CSS Reset & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            background-color: #fcfcfc;
+        }
+
+        /* Split Layout Container */
+        .split-layout {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        /* Left Panel - Green Branding */
+        .left-panel {
+            flex: 1;
+            background: linear-gradient(135deg, #24b54e 0%, #0d7931 100%);
+            color: white;
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Top-Right Decoration on Left Panel */
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 80px;
+            height: 80px;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.2) 2px, transparent 2px);
+            background-size: 16px 16px;
+        }
+
+        /* Abstract Gradient Overlay */
+        .left-panel::after {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            z-index: 2;
+        }
+
+        .brand-logo svg {
+            width: 70px;
+            height: 70px;
+            fill: white;
+        }
+
+        .brand-text-container {
+            z-index: 2;
+        }
+
+        .brand-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 1.15rem;
+            font-weight: 400;
+            opacity: 0.9;
+            max-width: 80%;
+            line-height: 1.5;
+        }
+
+        /* Farm Illustration Overlay */
+        .illustration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            /* Assuming hero.png or login_mosaic.png contains the farm illustration */
+            background-image: url('hero.png'); 
+            background-size: cover;
+            background-position: bottom center;
+            background-repeat: no-repeat;
+            opacity: 0.85;
+            z-index: 1;
+            mix-blend-mode: luminosity; /* Blends well with the green */
+        }
+
+        /* Right Panel - Login Form */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background-color: #fafafa;
+            padding: 20px;
+        }
+
+        /* Decorative patterns on Right Panel */
+        .right-panel::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 120px;
+            height: 120px;
+            background-image: radial-gradient(#e0e0e0 2px, transparent 2px);
+            background-size: 16px 16px;
+            opacity: 0.7;
+        }
+
+        .right-panel::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle at 100% 100%, rgba(0, 0, 0, 0.03) 0%, transparent 60%);
+            border-radius: 100% 0 0 0;
+        }
+
+        .login-card {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .card-icon {
+            width: 64px;
+            height: 64px;
+            border: 2px solid #119445;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #119445;
+            background: white;
+        }
+
+        .card-icon svg {
+            width: 32px;
+            height: 32px;
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: #718096;
+            margin-bottom: 35px;
+        }
+
+        /* Form Inputs */
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 45px 14px 48px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: #2d3748;
+            transition: all 0.3s ease;
+            outline: none;
+            background-color: #fff;
+        }
+
+        .input-group input:focus {
+            border-color: #119445;
+            box-shadow: 0 0 0 4px rgba(17, 148, 69, 0.1);
+        }
+
+        .input-group input::placeholder {
+            color: #a0aec0;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #a0aec0;
+            cursor: pointer;
+            border: none;
+            background: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+
+        .toggle-password:focus {
+            outline: none;
+        }
+
+        .toggle-password svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .toggle-password:hover {
+            color: #119445;
+        }
+
+        /* Login Button */
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: #108e45;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover {
+            background: #0d7931;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        .forgot-password {
+            display: inline-block;
+            margin-top: 25px;
+            color: #108e45;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .forgot-password:hover {
+            color: #0b6631;
+        }
+
+        .register-link {
+            margin-top: 18px;
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .register-link a {
+            color: #108e45;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .register-link a:hover {
+            color: #0b6631;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column;
+            }
+            .left-panel {
+                flex: none;
+                height: 35vh;
+                padding: 40px 20px;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+            .brand-title {
+                font-size: 2.5rem;
+            }
+            .brand-subtitle {
+                max-width: 100%;
+            }
+            .right-panel {
+                flex: 1;
+                border-radius: 30px 30px 0 0;
+                margin-top: -30px;
+                background-color: #fff;
+            }
+            .right-panel::before, .right-panel::after {
+                display: none;
+            }
+            .login-card {
+                box-shadow: none;
+                padding: 20px;
+            }
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="split-layout">
+        <!-- Left Panel: Branding & Illustration -->
+        <div class="left-panel">
+            <div class="brand-logo">
+                <!-- SVG Icon for Simbada Pangan Logo -->
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 90C72.0914 90 90 72.0914 90 50C90 27.9086 72.0914 10 50 10C27.9086 10 10 27.9086 10 50" stroke="white" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M30 70C30 70 20 40 50 20C50 20 50 50 30 70Z" fill="white"/>
+                    <path d="M70 60C70 60 75 40 55 30C55 30 45 45 70 60Z" fill="white"/>
+                    <path d="M45 80C45 80 40 60 60 45C60 45 65 65 45 80Z" fill="white"/>
+                </svg>
+            </div>
+            <div class="brand-text-container">
+                <h1 class="brand-title">SIMBADA<br>PANGAN</h1>
+                <p class="brand-subtitle">Sistem Informasi Manajemen Basis Data Pangan</p>
+            </div>
+            <!-- Illustration Overlay -->
+            <div class="illustration"></div>
+        </div>
+
+        <!-- Right Panel: Login Form -->
+        <div class="right-panel">
+            <div class="login-card">
+                <!-- Circular Icon -->
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                        <path d="M12 22V12"/>
+                        <path d="M12 12c-3-3-3-6-3-6s3 0 6 3-3 3-3 3z"/>
+                        <path d="M12 12c3-3 3-6 3-6s-3 0-6 3 3 3 3 3z"/>
+                    </svg>
+                </div>
+                
+                <h2 class="card-title">Selamat Datang</h2>
+                <p class="card-subtitle">Silakan login untuk melanjutkan</p>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <span class="input-icon"><i data-lucide="user"></i></span>
+                        <input type="text" id="username" placeholder="Username atau Email" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <span class="input-icon"><i data-lucide="lock"></i></span>
+                        <input type="password" id="password" placeholder="Password" required>
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+
+                    <div id="loginError" style="color: #e53e3e; font-size: 0.85rem; margin-bottom: 15px; display: none;"></div>
+
+                    <button type="submit" class="btn-login" id="submitBtn">
+                        <span class="btn-text">Login</span>
+                        <span class="btn-loading" style="display: none;"><i data-lucide="loader-2" class="spin"></i></span>
+                    </button>
+                </form>
+
+                <a href="#" class="forgot-password">Lupa Password?</a>
+
+                <div class="register-link">
+                    Belum punya akun? <a href="/register.html">Daftar sebagai Petugas</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script to toggle password and handle icons -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Toggle Password Visibility
+        const togglePasswordBtn = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePasswordBtn.addEventListener('click', function () {
+            const isPassword = passwordInput.getAttribute('type') === 'password';
+            passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+            
+            // Toggle icon
+            this.innerHTML = isPassword ? '<i data-lucide="eye-off"></i>' : '<i data-lucide="eye"></i>';
+            lucide.createIcons();
+        });
+
+        // Form Submission Logic using auth.js
+        const loginForm = document.getElementById('loginForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = submitBtn.querySelector('.btn-text');
+        const btnLoading = submitBtn.querySelector('.btn-loading');
+        const errorEl = document.getElementById('loginError');
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                btnText.style.display = 'none';
+                btnLoading.style.display = 'inline-block';
+                errorEl.style.display = 'none';
+                submitBtn.disabled = true;
+                
+                const username = document.getElementById('username').value.trim();
+                const password = document.getElementById('password').value;
+
+                try {
+                    // Call auth.login from auth.js
+                    if (window.auth && typeof window.auth.login === 'function') {
+                        const result = await window.auth.login(username, password);
+                        
+                        if (result.success) {
+                            window.auth.redirectByRole();
+                        } else {
+                            errorEl.textContent = result.error || 'Username atau password salah';
+                            errorEl.style.display = 'block';
+                            submitBtn.disabled = false;
+                            btnText.style.display = 'inline-block';
+                            btnLoading.style.display = 'none';
+                        }
+                    } else {
+                        // Fallback if auth.js fails to load
+                        console.error('auth.js is not loaded');
+                        errorEl.textContent = 'Sistem error: auth.js tidak ditemukan.';
+                        errorEl.style.display = 'block';
+                        submitBtn.disabled = false;
+                        btnText.style.display = 'inline-block';
+                        btnLoading.style.display = 'none';
+                    }
+                } catch (error) {
+                    errorEl.textContent = 'Tidak dapat terhubung ke server.';
+                    errorEl.style.display = 'block';
+                    submitBtn.disabled = false;
+                    btnText.style.display = 'inline-block';
+                    btnLoading.style.display = 'none';
+                }
+            });
+        }
+
+        // Add custom CSS for spinning animation
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .spin {
+                animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+    <!-- Kept original scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
